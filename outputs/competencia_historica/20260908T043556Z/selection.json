@@ -1,0 +1,816 @@
+{
+  "selected": {
+    "Todas: historial": {
+      "configs": {
+        "Ordered Logit": {
+          "alpha": 0.001
+        },
+        "XGBoost": {
+          "max_depth": 1,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 10
+        },
+        "MLP": {
+          "hidden_layer_sizes": [
+            32,
+            16
+          ],
+          "alpha": 10.0
+        }
+      },
+      "validation_winner": "XGBoost"
+    },
+    "Bancos: historial": {
+      "configs": {
+        "Ordered Logit": {
+          "alpha": 0.01
+        },
+        "XGBoost": {
+          "max_depth": 2,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 5
+        },
+        "MLP": {
+          "hidden_layer_sizes": [
+            32,
+            16
+          ],
+          "alpha": 10.0
+        }
+      },
+      "validation_winner": "Ordered Logit"
+    },
+    "Bancos: historial + boletines": {
+      "configs": {
+        "Ordered Logit": {
+          "alpha": 0.1
+        },
+        "XGBoost": {
+          "max_depth": 2,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 5
+        },
+        "MLP": {
+          "hidden_layer_sizes": [
+            32,
+            16
+          ],
+          "alpha": 10.0
+        }
+      },
+      "validation_winner": "XGBoost"
+    }
+  },
+  "validation": {
+    "Todas: historial": [
+      {
+        "model": "Persistencia",
+        "config": {},
+        "metrics": {
+          "n": 675,
+          "correct": 601,
+          "accuracy": 0.8903703703703704,
+          "mae": 0.1985185185185185,
+          "rps": 0.016543209876543213,
+          "changed_n": 48,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 23,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 38,
+          "cold_start_correct": 12
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.001
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 605,
+          "accuracy": 0.8962962962962963,
+          "mae": 0.13037037037037036,
+          "rps": 0.009953297987904449,
+          "changed_n": 48,
+          "changed_correct": 7,
+          "changed_accuracy": 0.14583333333333334,
+          "downgrades": 23,
+          "downgrades_detected": 4,
+          "downgrade_recall": 0.17391304347826086,
+          "downgrade_alerts": 10,
+          "false_downgrade_alerts": 6,
+          "cold_start_n": 38,
+          "cold_start_correct": 14
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.01
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 605,
+          "accuracy": 0.8962962962962963,
+          "mae": 0.1348148148148148,
+          "rps": 0.01170144100405687,
+          "changed_n": 48,
+          "changed_correct": 6,
+          "changed_accuracy": 0.125,
+          "downgrades": 23,
+          "downgrades_detected": 3,
+          "downgrade_recall": 0.13043478260869565,
+          "downgrade_alerts": 6,
+          "false_downgrade_alerts": 3,
+          "cold_start_n": 38,
+          "cold_start_correct": 12
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.1
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 543,
+          "accuracy": 0.8044444444444444,
+          "mae": 0.23851851851851852,
+          "rps": 0.02120917090918522,
+          "changed_n": 48,
+          "changed_correct": 11,
+          "changed_accuracy": 0.22916666666666666,
+          "downgrades": 23,
+          "downgrades_detected": 2,
+          "downgrade_recall": 0.08695652173913043,
+          "downgrade_alerts": 6,
+          "false_downgrade_alerts": 4,
+          "cold_start_n": 38,
+          "cold_start_correct": 12
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 1,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 10
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 610,
+          "accuracy": 0.9037037037037037,
+          "mae": 0.12148148148148148,
+          "rps": 0.009438402953959795,
+          "changed_n": 48,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 23,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 38,
+          "cold_start_correct": 21
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 2,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 5
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 606,
+          "accuracy": 0.8977777777777778,
+          "mae": 0.13037037037037036,
+          "rps": 0.008723808671717619,
+          "changed_n": 48,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 23,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 38,
+          "cold_start_correct": 17
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 3,
+          "n_estimators": 250,
+          "reg_lambda": 20,
+          "min_child_weight": 10
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 607,
+          "accuracy": 0.8992592592592593,
+          "mae": 0.13037037037037036,
+          "rps": 0.008674550933255287,
+          "changed_n": 48,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 23,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 38,
+          "cold_start_correct": 18
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "alpha": 1.0
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 602,
+          "accuracy": 0.8918518518518519,
+          "mae": 0.13777777777777778,
+          "rps": 0.009962181088897603,
+          "changed_n": 48,
+          "changed_correct": 3,
+          "changed_accuracy": 0.0625,
+          "downgrades": 23,
+          "downgrades_detected": 2,
+          "downgrade_recall": 0.08695652173913043,
+          "downgrade_alerts": 5,
+          "false_downgrade_alerts": 3,
+          "cold_start_n": 38,
+          "cold_start_correct": 18
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "alpha": 10.0
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 603,
+          "accuracy": 0.8933333333333333,
+          "mae": 0.13333333333333333,
+          "rps": 0.009427368878166165,
+          "changed_n": 48,
+          "changed_correct": 2,
+          "changed_accuracy": 0.041666666666666664,
+          "downgrades": 23,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 4,
+          "false_downgrade_alerts": 4,
+          "cold_start_n": 38,
+          "cold_start_correct": 17
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            32,
+            16
+          ],
+          "alpha": 10.0
+        },
+        "metrics": {
+          "n": 675,
+          "correct": 603,
+          "accuracy": 0.8933333333333333,
+          "mae": 0.13333333333333333,
+          "rps": 0.00922702272619321,
+          "changed_n": 48,
+          "changed_correct": 2,
+          "changed_accuracy": 0.041666666666666664,
+          "downgrades": 23,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 3,
+          "false_downgrade_alerts": 3,
+          "cold_start_n": 38,
+          "cold_start_correct": 16
+        }
+      }
+    ],
+    "Bancos: historial": [
+      {
+        "model": "Persistencia",
+        "config": {},
+        "metrics": {
+          "n": 173,
+          "correct": 159,
+          "accuracy": 0.9190751445086706,
+          "mae": 0.1329479768786127,
+          "rps": 0.011078998073217725,
+          "changed_n": 9,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 0
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.001
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 163,
+          "accuracy": 0.9421965317919075,
+          "mae": 0.10404624277456648,
+          "rps": 0.007050863816490344,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 2,
+          "downgrade_recall": 0.4,
+          "downgrade_alerts": 2,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.01
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 164,
+          "accuracy": 0.9479768786127167,
+          "mae": 0.08092485549132948,
+          "rps": 0.006672674491922561,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 1,
+          "downgrade_recall": 0.2,
+          "downgrade_alerts": 1,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.1
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 164,
+          "accuracy": 0.9479768786127167,
+          "mae": 0.09248554913294797,
+          "rps": 0.011596911928149909,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 1,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 10
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 162,
+          "accuracy": 0.9364161849710982,
+          "mae": 0.10404624277456648,
+          "rps": 0.008547467759586399,
+          "changed_n": 9,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 1,
+          "false_downgrade_alerts": 1,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 2,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 5
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 162,
+          "accuracy": 0.9364161849710982,
+          "mae": 0.11560693641618497,
+          "rps": 0.00802768072654486,
+          "changed_n": 9,
+          "changed_correct": 1,
+          "changed_accuracy": 0.1111111111111111,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 2
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 3,
+          "n_estimators": 250,
+          "reg_lambda": 20,
+          "min_child_weight": 10
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 162,
+          "accuracy": 0.9364161849710982,
+          "mae": 0.10404624277456648,
+          "rps": 0.008588953598209787,
+          "changed_n": 9,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 1,
+          "false_downgrade_alerts": 1,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "alpha": 1.0
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 159,
+          "accuracy": 0.9190751445086706,
+          "mae": 0.1329479768786127,
+          "rps": 0.008399169742075581,
+          "changed_n": 9,
+          "changed_correct": 1,
+          "changed_accuracy": 0.1111111111111111,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 0
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "alpha": 10.0
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 160,
+          "accuracy": 0.9248554913294798,
+          "mae": 0.12138728323699421,
+          "rps": 0.00816837321239816,
+          "changed_n": 9,
+          "changed_correct": 1,
+          "changed_accuracy": 0.1111111111111111,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 1,
+          "false_downgrade_alerts": 1,
+          "cold_start_n": 5,
+          "cold_start_correct": 1
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            32,
+            16
+          ],
+          "alpha": 10.0
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 161,
+          "accuracy": 0.930635838150289,
+          "mae": 0.10982658959537572,
+          "rps": 0.007859504984079923,
+          "changed_n": 9,
+          "changed_correct": 1,
+          "changed_accuracy": 0.1111111111111111,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 1,
+          "false_downgrade_alerts": 1,
+          "cold_start_n": 5,
+          "cold_start_correct": 2
+        }
+      }
+    ],
+    "Bancos: historial + boletines": [
+      {
+        "model": "Persistencia",
+        "config": {},
+        "metrics": {
+          "n": 173,
+          "correct": 159,
+          "accuracy": 0.9190751445086706,
+          "mae": 0.1329479768786127,
+          "rps": 0.011078998073217725,
+          "changed_n": 9,
+          "changed_correct": 0,
+          "changed_accuracy": 0.0,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 0
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.001
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 154,
+          "accuracy": 0.8901734104046243,
+          "mae": 0.2658959537572254,
+          "rps": 0.019622761859825595,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 2,
+          "downgrade_recall": 0.4,
+          "downgrade_alerts": 6,
+          "false_downgrade_alerts": 4,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.01
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 158,
+          "accuracy": 0.9132947976878613,
+          "mae": 0.19653179190751446,
+          "rps": 0.013986179117123356,
+          "changed_n": 9,
+          "changed_correct": 1,
+          "changed_accuracy": 0.1111111111111111,
+          "downgrades": 5,
+          "downgrades_detected": 2,
+          "downgrade_recall": 0.4,
+          "downgrade_alerts": 5,
+          "false_downgrade_alerts": 3,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "Ordered Logit",
+        "config": {
+          "alpha": 0.1
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 159,
+          "accuracy": 0.9190751445086706,
+          "mae": 0.13872832369942195,
+          "rps": 0.012680588504294375,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 1,
+          "downgrade_recall": 0.2,
+          "downgrade_alerts": 3,
+          "false_downgrade_alerts": 2,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 1,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 10
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 162,
+          "accuracy": 0.9364161849710982,
+          "mae": 0.13872832369942195,
+          "rps": 0.010214864184632053,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 2,
+          "n_estimators": 200,
+          "reg_lambda": 10,
+          "min_child_weight": 5
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 164,
+          "accuracy": 0.9479768786127167,
+          "mae": 0.10404624277456648,
+          "rps": 0.00795061062898121,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "XGBoost",
+        "config": {
+          "max_depth": 3,
+          "n_estimators": 250,
+          "reg_lambda": 20,
+          "min_child_weight": 10
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 162,
+          "accuracy": 0.9364161849710982,
+          "mae": 0.13872832369942195,
+          "rps": 0.010238266798341727,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "alpha": 1.0
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 159,
+          "accuracy": 0.9190751445086706,
+          "mae": 0.14450867052023122,
+          "rps": 0.011467985258590226,
+          "changed_n": 9,
+          "changed_correct": 1,
+          "changed_accuracy": 0.1111111111111111,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 2
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "alpha": 10.0
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 161,
+          "accuracy": 0.930635838150289,
+          "mae": 0.11560693641618497,
+          "rps": 0.00841604793290043,
+          "changed_n": 9,
+          "changed_correct": 3,
+          "changed_accuracy": 0.3333333333333333,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 0,
+          "false_downgrade_alerts": 0,
+          "cold_start_n": 5,
+          "cold_start_correct": 2
+        }
+      },
+      {
+        "model": "MLP",
+        "config": {
+          "hidden_layer_sizes": [
+            32,
+            16
+          ],
+          "alpha": 10.0
+        },
+        "metrics": {
+          "n": 173,
+          "correct": 161,
+          "accuracy": 0.930635838150289,
+          "mae": 0.10982658959537572,
+          "rps": 0.007719551617681071,
+          "changed_n": 9,
+          "changed_correct": 2,
+          "changed_accuracy": 0.2222222222222222,
+          "downgrades": 5,
+          "downgrades_detected": 0,
+          "downgrade_recall": 0.0,
+          "downgrade_alerts": 2,
+          "false_downgrade_alerts": 2,
+          "cold_start_n": 5,
+          "cold_start_correct": 3
+        }
+      }
+    ]
+  }
+}

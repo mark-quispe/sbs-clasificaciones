@@ -1,89 +1,124 @@
-# Proyección de Clasificaciones de Riesgo SBS - Septiembre 2026
+# Historial de Clasificaciones de Riesgo SBS
 
-Este proyecto realiza la proyección semestral de las clasificaciones de riesgo para las entidades financieras supervisadas por la **Superintendencia de Banca, Seguros y AFP (SBS)** del Perú para el periodo **Septiembre 2026**. Dado que dicho periodo aún no ha sido publicado oficialmente por la SBS, el modelo infiere y proyecta las notas de riesgo basándose en el comportamiento histórico de los periodos **Septiembre 2025** y **Marzo 2026**.
+El objetivo final del proyecto es predecir las clasificaciones de riesgo SBS de septiembre de 2026.
 
----
+El proyecto incluye un cargador del historial y una competencia retrospectiva entre modelos. **La competencia solo predice cortes históricos; no genera todavía la proyección de septiembre de 2026.**
 
-## 👥 Integrantes del Proyecto
-* **Mark Quispe Gonzales**
-* **Yoshiro Vilchez Cardich**
-* **Yunior Yanac Minaya**
+## Mapa del proyecto
 
----
+```text
+Data/                         Fuentes de trabajo originales, organizadas por año
+src/                          Cargador compartido; futura implementación del pronóstico
+tests/                        Comprobaciones del benchmark
+tools/
+  benchmark/                  Preparación y ejecución de la competencia histórica
+  scraping_sbs/               Proceso original de recopilación de la SBS
+    descargas_sbs/            Bitácora, sesión local y copias originales de descarga
+docs/                         Protocolo y estado de preparación
+outputs/
+  competencia_historica/      Resultados y auditoría de cada ejecución
+requirements.txt              Dependencias del cargador
+requirements-benchmark.txt    Dependencias de la competencia
+.venv-benchmark/               Entorno local, excluido de Git
+```
 
-## 🧠 Metodología y Lógica del Modelo
+- [Estado para la siguiente etapa](docs/estado_proyecto.md).
+- [Proceso de recopilación](tools/scraping_sbs/README.md).
+- [Protocolo de la competencia](docs/protocolo_competencia.md).
+- [Resultados del benchmark](outputs/competencia_historica/20260908T043556Z/RESULTADOS.md).
 
-La proyección a Septiembre 2026 utiliza un modelo híbrido cuantitativo sustentado en los siguientes pilares:
+Se conservaron las rutas de `Data`, `tests` y `outputs`, y el cargador compartido permanece en `src`. El benchmark se trasladó a `tools/benchmark` ajustando únicamente importaciones, registro de rutas e instrucciones; no se cambiaron los modelos ni se repitió la competencia. La carpeta antes llamada `web scrapping` está en `tools/scraping_sbs`, con su contenido original intacto.
 
-1. **Mapeo Ordinal Numérico:**
-   Para poder realizar análisis matemático sobre las notas cualitativas de la SBS, se implementa una escala ordinal numérica:
-   * `A+` $\rightarrow$ 12 | `A` $\rightarrow$ 11 | `A-` $\rightarrow$ 10
-   * `B+` $\rightarrow$ 9 | `B` $\rightarrow$ 8 | `B-` $\rightarrow$ 7
-   * `C+` $\rightarrow$ 6 | `C` $\rightarrow$ 5 | `C-` $\rightarrow$ 4
-   * `D+` $\rightarrow$ 3 | `D` $\rightarrow$ 2 | `E` $\rightarrow$ 1
-   * `RET` (Retirada) $\rightarrow$ 0
+## Reportes utilizados
 
-2. **Funcionamiento del Proceso de Predicción:**
-   La estimación matemática del rating de cada entidad financiera para $T_2$ (Septiembre 2026) consta de 4 fases ejecutadas automáticamente por el algoritmo:
-   
-   * **Paso 1: Extracción Estructurada:** El motor parsea las tablas HTML oficiales (`septiembre2025.xls` y `marzo2026.xls`), aislando los textos de clasificación y los metadatos de cambio (`↑` o `↓`) emitidos por cada una de las 6 clasificadoras para cada entidad financiera.
-   * **Paso 2: Evaluación del Vector de Cambio (T0 a T1):** Compara el rating numérico en $T_0$ (Septiembre 2025) con el de $T_1$ (Marzo 2026) para establecer el delta individual por clasificadora.
-   * **Paso 3: Cálculo del Momentum Estocástico:** El rating proyectado para $T_2$ (Septiembre 2026) se calcula aplicando el factor de momentum sobre el último estado registrado en Marzo 2026 ($R_{T_1}$):
-     $$R_{T_2} = R_{T_1} + \Delta_{\text{momentum}}$$
-     Donde:
-     * Si la clasificadora registró una mejora en $T_1$ (o flecha de subida `↑` activa): $\Delta_{\text{momentum}} = +0.5$ de notch de score numérico, reflejando consolidación o mejora incremental.
-     * Si registró un deterioro en $T_1$ (o flecha de bajada `↓` activa): $\Delta_{\text{momentum}} = -0.5$ de notch de score numérico.
-     * Si se mantuvo sin cambios (estado estable): $\Delta_{\text{momentum}} = 0$.
-   * **Paso 4: Cálculo de Score y Rating Consenso:** 
-     Para consolidar el análisis a nivel de entidad financiera y eliminar el sesgo individual de las clasificadoras, se calcula un promedio ponderado de las notas numéricas activas:
-     $$Score_{\text{Consenso}} = \frac{1}{N} \sum_{i=1}^{N} R_{i}$$
-     *(Donde $N$ es el número de clasificadoras que evaluaron a la entidad).*
-     Este score se redondea al entero más cercano para mapear la nota cualitativa consenso final (ej. un score de `10.75` se traduce en una nota consenso proyectada de `A`).
+El cargador encuentra recursivamente los reportes llamados `marzoAAAA.xls` y `septiembreAAAA.xls`. Actualmente utiliza los **29 reportes semestrales consecutivos**, desde marzo de 2012 hasta marzo de 2026.
 
-3. **Categorización de Riesgo Consolidado:**
-   Según el score consenso obtenido, las entidades son agrupadas en 6 niveles de alerta de riesgo:
-   * **Riesgo Mínimo:** $\ge 11.5$ (`A+`)
-   * **Bajo Riesgo:** $\ge 9.5$ y $< 11.5$ (`A` / `A-`)
-   * **Riesgo Moderado:** $\ge 7.5$ y $< 9.5$ (`B+` / `B`)
-   * **Riesgo Medio-Alto:** $\ge 5.5$ y $< 7.5$ (`B-` / `C+`)
-   * **Alto Riesgo:** $\ge 3.5$ y $< 5.5$ (`C` / `C-`)
-   * **Riesgo Crítico / Estrés:** $< 3.5$ (`D` / `RET`)
+El código comprueba:
 
----
+- continuidad de los periodos semestrales;
+- estructura y agencias requeridas en cada archivo;
+- duplicados por periodo y entidad;
+- categorías de rating desconocidas;
+- normalización conservadora de nombres para mayúsculas, tildes y puntuación.
 
-## 📁 Estructura del Repositorio
+La categoría histórica `D-`, ausente en el programa anterior, ahora se reconoce. Los ratings no reciben todavía un valor numérico porque esa codificación dependerá del modelo que se elija después.
 
-* **`Data/`:** Contiene los insumos y los reportes resultantes:
-  * `septiembre2025.xls` y `marzo2026.xls`: Reportes HTML oficiales descargados del portal SBS.
-  * `septiembre2026_proyeccion.xlsx`: Documento Excel final de salida con tres pestañas (Matriz SBS proyectada, Resumen de Score Consenso por entidad y Transiciones detalladas por clasificadora).
-  * `septiembre2026_proyeccion.csv`: Matriz proyectada en formato CSV.
-  * `resumen_entidades_riesgo.csv`: Resumen consolidado de tendencia y score numérico.
-* **`src/`:** Código fuente en Python:
-  * `project_september2026.py`: Parser HTML de datos, cálculo del modelo de proyección de ratings y generación de archivos Excel/CSV de salida.
-  * `build_dashboard.py`: Script compilador que genera la interfaz gráfica interactiva.
-* **`index.html`:** Dashboard interactivo web autoejecutable. Permite filtrar la data proyectada de forma dinámica por tipo de entidad, nombre y periodo semestral.
+## Organización de `Data`
 
----
+```text
+Data/
+├── BM-00101_Boletin_Informativo_Mensual/
+│   ├── 2015/  # septiembre a diciembre
+│   ├── ...
+│   └── 2026/  # enero a mayo
+└── reportes_semestrales/
+    ├── 2012/
+    │   ├── marzo2012.xls
+    │   └── septiembre2012.xls
+    ├── ...
+    └── 2026/
+        └── marzo2026.xls
+```
 
-## 🛠️ Requisitos e Instrucciones de Uso
+`Data/` contiene los 29 reportes semestrales y los 129 boletines bancarios mensuales originales, organizados por año. No incluye proyecciones, archivos procesados ni resultados de modelos. Los derivados de la competencia se guardan exclusivamente en `outputs/competencia_historica/`.
 
-### Prerrequisitos
-Tener instalado Python 3.8+. Las dependencias necesarias se encuentran listadas en el archivo `requirements.txt`. Puedes instalarlas todas juntas ejecutando el siguiente comando en tu terminal:
+## Código fuente
+
+- `src/prepare_sbs_history.py`: carga y valida los 29 reportes; no predice ni genera resultados.
+- `tools/benchmark/benchmark_data.py`: extrae diez indicadores comunes de los boletines y construye variables históricas con cortes temporales.
+- `tools/benchmark/benchmark_models.py`: Ordered Logit regularizado, XGBoost y MLP de tres semillas.
+- `tools/benchmark/run_historical_benchmark.py`: ajusta, evalúa y documenta la competencia histórica junto con persistencia.
+- `docs/protocolo_competencia.md`: protocolo fijado antes de los resultados.
+- `tests/test_historical_benchmark.py`: controles de matemáticas, métricas, correspondencias y exclusión temporal.
+
+## Ejecución
 
 ```bash
 pip install -r requirements.txt
+python src/prepare_sbs_history.py
 ```
 
-### Ejecución del Pipeline
-Si modificas los archivos origen o deseas actualizar los datos de la proyección, puedes volver a generar los resultados y el dashboard ejecutando en la raíz del proyecto:
+El programa informa cuántos reportes, entidades y clasificaciones logró cargar y termina con el mensaje `No se ejecuto ninguna prediccion.` No escribe archivos derivados.
 
-1. **Calcular la proyección de riesgo:**
-   ```bash
-   python src/project_september2026.py
-   ```
-2. **Recompilar el Dashboard Interactivo:**
-   ```bash
-   python src/build_dashboard.py
-   ```
+Para utilizar el historial desde el futuro código del modelo:
 
-Una vez completado, puedes abrir el archivo `index.html` directamente en tu navegador favorito para visualizar los resultados interactivos.
+```python
+from prepare_sbs_history import load_all_semester_reports
+
+history = load_all_semester_reports()
+datos_por_entidad = history.wide
+datos_por_agencia = history.long
+control_de_calidad = history.quality
+```
+
+## Competencia histórica
+
+Preparación de un entorno local en Windows y ejecución:
+
+```powershell
+python -m venv .venv-benchmark
+.\.venv-benchmark\Scripts\python.exe -m pip install -r requirements-benchmark.txt
+.\.venv-benchmark\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv-benchmark\Scripts\python.exe tools/benchmark/run_historical_benchmark.py
+```
+
+Cada ejecución crea una carpeta nueva, nunca sobrescribe los XLS. Entrega `RESULTADOS.md`, métricas, predicciones históricas, parámetros seleccionados, advertencias, versiones y huellas de las fuentes en JSON.
+
+- Validación para seleccionar parámetros: cinco cortes de marzo 2022 a marzo 2024.
+- Prueba final: septiembre 2024, marzo 2025, septiembre 2025 y marzo 2026.
+- Parámetros congelados antes de la prueba; cada corte se entrena con el historial anterior.
+- Todas las entidades compiten con historial; los bancos vinculables compiten además con boletines. Un tercer brazo usa esos mismos bancos sin indicadores para medir su aporte.
+- Criterio principal: nota exacta. También se muestran cambios, rebajas, error ordinal, probabilidades y resultados específicos de septiembre.
+- Ordered Logit es acumulativo con penalización L2 y efectos categóricos; no se presenta como implementación completa del modelo multivariado jerárquico del artículo.
+
+### Límite de disponibilidad histórica
+
+Para septiembre se utilizan boletines como máximo de mayo; para marzo, de noviembre. Se supone disponibilidad dos fines de mes después del período y se respeta cualquier fecha de actualización explícita posterior. Las versiones originales no están disponibles para todos los archivos: el backtest es conservador, pero no una reconstrucción point-in-time certificada.
+
+El pronóstico de septiembre 2026 y la explicación SHAP, si procede, quedan para una etapa posterior.
+
+## Primera ejecución
+
+[Resultados completos](outputs/competencia_historica/20260908T043556Z/RESULTADOS.md).
+
+XGBoost obtuvo 503/555 aciertos globales frente a 500/555 de persistencia. En bancos con boletines, persistencia obtuvo 143/149 y Ordered Logit y XGBoost 142/149. La ventaja global de XGBoost es pequeña y su intervalo descriptivo incluye cero; no prueba superioridad estable. Los ajustes MLP registraron límites de convergencia y sus resultados son provisionales bajo el presupuesto fijado. No se alteraron los hiperparámetros tras ver la prueba.

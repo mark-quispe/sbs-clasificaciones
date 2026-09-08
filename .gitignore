@@ -10,6 +10,7 @@ __pycache__/
 # Virtual Environments
 venv/
 .venv/
+.venv-benchmark/
 env/
 
 # IDE / Editor configuration
@@ -29,3 +30,9 @@ Desktop.ini
 
 # Temporary / Log files
 *.log
+
+# Sesiones locales del scraper; no publicar cookies
+**/sbs_cookies.json
+
+# Copias de descarga: los originales de trabajo ya están en Data/
+tools/scraping_sbs/descargas_sbs/BM-00101_Boletin_Informativo_Mensual/
