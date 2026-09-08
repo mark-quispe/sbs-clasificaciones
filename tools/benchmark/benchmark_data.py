@@ -11,7 +11,7 @@ import openpyxl
 import pandas as pd
 import xlrd
 
-from src.prepare_sbs_history import PROJECT_ROOT, entity_identifier, load_all_semester_reports
+from src.prepare_sbs_history import PROJECT_ROOT, entity_identifier, load_all_semester_reports, semester_index
 
 RATINGS = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E']
 RANK = {r: i for i, r in enumerate(RATINGS)}
@@ -147,32 +147,41 @@ def finance_features(monthly, entity, target):
     return features, sources
 
 
-def build_dataset():
-    history = load_all_semester_reports()
-    monthly, manifest, unmatched = load_monthly()
+def make_feature_row(valid, monthly, entity, name, agency, target):
+    """One causal feature row, shared by backtests and live inference. No target label."""
+    before = valid[(valid.Entidad_ID == entity) & (valid.Periodo < target)]
+    agency_history = before[before.Agencia == agency]
+    previous = agency_history.iloc[-1] if len(agency_history) else None
+    previous2 = agency_history.iloc[-2] if len(agency_history)>1 else None
+    latest_entity = before[before.Periodo == before.Periodo.max()] if len(before) else before
+    rec = dict(target=target, entity=entity, name=name, agency=agency,
+               sector=str(before.iloc[-1].Tipo) if len(before) else 'UNKNOWN',
+               prev=RANK[previous.Rating] if previous is not None else np.nan,
+               prev_label=previous.Rating if previous is not None else 'MISSING',
+               prev2_label=previous2.Rating if previous2 is not None else 'MISSING',
+               history_count=len(agency_history),
+               prev_age=semester_index(target)-int(previous.Orden_Semestral) if previous is not None else np.nan,
+               entity_prev_mean=latest_entity.Rating.map(RANK).mean(),
+               season=str(target.month), has_finance=False)
+    features, sources = finance_features(monthly, entity, target)
+    if features:
+        rec.update(features)
+        rec['has_finance'] = True
+    return rec, sources
+
+
+def build_dataset(history=None, monthly_bundle=None):
+    history = history if history is not None else load_all_semester_reports()
+    monthly, original_manifest, unmatched = monthly_bundle if monthly_bundle is not None else load_monthly()
+    manifest = list(original_manifest)
     long = history.long
     valid = long[long.Rating.isin(RATINGS)].sort_values(['Periodo','Entidad_ID','Agencia'])
     records, financial_sources = [], []
     for row in valid.itertuples(index=False):
-        before = valid[(valid.Entidad_ID == row.Entidad_ID) & (valid.Periodo < row.Periodo)]
-        agency_history = before[before.Agencia == row.Agencia]
-        previous = agency_history.iloc[-1] if len(agency_history) else None
-        previous2 = agency_history.iloc[-2] if len(agency_history)>1 else None
-        latest_entity = before[before.Periodo == before.Periodo.max()] if len(before) else before
-        rec = dict(target=row.Periodo, entity=row.Entidad_ID, name=row.Entidad,
-                   agency=row.Agencia, sector=str(before.iloc[-1].Tipo) if len(before) else 'UNKNOWN',
-                   y=RANK[row.Rating], rating=row.Rating,
-                   prev=RANK[previous.Rating] if previous is not None else np.nan,
-                   prev_label=previous.Rating if previous is not None else 'MISSING',
-                   prev2_label=previous2.Rating if previous2 is not None else 'MISSING',
-                   history_count=len(agency_history),
-                   prev_age=(row.Orden_Semestral-int(previous.Orden_Semestral)) if previous is not None else np.nan,
-                   entity_prev_mean=latest_entity.Rating.map(RANK).mean(),
-                   season=str(row.Periodo.month), has_finance=False)
-        features, sources = finance_features(monthly,row.Entidad_ID,row.Periodo)
-        if features:
-            rec.update(features)
-            rec['has_finance'] = True
+        rec, sources = make_feature_row(valid, monthly, row.Entidad_ID, row.Entidad,
+                                       row.Agencia, row.Periodo)
+        rec.update(y=RANK[row.Rating], rating=row.Rating)
+        if sources:
             financial_sources.append(dict(target=str(row.Periodo.date()),entity=row.Entidad_ID,
                                           agency=row.Agencia,sources=sources))
         records.append(rec)

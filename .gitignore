@@ -34,5 +34,8 @@ Desktop.ini
 # Sesiones locales del scraper; no publicar cookies
 **/sbs_cookies.json
 
+# Runtime de exportación Excel: unión local, no datos ni dependencias versionadas
+node_modules/
+
 # Copias de descarga: los originales de trabajo ya están en Data/
 tools/scraping_sbs/descargas_sbs/BM-00101_Boletin_Informativo_Mensual/

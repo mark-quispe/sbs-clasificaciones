@@ -1,0 +1,3 @@
+# El pronóstico reutiliza las mismas versiones/familias de la competencia.
+-r requirements-benchmark.txt
+joblib>=1.4

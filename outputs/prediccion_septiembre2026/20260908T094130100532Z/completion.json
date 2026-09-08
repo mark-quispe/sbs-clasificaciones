@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "summary": {
+    "entities": 79,
+    "predicted_ratings": 150,
+    "financial_predictions": 42,
+    "historical_predictions": 108,
+    "not_estimated": 324,
+    "changes": 0,
+    "routing_disagreements": 0,
+    "ratings": {
+      "A": 44,
+      "A-": 32,
+      "A+": 25,
+      "C": 13,
+      "B+": 12,
+      "C+": 8,
+      "B": 5,
+      "C-": 4,
+      "B-": 4,
+      "D+": 2,
+      "D": 1
+    }
+  },
+  "outputs": [
+    {
+      "path": "Data/reporte semestral 2026.json",
+      "sha256": "1ddc8aafcde5a8fb8df3e4b99e245582ce37601a3a20abf4003e7f4b80ecee72"
+    },
+    {
+      "path": "Data/reporte semestral 2026.xlsx",
+      "sha256": "69c0959d8a9e91918ebf1928704bbe84715e8ea03f3e1c352c49511f3e4ed7cd"
+    }
+  ]
+}

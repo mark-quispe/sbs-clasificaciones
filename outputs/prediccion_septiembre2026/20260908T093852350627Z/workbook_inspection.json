@@ -1,0 +1,27 @@
+{
+  "recordCount": 5,
+  "truncated": true,
+  "metadata": {
+    "revision": "y6p06q",
+    "target": {
+      "id": "wb/ohs51q",
+      "beforeLines": 0,
+      "afterLines": 0
+    },
+    "kind": {
+      "requested": "workbook,sheet,table",
+      "tokens": [
+        "workbook",
+        "sheet",
+        "table"
+      ]
+    },
+    "include": {
+      "tokens": []
+    },
+    "exclude": {
+      "tokens": []
+    },
+    "notices": []
+  }
+}
