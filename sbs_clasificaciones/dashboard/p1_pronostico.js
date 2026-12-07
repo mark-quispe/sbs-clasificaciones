@@ -128,7 +128,9 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
   const leyendaComparacion = el("div", { class: "leyenda leyenda-comparacion", hidden: true },
     el("span", { class: "item" }, el("span", { class: "comp-nota ok", text: "✓ acertó" }), "La proyección dio la misma categoría que el reporte real"),
     el("span", { class: "item" }, el("span", { class: "comp-nota error", text: "✗ proy. C-" }), "La proyección dio otra categoría (la indicada)"),
-    el("span", { class: "item" }, el("span", { class: "comp-nota ausente", text: "no figura" }), "Proyectada, pero ausente del reporte real"),
+    el("span", { class: "item" }, el("span", { class: "comp-nota ausente", text: "tipo excluido" }), "La SBS dejó de incluir ese tipo de entidad (p. ej., cooperativas)"),
+    el("span", { class: "item" }, el("span", { class: "comp-nota ausente", text: "sin esta clasif." }), "La entidad sigue, pero esa clasificadora ya no la califica (sin RET)"),
+    el("span", { class: "item" }, el("span", { class: "comp-nota ausente", text: "entidad salió" }), "La entidad ya no aparece en el reporte real"),
     el("span", { class: "item" }, el("span", { class: "comp-nota nueva", text: "nueva" }), "En el reporte real, sin proyección (no estaba en el reporte base)"));
   panel.append(tituloResultado, resumen, bloqueVigilancia, notaTabla,
     contTabla,
@@ -145,6 +147,13 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
   const apoyoDe = (p, ent) => ((APOYO.periodos[p] || {}).entidades || {})[ent] || null;
 
   const comparando = () => estado.periodo === COMP && REAL !== null;
+  // Por qué una calificación proyectada no tiene resultado en el reporte real (no es un RET).
+  const AUSENCIA = {
+    tipo: { corto: "tipo excluido", largo: (f) => `El reporte real ya no incluye «${f.tipo}»: la SBS dejó de publicar este tipo de entidad.` },
+    clasificadora: { corto: "sin esta clasif.", largo: (f) => `La entidad sigue en el reporte real, pero ${f.cla} ya no la califica (sin marca RET).` },
+    entidad: { corto: "entidad salió", largo: (f) => `La entidad ya no aparece en el reporte real con ninguna clasificadora.` },
+  };
+  const notaAusencia = (f) => el("span", { class: "comp-nota ausente", text: AUSENCIA[f.ausencia || "entidad"].corto, title: AUSENCIA[f.ausencia || "entidad"].largo(f) });
   // Movimiento de la calificación real respecto del reporte base (el mismo criterio que la proyección).
   const movimientoReal = (cat, prev) => {
     if (cat === "RET") return "ret";
@@ -161,9 +170,11 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
       if (!comparando()) return proy;
       // Cada calificación proyectada lleva la publicada en el reporte real; las del real sin proyección se agregan como «nuevas».
       const reales = new Map(HIST.filter((h) => h.p === OBJ).map((h) => [`${h.ent}|${h.cla}`, h]));
+      const tiposReal = new Set([...reales.values()].map((h) => h.tipo)), entsReal = new Set([...reales.values()].map((h) => h.ent));
       for (const f of proy) {
         const h = reales.get(`${f.ent}|${f.cla}`);
         if (h) { f.real = { cat: h.cat, mov: movimientoReal(h.cat, f.prev) }; reales.delete(`${f.ent}|${f.cla}`); }
+        else f.ausencia = !tiposReal.has(f.tipo) ? "tipo" : entsReal.has(f.ent) ? "clasificadora" : "entidad";
       }
       const nuevas = [...reales.values()].map((h) => {
         const prev = (histPorClave.get(`${h.ent}|${h.cla}|${G.reporte_previo}`) || {}).cat || null;
@@ -247,7 +258,7 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
     };
     const asientoComp = (nombre, c) => el("div", { class: "asiento comp", title: `Proyección vs real ${etiquetaSBS(OBJ)} · ` +
         `${c.n} calificaciones en ambos · ${nombreModelo(estado.modelo)}` +
-        (c.ausentes ? ` · ${c.ausentes} ya no figuran` : "") + (c.nuevas ? ` · ${c.nuevas} ${c.nuevas === 1 ? "nueva" : "nuevas"}` : "") },
+        (c.ausentes ? ` · ${c.ausentes} sin resultado en el reporte real` : "") + (c.nuevas ? ` · ${c.nuevas} ${c.nuevas === 1 ? "nueva" : "nuevas"}` : "") },
       el("div", { class: "grupo-nombre", text: nombre }),
       el("div", { class: "cifra", title: `${c.exacta} de ${c.n} con la misma categoría` },
         textoAnimado(`comp|${nombre}|a`, pct(c.exacta / c.n)), el("small", { text: "categoría acertada" })),
@@ -349,8 +360,8 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
     const props = (texto) => ({ "aria-label": `${f.ent} — ${f.cla}\n${texto}`, onclick: () => abrirDetalle(f),
       onpointerenter: (e) => TIP.mostrar(contenidoTip(f), e), onpointermove: (e) => TIP.mover(e), onpointerleave: () => TIP.ocultar() });
     if (!f.real) {
-      const chip = chipCalif(f.cat, f.mov, Object.assign(props(`Proyección ${f.cat}; no figura en el reporte real`), { class: "calif mantiene ausente" }));
-      return el("div", { class: "comp" }, chip, el("span", { class: "comp-nota ausente", text: "no figura" }));
+      const chip = chipCalif(f.cat, f.mov, Object.assign(props(`Proyección ${f.cat}; ${AUSENCIA[f.ausencia || "entidad"].largo(f)}`), { class: "calif mantiene ausente" }));
+      return el("div", { class: "comp" }, chip, notaAusencia(f));
     }
     const acierto = f.real.cat === f.cat;
     const chip = chipCalif(f.real.cat, f.real.mov, props(f.nueva ? `Real ${f.real.cat}; sin proyección`
@@ -389,7 +400,7 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
           const f = visibles.get(k), [texto, p, clase] = masProbable(v.f);
           return [v.puesto, el("button", { type: "button", class: "enlace fuerte", text: f.ent, title: "Abrir la ficha", onclick: () => abrirDetalle(f) }),
             corto(f.cla), f.prev, chipCalif(f.cat, f.mov), el("span", { class: `tendencia ${clase}`, text: `${texto} (${pct(p, 0)})` }), pct(v.p, 0),
-            `${v.f.modelos_que_predicen_cambio} de 4`, ...(comparando() ? [f.real ? chipCalif(f.real.cat, f.real.mov) : el("span", { class: "comp-nota ausente", text: "no figura" })] : [])];
+            `${v.f.modelos_que_predicen_cambio} de 4`, ...(comparando() ? [f.real ? chipCalif(f.real.cat, f.real.mov) : notaAusencia(f)] : [])];
         })) : el("p", { class: "nota", text: "Ninguna calificación en vigilancia con los filtros actuales." }));
   }
 
@@ -428,7 +439,7 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
     }
     if (f.proy && f.real) nodos.push(el("div", { class: "tip-cambio tip-real" }, el("span", { class: "tip-pie", text: `Real ${etiquetaPeriodo(OBJ)}:` }),
       chipCalif(f.real.cat, f.real.mov), el("span", { text: f.real.cat === f.cat ? "✓ la proyección acertó" : `✗ la proyección daba ${f.cat}` })));
-    if (f.proy && comparando() && !f.real) nodos.push(el("div", { class: "tip-pie", text: `No figura en el reporte real de ${etiquetaPeriodo(OBJ)}.` }));
+    if (f.proy && comparando() && !f.real) nodos.push(el("div", { class: "tip-pie", text: `Sin resultado en ${etiquetaPeriodo(OBJ)}: ${AUSENCIA[f.ausencia || "entidad"].largo(f)} No cuenta en los aciertos.` }));
     if (f.nueva) nodos.push(el("div", { class: "tip-pie", text: "Nueva en el reporte real: no tenía proyección." }));
     const vig = f.proy ? vigilados.get(`${f.ent}|${f.cla}`) : null;
     if (vig) nodos.push(el("div", { class: "tip-pie tip-vigilancia", text: `● En vigilancia: puesto ${vig.puesto} por probabilidad de cambio (${pct(vig.p, 0)})` }));
@@ -543,8 +554,8 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
       dato(`Clasificación ${anterior}`, f.prev ? grande(f.prev, "mantiene") : null),
       dato("Movimiento", f.mov === "sube" ? "Sube" : f.mov === "baja" ? "Baja" : (f.prev ? "Se mantiene" : "Sin periodo anterior"))));
     if (f.proy && comparando()) cuerpo.append(el("div", { class: "fila-dato" },
-      dato(`Publicada en el reporte real (${REAL.archivo})`, f.real ? grande(f.real.cat, f.real.mov) : "No figura"),
-      dato("Resultado de la proyección", !f.real ? "Sin comparación" : f.real.cat === f.cat ? "✓ Acertó la categoría" : `✗ No acertó (proyectaba ${f.cat})`)));
+      dato(`Publicada en el reporte real (${REAL.archivo})`, f.real ? grande(f.real.cat, f.real.mov) : AUSENCIA[f.ausencia || "entidad"].largo(f)),
+      dato("Resultado de la proyección", !f.real ? "Sin comparación (no cuenta)" : f.real.cat === f.cat ? "✓ Acertó la categoría" : `✗ No acertó (proyectaba ${f.cat})`)));
 
     if (f.proy) {
       const r = f.ref;
@@ -668,7 +679,7 @@ pestana("pronostico", `Proyección ${G.objetivo_nombre}`, (panel) => {
     const cab = ["periodo", "tipo_entidad", "entidad", "clasificadora", "clasificacion", "clasificacion_anterior", "movimiento", "p_baja", "p_mantiene", "p_sube", ...(comparando() ? ["clasificacion_real"] : [])];
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const csv = [cab.join(","), ...vigentes.map((f) => [etiquetaSBS(f.p), f.tipo, f.ent, f.cla, f.cat, f.prev, f.mov,
-      (f.ref || {}).p_baja, (f.ref || {}).p_mantiene, (f.ref || {}).p_sube, ...(comparando() ? [f.real ? f.real.cat : "no figura"] : [])].map(esc).join(","))].join("\n");
+      (f.ref || {}).p_baja, (f.ref || {}).p_mantiene, (f.ref || {}).p_sube, ...(comparando() ? [f.real ? f.real.cat : AUSENCIA[f.ausencia || "entidad"].corto] : [])].map(esc).join(","))].join("\n");
     const nombre = `clasificaciones_${pDe(estado.periodo)}${comparando() ? "_proyeccion_vs_real" : esProyeccion() ? "_proyeccion" : ""}.csv`;
     const a = el("a", { href: URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })), download: nombre });
     document.body.append(a); a.click(); a.remove();

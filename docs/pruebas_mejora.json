@@ -25,7 +25,7 @@
       },
       {
         "titulo": "Las clasificadoras se mueven juntas",
-        "texto": "Si otra clasificadora de la misma entidad cambia en el mismo semestre, la probabilidad de cambio sube de 6 % a 34 %. Pero ese movimiento se publica en el mismo reporte que se quiere proyectar: no está disponible al momento de proyectar."
+        "texto": "Si otra clasificadora de la misma entidad cambia en el mismo semestre, la probabilidad de cambio sube de 6 % a 34 %. Pero ese movimiento se publica en el mismo reporte que se quiere proyectar: no está disponible al momento de proyectar. Y no es tan seguido como parece: cuando una clasificadora sube a una entidad, la otra la acompaña en el mismo semestre solo el 25 % de las veces (38 % en bajadas). En septiembre 2026 las dos acompañaron, pero en la historia marcar al «hermano» sumó 1 acierto por cada 65 marcas extra."
       },
       {
         "titulo": "Los umbrales no se trasladan",
@@ -169,6 +169,50 @@
       "acierta_sep": 1,
       "marca_sep": 6,
       "decision": "Sin ventaja sobre XGBoost solo; se mantiene un único modelo."
+    },
+    {
+      "nombre": "Cuota contando entidades",
+      "idea": "Elegir las entidades con mayor señal y marcar todas sus clasificadoras, en vez de pares sueltos.",
+      "f1_hist": 0.147,
+      "marca_hist": 263,
+      "acierta_hist": 29,
+      "f1_sep": 0.455,
+      "acierta_sep": 5,
+      "marca_sep": 16,
+      "decision": "Descartada: 5 de 6 en septiembre, pero casi duplica las marcas y baja el F1 histórico de 0,189 a 0,147."
+    },
+    {
+      "nombre": "Cuota + subir también al hermano con igual calificación",
+      "idea": "Tras la cuota, marcar como subida a las otras clasificadoras de la entidad que tenían la misma categoría.",
+      "f1_hist": 0.158,
+      "marca_hist": 199,
+      "acierta_hist": 26,
+      "f1_sep": 0.588,
+      "acierta_sep": 5,
+      "marca_sep": 11,
+      "decision": "Descartada: en septiembre da 5 de 6, pero en los 17 reportes previos agregó 65 marcas para 1 acierto más. Adoptarla sería ajustar la regla al examen."
+    },
+    {
+      "nombre": "Variables de relación entre clasificadoras",
+      "idea": "Si otra clasificadora subió o bajó en el último año, su cambio medio y la brecha con la mejor y la peor de las otras (XGBoost reentrenado).",
+      "f1_hist": 0.158,
+      "marca_hist": 134,
+      "acierta_hist": 21,
+      "f1_sep": 0.286,
+      "acierta_sep": 2,
+      "marca_sep": 8,
+      "decision": "Descartada: peor en la historia (0,158; solo brechas 0,166). El modelo ya tiene nivel y cambio de las otras clasificadoras."
+    },
+    {
+      "nombre": "Mezcla de dirección según los últimos reportes",
+      "idea": "Total de cambios con 8 reportes, pero reparto entre subidas y bajadas según los últimos 1, 2 o 4.",
+      "f1_hist": 0.167,
+      "marca_hist": 132,
+      "acierta_hist": 22,
+      "f1_sep": 0.462,
+      "acierta_sep": 3,
+      "marca_sep": 7,
+      "decision": "Descartada: menos falsas alarmas en septiembre, pero peor en la historia (0,151 a 0,167)."
     }
   ],
   "separacion": {
@@ -197,5 +241,5 @@
       }
     ]
   },
-  "conclusion": "El límite viene de la información disponible, no del modelo: variables nuevas, ensambles y separar bancos no mejoran la historia. Lo que sí mejora es la regla de decisión: con la cuota por dirección XGBoost pasa de 0,163 a 0,189 de F1 de cambios histórico y de 0 a 3 de 6 cambios en septiembre 2026. Ese 3 de 6 tiene algo de suerte: con ventanas vecinas salen 2 o 3, y en un semestre típico la regla acierta 1 o 2 cambios. Superar el techo exigiría información que hoy no está en Data/: perspectivas (outlooks) de las clasificadoras, fechas de comité o estados financieros de las entidades no bancarias."
+  "conclusion": "El límite viene de la información disponible, no del modelo: variables nuevas, ensambles y separar bancos no mejoran la historia. Lo que sí mejora es la regla de decisión: con la cuota por dirección XGBoost pasa de 0,163 a 0,189 de F1 de cambios histórico y de 0 a 3 de 6 cambios en septiembre 2026. Ese 3 de 6 tiene algo de suerte: con ventanas vecinas salen 2 o 3, y en un semestre típico la regla acierta 1 o 2 cambios. Superar el techo exigiría información que hoy no está en Data/: perspectivas (outlooks) de las clasificadoras, fechas de comité o estados financieros de las entidades no bancarias. Las pruebas para llegar a 5 o 6 de 6 (cuota por entidad, marcar al hermano, variables entre clasificadoras, mezcla de dirección) solo mejoran septiembre y empeoran la historia; CMAC Piura (MicroRate) queda en el puesto 123 de 150, sin señal en los datos. Se mantiene la cuota por dirección."
 }

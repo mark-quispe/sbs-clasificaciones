@@ -20,3 +20,11 @@ cd experimentos; python regla_direccion.py
 
 El reporte real de septiembre 2026 (`septiembre2026.xls`) solo se usa para calificar; ninguna prueba lo usa para
 entrenar ni para elegir parámetros.
+
+Pruebas para pasar de 3 a 5 o 6 de 6 (todas descartadas, ver `docs/pruebas_mejora.json`):
+
+| Script | Qué prueba |
+|---|---|
+| `entidad_cuota.py` | Cuota contando entidades, señal mezclada con la de la entidad, y mezcla de dirección según los últimos reportes |
+| `comovimiento.py` | Cuán seguido otra clasificadora acompaña el cambio, y marcar al «hermano» tras la cuota |
+| `entre_clasificadoras.py` | Variables de relación entre clasificadoras con XGBoost (reentrena walk-forward) |

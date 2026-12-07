@@ -127,7 +127,7 @@ function actualizarTodo(periodo) {
   aplicarImportados();
   // El real del periodo proyectado abre directamente la comparación con la proyección.
   if (periodo) ENLACES.reportePendiente = { periodo: periodo === G.objetivo ? "comparacion" : periodo, entidad: null };
-  reconstruirPestanas(["pronostico", "semestral"]);
+  reconstruirPestanas(["pronostico", "semestral", "modelos"]);
   pintarBarraImportacion();
 }
 

@@ -34,7 +34,7 @@ pestana("modelos", "Comparativo de modelos", (panel) => {
   ));
 
   // Examen: la proyección frente al reporte real ya publicado (solo se muestra; no entrenó ni eligió nada).
-  const EX = M.examen;
+  const EX = IMPORTADOS.has(G.objetivo) ? M.examen : null;
   if (EX) {
     const EM = Object.fromEntries(EX.metricas.map((x) => [x.modelo, x]));
     const movDe = (prev, cat) => { const a = CATS.indexOf(prev), b = CATS.indexOf(cat); return a < 0 || b < 0 || a === b ? "mantiene" : b < a ? "sube" : "baja"; };
@@ -51,7 +51,7 @@ pestana("modelos", "Comparativo de modelos", (panel) => {
     panel.append(el("section", { class: "tarjeta", style: "margin-bottom:28px" },
       el("header", {}, el("div", {}, el("h3", { text: `Examen: proyección frente al reporte real de ${G.objetivo_nombre}` }),
         el("p", { class: "nota", text: `${EX.reporte} se publicó después de la proyección: no se usó para entrenar ni para elegir el modelo. ` +
-          `Cuentan ${EX.comparables} pares comparables. No cuentan ${EX.retiradas} ${EX.retiradas === 1 ? "retiro" : "retiros"} y ${EX.no_figuran} pares que ya no figuran (un retiro puede deberse al fin del contrato con la clasificadora, no a un cambio de calidad); ` +
+          `Cuentan ${EX.comparables} pares comparables. No cuentan ${EX.retiradas} ${EX.retiradas === 1 ? "retiro" : "retiros"} y ${EX.no_figuran} pares sin resultado en el reporte real: la SBS dejó de incluir las cooperativas, algunas clasificadoras dejaron de calificar a una entidad sin marcar RET y otras entidades salieron del reporte. Ni retiros ni ausencias implican un cambio de calidad; ` +
           `${EX.pares_nuevos} pares nuevos no tenían proyección.` }))),
       el("div", { class: "vista-tabla fija" }, tablaDatos(
         [{ t: "Modelo" }, { t: "F1 de cambios", num: true }, { t: "Cambios marcados", num: true }, { t: "Acertados", num: true },
@@ -280,8 +280,8 @@ pestana("modelos", "Comparativo de modelos", (panel) => {
       el("h4", { text: "Variantes probadas", style: "margin:20px 0 8px" }),
       el("div", { class: "vista-tabla fija" }, tablaDatos(
         [{ t: "Variante" }, { t: "Idea" }, { t: "F1 histórico", num: true }, { t: "Acierta (marca) de 131", num: true },
-          { t: `${G.objetivo_nombre}: acierta de 6`, num: true }, { t: "Decisión" }],
-        PM.pruebas.map((x) => [x.nombre, x.idea, fmt(x.f1_hist, 3), `${x.acierta_hist} (${x.marca_hist})`, `${x.acierta_sep} (marca ${x.marca_sep})`, x.decision]))),
+          ...(IMPORTADOS.has(G.objetivo) ? [{ t: `${G.objetivo_nombre}: acierta de 6`, num: true }] : []), { t: "Decisión" }],
+        PM.pruebas.map((x) => [x.nombre, x.idea, fmt(x.f1_hist, 3), `${x.acierta_hist} (${x.marca_hist})`, ...(IMPORTADOS.has(G.objetivo) ? [`${x.acierta_sep} (marca ${x.marca_sep})`] : []), x.decision]))),
       el("h4", { text: PM.separacion.titulo, style: "margin:20px 0 8px" }),
       el("p", { class: "texto", text: PM.separacion.texto }),
       el("div", { class: "vista-tabla fija" }, tablaDatos(
