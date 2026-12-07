@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyección de Clasificaciones {{ general.objetivo_nombre }}</title>
+<style>{{ estilos }}</style>
+<script>{{ plotly }}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<header class="portada contenedor">
+  <aside class="equipo" aria-label="Integrantes del equipo">
+    <div class="equipo-titulo"><svg class="silueta" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21.5c.9-4.6 4.3-7.2 8.5-7.2s7.6 2.6 8.5 7.2z" fill="currentColor"/></svg><span>Equipo</span></div>
+    <ul>
+      {%- for p in general.integrantes %}
+      <li style="--n: {{ loop.index0 }}">
+        <span class="monograma" aria-hidden="true"><span class="cara frente">{{ p.iniciales }}</span><span class="cara dorso"><svg class="silueta" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21.5c.9-4.6 4.3-7.2 8.5-7.2s7.6 2.6 8.5 7.2z" fill="currentColor"/></svg></span></span>
+        <span class="nombre">{{ p.nombre }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </aside>
+  <div class="titulares">
+    <h1>Clasificaciones e Informes Semestrales <em>de las Empresas Clasificadoras de Riesgo</em></h1>
+    <p class="bajada">Proyección de {{ general.objetivo_nombre | lower }} a partir del reporte de {{ general.reporte_previo_nombre | lower }} y los boletines hasta {{ general.corte_boletin_nombre | lower }}.
+      No es una clasificación oficial: no representa a las clasificadoras ni a la SBS.</p>
+  </div>
+</header>
+<nav class="pestanas" aria-label="Secciones">
+  <div class="contenedor">
+    <div id="barra-pestanas" role="tablist"></div>
+    <button id="boton-tema" class="boton discreto tema" type="button">Tema</button>
+  </div>
+</nav>
+<section class="sin-js contenedor" aria-label="Proyección {{ general.objetivo_nombre }} (vista sin JavaScript)">
+  <p class="sin-js-aviso">Vista simplificada: este visor no ejecuta JavaScript. Para filtros, fichas, gráficos y las demás pestañas,
+    abra el archivo en un navegador (Chrome, Safari, Edge; en el celular: «Abrir con…» o «Compartir → Abrir en el navegador»).</p>
+  <h2 class="seccion-titulo">Proyección {{ general.objetivo_etiqueta }} · {{ general.modelos[general.modelo_seleccionado] }}</h2>
+  <p class="nota-linea">{{ estatica.pares }} clasificaciones · ▲ {{ estatica.sube }} suben · ▼ {{ estatica.baja }} bajan.
+    Entre paréntesis, la calificación de {{ general.reporte_previo_nombre }} cuando la proyección la cambia.</p>
+  <div class="reporte-envoltura">
+    <table class="reporte">
+      <thead><tr><th class="izq">Entidad</th>{% for c in estatica.clasificadoras %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {%- for nombre_grupo, entidades in estatica.grupos %}
+        <tr class="grupo"><td colspan="{{ estatica.clasificadoras | length + 1 }}">{{ nombre_grupo }}<span class="cuenta">{{ entidades | length }} entidades</span></td></tr>
+        {%- for e in entidades %}
+        <tr><td class="izq entidad">{{ e.nombre }}</td>
+          {%- for c in estatica.clasificadoras %}{% set f = e.celdas.get(c) %}
+          <td>{% if f %}<span class="calif {{ f.mov }}">{{ f.cat }}{% if f.mov == "sube" %}<span class="marca">▲</span>{% elif f.mov == "baja" %}<span class="marca">▼</span>{% endif %}</span>{% if f.mov != "mantiene" %} <small>({{ f.prev }})</small>{% endif %}{% endif %}</td>
+          {%- endfor %}</tr>
+        {%- endfor %}
+      {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<main id="principal" class="contenedor"></main>
+<footer class="pie contenedor">
+  <span class="firma">{{ general.autores | join(" · ") }}</span>
+  <span>Proyecto académico elaborado exclusivamente con los archivos de la carpeta Data/ (reportes semestrales y boletines mensuales de la SBS) · Generado el {{ general.generado }}</span>
+</footer>
+<dialog id="detalle" class="detalle"></dialog>
+<script type="application/json" id="importados">[]</script>
+<script type="application/json" id="datos">{{ datos }}</script>
+<script>{{ app }}</script>
+</body>
+</html>

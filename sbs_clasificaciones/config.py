@@ -1,0 +1,55 @@
+"""Carga de la configuración del proyecto (config/proyecto.yaml)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+import yaml
+
+RAIZ = Path(__file__).resolve().parent.parent
+ARCHIVO_CONFIG = RAIZ / "config" / "proyecto.yaml"
+
+
+@dataclass(frozen=True)
+class Rutas:
+    datos_crudos: Path
+    semestrales: Path
+    boletines: Path
+    salidas: Path
+    auditoria: Path
+    intermedios: Path
+    alias_entidades: Path
+
+
+@dataclass(frozen=True)
+class Configuracion:
+    rutas: Rutas
+    objetivo_anio: int
+    objetivo_mes: int
+    rezago_boletin_meses: int
+    categorias: tuple[str, ...]
+    especiales: dict[str, str]
+    hojas_boletin: dict[str, str]
+
+    @property
+    def nivel_categoria(self) -> dict[str, int]:
+        """Posición ordinal de cada categoría: 0 = A+ (mejor) ... 12 = E (peor)."""
+        return {c: i for i, c in enumerate(self.categorias)}
+
+
+@lru_cache(maxsize=1)
+def cargar_config(archivo: Path = ARCHIVO_CONFIG) -> Configuracion:
+    with open(archivo, encoding="utf-8") as fh:
+        crudo = yaml.safe_load(fh)
+    rutas = Rutas(**{k: RAIZ / v for k, v in crudo["rutas"].items()})
+    return Configuracion(
+        rutas=rutas,
+        objetivo_anio=int(crudo["objetivo"]["anio"]),
+        objetivo_mes=int(crudo["objetivo"]["mes"]),
+        rezago_boletin_meses=int(crudo["corte_informacion"]["rezago_boletin_meses"]),
+        categorias=tuple(crudo["escala"]["categorias"]),
+        especiales=dict(crudo["escala"]["especiales"]),
+        hojas_boletin=dict(crudo["boletin"]["hojas_extraer"]),
+    )

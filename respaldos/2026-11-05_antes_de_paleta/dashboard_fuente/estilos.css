@@ -1,0 +1,799 @@
+/* Identidad visual: informe financiero editorial.
+   Papel cálido + tinta (claro) y petróleo profundo (oscuro), acento latón, titulares serif (Palatino),
+   cifras y rótulos en Bahnschrift (DIN). De la referencia SBS solo se conserva la estructura de la tabla
+   de clasificaciones (tipo | entidad | una columna por clasificadora) para facilitar la comparación.
+   Movimiento de una calificación: marco verde ▲ si sube, marco rojo ▼ si baja (par validado para daltonismo);
+   calificación retirada (RET): marco ámbar con triángulo de alerta ⚠. */
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f4f1ea;
+  --surface-1: #fbf9f4;
+  --surface-2: #ece7dc;
+  --text-primary: #1c2129;
+  --text-secondary: #4a4f58;
+  --text-muted: #7a776f;
+  --grid: #e4dfd3;
+  --axis: #b9b2a3;
+  --border: #d9d2c3;
+  --rule: #1c2129;
+  --laton: #a2741f;
+  --accent: #0e5a6b;
+  --accent-wash: rgba(14, 90, 107, 0.07);
+  --boton: #0e5a6b; --boton-hover: #0a4755; --boton-texto: #fbf9f4;
+  --banda: #1c2129; --banda-texto: #e9e4d8; --banda-tenue: #9a968c;
+  --sube: #0f8a5f; --sube-wash: rgba(15, 138, 95, 0.16);
+  --baja: #d1453b; --baja-wash: rgba(209, 69, 59, 0.14);
+  --ret: #c98a00; --ret-wash: rgba(201, 138, 0, 0.16);
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
+  --series-5: #e87ba4; --series-6: #008300; --series-7: #4a3aa7; --series-8: #e34948;
+  --ord-1: #86b6ef; --ord-2: #5598e7; --ord-3: #2a78d6; --ord-4: #1c5cab; --ord-5: #0d366b;
+  --div-mid: #ebe6da; --neutral-mark: #b3ac9d; --deemph: #cdc6b6;
+  --good-text: #0b6e4b; --critical-text: #b2362d;
+  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-titulo: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-datos: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0f1419;
+  --surface-1: #151b21;
+  --surface-2: #1c242c;
+  --text-primary: #ece8df;
+  --text-secondary: #b9b4a9;
+  --text-muted: #858175;
+  --grid: #222b33;
+  --axis: #3a444d;
+  --border: #2a333c;
+  --rule: #4a545e;
+  --laton: #d4a64a;
+  --accent: #5bb3c4;
+  --accent-wash: rgba(91, 179, 196, 0.09);
+  --boton: #2f8fa1; --boton-hover: #37a3b7; --boton-texto: #0f1419;
+  --banda: #0a0e12; --banda-texto: #ece8df; --banda-tenue: #858175;
+  --sube: #11957a; --sube-wash: rgba(17, 149, 122, 0.22);
+  --baja: #e4574f; --baja-wash: rgba(228, 87, 79, 0.20);
+  --ret: #f0b429; --ret-wash: rgba(240, 180, 41, 0.18);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+  --ord-1: #184f95; --ord-2: #256abf; --ord-3: #3987e5; --ord-4: #86b6ef; --ord-5: #cde2fb;
+  --div-mid: #26303a; --neutral-mark: #56606a; --deemph: #353f49;
+  --good-text: #35c08e; --critical-text: #f07a72;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--text-primary); font: 14px/1.55 var(--font); }
+a { color: var(--accent); }
+.contenedor { max-width: 1480px; margin: 0 auto; padding: 0 44px; }
+@media (max-width: 760px) { .contenedor { padding: 0 16px; } }
+
+/* ---------- Portada ---------- */
+.portada { display: grid; grid-template-columns: auto 1fr minmax(240px, 300px); gap: 34px; align-items: stretch; padding-top: 34px; padding-bottom: 28px; }
+@media (max-width: 1100px) { .portada { grid-template-columns: auto 1fr; } .ficha-tecnica { grid-column: 1 / -1; } }
+/* Equipo del proyecto (portada) */
+.equipo { background: var(--banda); color: var(--banda-texto); border-top: 4px solid var(--laton); padding: 14px 18px 12px; min-width: 232px; align-self: start;
+  display: flex; flex-direction: column; animation: entrar 1s var(--suave) both; }
+.equipo-titulo { display: flex; align-items: center; gap: 8px; font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--laton); padding-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.equipo-titulo .silueta { width: 15px; height: 15px; }
+.equipo-titulo .cuenta { margin-left: auto; color: var(--banda-tenue); letter-spacing: 0.06em; font-size: 10.5px; }
+.equipo ul { list-style: none; margin: 0; padding: 0; }
+.equipo li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  animation: entrarDerecha 0.95s var(--resorte) both; animation-delay: calc(0.3s + var(--n) * 0.24s); transition: transform 0.2s var(--resorte); }
+.equipo li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.equipo li:hover { transform: translateX(4px); }
+.equipo .nombre { font-family: var(--font-titulo); font-size: 17px; font-weight: 700; letter-spacing: 0.01em; transition: color 0.2s; }
+.equipo li:hover .nombre { color: var(--laton); }
+.monograma { position: relative; width: 38px; height: 38px; flex: none; perspective: 300px; }
+.monograma .cara { position: absolute; inset: 0; display: grid; place-items: center; border: 1.5px solid var(--laton); backface-visibility: hidden;
+  transition: transform 0.45s var(--resorte); }
+.monograma .frente { font-family: var(--font-datos); font-weight: 600; font-size: 14px; letter-spacing: 0.04em; color: var(--laton);
+  background: linear-gradient(135deg, rgba(212, 166, 74, 0.16), rgba(212, 166, 74, 0.02)); }
+.monograma .dorso { transform: rotateY(180deg); background: var(--laton); color: var(--banda); }
+.monograma .dorso .silueta { width: 22px; height: 22px; }
+.equipo li:hover .monograma .frente { transform: rotateY(-180deg); }
+.equipo li:hover .monograma .dorso { transform: rotateY(0deg); }
+.titulares .antetitulo { font-family: var(--font-datos); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--laton); margin: 2px 0 10px; }
+.titulares h1 { font-family: var(--font-titulo); font-weight: 700; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.08; margin: 0 0 12px; color: var(--text-primary); letter-spacing: -0.005em; }
+.titulares h1 em { font-style: italic; font-weight: 400; color: var(--text-secondary); }
+.titulares .bajada { margin: 0; max-width: 820px; color: var(--text-secondary); font-size: 14px; }
+.ficha-tecnica { margin: 0; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 8px 0 6px; align-self: start; }
+.ficha-tecnica div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ficha-tecnica div:last-child { border-bottom: 0; }
+.ficha-tecnica dt { color: var(--text-muted); font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
+.ficha-tecnica dd { margin: 0; font-family: var(--font-datos); font-weight: 600; text-align: right; }
+
+/* ---------- Índice de pestañas ---------- */
+.pestanas { position: sticky; top: 0; z-index: 20; background: var(--banda); }
+.pestanas .contenedor { display: flex; align-items: stretch; }
+#barra-pestanas { display: flex; overflow-x: auto; min-width: 0; }
+.pestanas button {
+  font-family: var(--font-datos); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--banda-tenue); background: none; border: 0; border-top: 3px solid transparent;
+  padding: 13px 18px 12px; cursor: pointer; white-space: nowrap;
+}
+.pestanas button:hover { color: var(--banda-texto); }
+.pestanas button[aria-selected="true"] { color: var(--text-primary); background: var(--page); border-top-color: var(--laton); }
+.pestanas button .num { color: var(--laton); margin-right: 8px; font-weight: 600; }
+.pestanas button .extra { font-size: 10px; letter-spacing: 0.08em; margin-left: 7px; opacity: 0.75; }
+.pestanas .boton.tema { margin-left: auto; color: var(--banda-tenue); font-family: var(--font-datos); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; text-decoration: none; padding: 0 0 0 16px; }
+.pestanas .boton.tema:hover { color: var(--banda-texto); }
+
+main { padding-top: 10px; padding-bottom: 72px; }
+.panel { display: none; }
+.panel.activo { display: block; }
+
+/* ---------- Encabezados de sección ---------- */
+.seccion-titulo, .panel > h2 {
+  font-family: var(--font-titulo); font-weight: 700; font-size: 26px; color: var(--text-primary);
+  margin: 30px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--rule); display: flex; align-items: baseline; gap: 12px;
+}
+.seccion-titulo .letra-seccion { font-family: var(--font-datos); font-size: 13px; font-weight: 600; color: var(--laton); letter-spacing: 0.12em; }
+/* Control junto al título de una sección (p. ej. «Modelo de proyección» al lado de «Resultado») */
+.seccion-titulo .control-titulo { margin-left: 22px; align-self: center; }
+.seccion-titulo .control-titulo label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-datos); font-size: 11.5px;
+  font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.seccion-titulo .control-titulo label.oculto { display: none; }
+.seccion-titulo .control-titulo label.aparece-filtro { animation: entrarDerecha 0.9s var(--resorte) both; }
+.seccion-titulo .control-titulo label.aparece-filtro select { box-shadow: 0 2px 0 var(--laton); }
+.panel > .intro { color: var(--text-secondary); margin: -4px 0 18px; max-width: 1100px; }
+
+/* ---------- Controles ---------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-end; padding: 2px 0 16px; margin: 0 0 6px; }
+.filtros label { display: flex; flex-direction: column; gap: 5px; font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.filtros label.check { flex-direction: row; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-family: var(--font); font-size: 13.5px; color: var(--text-primary); padding-bottom: 7px; }
+.filtros select, .filtros input[type="search"], .control-titulo select, .acciones-tarjeta select {
+  font-family: var(--font); font-size: 13.5px; color: var(--text-primary); background: var(--surface-1); text-transform: none; letter-spacing: 0;
+  border: 1px solid var(--axis); border-bottom: 2px solid var(--text-secondary); border-radius: 0; padding: 6px 8px; min-height: 34px; max-width: 380px;
+}
+.filtros select:focus, .filtros input:focus, .control-titulo select:focus, .acciones-tarjeta select:focus { outline: none; border-bottom-color: var(--laton); }
+.acciones-tarjeta select { font-size: 12.5px; padding: 4px 6px; min-height: 30px; }
+.boton {
+  font-family: var(--font-datos); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--boton-texto);
+  background: var(--boton); border: 0; border-radius: 0; padding: 9px 16px; cursor: pointer; line-height: 1.2; min-height: 34px;
+}
+.boton:hover { background: var(--boton-hover); }
+.boton.secundario { background: none; color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-secondary); }
+.boton.secundario:hover { background: var(--accent-wash); }
+.boton.discreto {
+  background: none; color: var(--accent); padding: 2px 0; min-height: 0; font-family: var(--font); font-size: 12.5px; letter-spacing: 0;
+  text-transform: none; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; flex: none;
+}
+.boton.discreto:hover { background: none; color: var(--text-primary); }
+/* Casilla bajo el selector de periodo, sin alterar la alineación de la fila */
+.filtros.con-pila { padding-bottom: 44px; }
+.filtros .pila { position: relative; }
+.filtros .pila > label.check.bajo-campo { position: absolute; left: 0; top: 100%; margin-top: 10px; padding-bottom: 0; white-space: nowrap; cursor: pointer; }
+.filtros .pila > label.check.bajo-campo input { accent-color: var(--laton); width: 15px; height: 15px; cursor: pointer; }
+/* Conmutador de vista en la cabecera de una tarjeta (p. ej. «Cantidad | %») */
+.acciones-tarjeta { display: flex; align-items: center; gap: 14px; flex: none; }
+.conmutador { display: inline-flex; box-shadow: inset 0 0 0 1px var(--axis); }
+/* Botón ↺ de las tarjetas de la pestaña 2: quita los filtros de tipo de entidad y entidad */
+.acciones-tarjeta .reiniciar { width: 28px; height: 26px; padding: 0; border: 0; box-shadow: inset 0 0 0 1px var(--axis); background: none; cursor: pointer;
+  color: var(--text-secondary); font-size: 17px; line-height: 1; transition: color 0.15s, box-shadow 0.15s; }
+.acciones-tarjeta .reiniciar .icono { display: inline-block; transition: transform 0.35s var(--suave); }
+/* Con filtros puestos (habilitado): dorado, con fondo suave y un brillo que late despacio para que se note */
+.acciones-tarjeta .reiniciar:not(:disabled) { color: var(--laton); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--laton);
+  background: color-mix(in srgb, var(--laton) 14%, transparent); animation: llamarReinicio 2.4s ease-in-out infinite; }
+.acciones-tarjeta .reiniciar:hover:not(:disabled) { color: var(--surface-1); background: var(--laton); animation: none; }
+.acciones-tarjeta .reiniciar:hover:not(:disabled) .icono { transform: rotate(-180deg); }
+@keyframes llamarReinicio {
+  0%, 100% { box-shadow: inset 0 0 0 1.5px var(--laton), 0 0 0 0 color-mix(in srgb, var(--laton) 0%, transparent); }
+  50% { box-shadow: inset 0 0 0 1.5px var(--laton), 0 0 0 5px color-mix(in srgb, var(--laton) 28%, transparent); }
+}
+.acciones-tarjeta .reiniciar:focus-visible { outline: 2px solid var(--laton); outline-offset: 1px; }
+.acciones-tarjeta .reiniciar:disabled { opacity: 0.35; cursor: default; }
+.conmutador button { font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; min-width: 34px;
+  background: none; border: 0; color: var(--text-secondary); cursor: pointer; }
+.conmutador button:hover { color: var(--text-primary); background: var(--accent-wash); }
+.conmutador button[aria-pressed="true"] { background: var(--boton); color: var(--boton-texto); }
+.conmutador button:focus-visible { outline: 2px solid var(--laton); outline-offset: 1px; }
+/* Buscador con lista propia (pestaña 2): mismo aspecto que el despliegue de un selector */
+/* La fila de filtros se anima (crea su propia capa): se eleva sobre los indicadores, bajo la barra de pestañas (20). */
+.filtros:has(.buscador) { position: relative; z-index: 10; }
+.filtros .buscador { position: relative; z-index: 1; }
+.filtros .buscador input[type="search"] { width: 300px; }
+.lista-buscador {
+  position: absolute; top: 100%; left: 0; z-index: 60; min-width: 100%; width: max-content; max-width: 440px; max-height: 380px; overflow-y: auto;
+  margin: 0; padding: 2px 0; list-style: none; background: var(--surface-1); border: 1px solid var(--axis); border-top: 2px solid var(--laton);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); font-family: var(--font); font-size: 14px; color: var(--text-primary);
+}
+.lista-buscador[hidden] { display: none; }
+.lista-buscador li { padding: 5px 12px; line-height: 1.35; cursor: default; white-space: nowrap; }
+.lista-buscador li[role="option"]:hover, .lista-buscador li[aria-selected="true"] { background: var(--boton); color: var(--boton-texto); }
+.lista-buscador li b { font-weight: 700; }
+.lista-buscador li.atenuada { color: var(--text-secondary); }
+.lista-buscador li.grupo { position: sticky; top: 0; background: var(--surface-2); font-family: var(--font-datos); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--laton); padding: 6px 12px 4px; }
+.lista-buscador li.vacia { color: var(--text-muted); font-style: italic; }
+/* Desplegable con grupos (selector de periodo): campo igual a los <select> de los filtros y la lista del buscador */
+.filtros .desplegable-boton {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 210px; cursor: pointer; text-align: left;
+  font-family: var(--font); font-size: 13.5px; color: var(--text-primary); background: var(--surface-1); text-transform: none; letter-spacing: 0;
+  border: 1px solid var(--axis); border-bottom: 2px solid var(--text-secondary); border-radius: 0; padding: 6px 8px; min-height: 34px; max-width: 380px;
+}
+.filtros .desplegable-boton:focus { outline: none; border-bottom-color: var(--laton); }
+.filtros .desplegable-boton[aria-expanded="true"] { border-bottom-color: var(--laton); }
+.desplegable-flecha { font-size: 11px; color: var(--text-secondary); }
+.desplegable .lista-buscador li[role="option"] { padding-left: 22px; }
+.desplegable .lista-buscador li.actual { font-weight: 700; box-shadow: inset 3px 0 0 var(--laton); }
+/* Flechas ▲▼ junto al selector de periodo: un año antes / después */
+.filtros .con-pasos, .acciones-tarjeta .con-pasos { display: flex; align-items: flex-end; gap: 6px; }
+.filtros .pasos, .acciones-tarjeta .pasos { display: flex; flex-direction: column; gap: 2px; }
+.filtros .paso, .acciones-tarjeta .paso {
+  width: 26px; height: 17px; padding: 0; border: 1px solid var(--axis); border-radius: 0; background: var(--surface-1);
+  color: var(--text-secondary); font-size: 9px; line-height: 1; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.filtros .paso:hover:not(:disabled), .acciones-tarjeta .paso:hover:not(:disabled) { color: var(--laton); border-color: var(--laton); background: var(--accent-wash); }
+.filtros .paso:focus-visible, .acciones-tarjeta .paso:focus-visible { outline: 2px solid var(--laton); outline-offset: 1px; }
+.filtros .paso:disabled, .acciones-tarjeta .paso:disabled { opacity: 0.35; cursor: default; }
+.acciones-tarjeta .paso { height: 15px; }
+/* Selector de reporte de la alerta (pestaña 2): visible, en dorado, con rótulo */
+.barra-reporte { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -2px 0 10px; padding: 8px 10px;
+  background: color-mix(in srgb, var(--laton) 7%, transparent); border-left: 3px solid var(--laton); }
+.barra-reporte .ayuda-control { font-size: 12px; color: var(--text-muted); }
+/* Sello «sin zonas de riesgo» sobre el gráfico de alerta: letras anchas y espaciadas, borde doble, levemente girado */
+.envoltura-sello { position: relative; }
+.sello { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-7deg); pointer-events: none; z-index: 2;
+  width: max-content; max-width: min(88%, 500px); padding: 12px 22px 10px; text-align: center; color: var(--good-text);
+  border: 5px double var(--good-text); border-radius: 6px; background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  font-family: var(--font-datos); text-transform: uppercase; box-shadow: 0 0 0 2px color-mix(in srgb, var(--good-text) 25%, transparent); }
+.sello[hidden] { display: none; }
+.sello .sello-nombre { font-size: 15px; font-weight: 700; letter-spacing: 0.16em; opacity: 0.9; }
+.sello .sello-texto { font-size: 26px; font-weight: 800; letter-spacing: 0.2em; line-height: 1.15; margin: 4px 0 2px; }
+.sello .sello-detalle { font-size: 11px; letter-spacing: 0.12em; opacity: 0.8; }
+.sello.estampar { animation: estampar 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes estampar {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-7deg) scale(1.6); }
+  70% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(0.96); }
+  100% { opacity: 1; transform: translate(-50%, -50%) rotate(-7deg) scale(1); }
+}
+.barra-reporte .rotulo-control, .acciones-tarjeta .rotulo-control { font-family: var(--font-datos); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--laton); font-weight: 600; }
+.barra-reporte .selector-reporte { font-family: var(--font); letter-spacing: 0; text-transform: none; font-size: 13.5px; font-weight: 600; min-height: 34px; padding: 5px 8px; cursor: pointer; color: var(--text-primary);
+  border: 1.5px solid var(--laton); border-bottom-width: 3px; background: color-mix(in srgb, var(--laton) 14%, var(--surface-1));
+  transition: background 0.15s, box-shadow 0.15s; }
+.barra-reporte .selector-reporte:focus { outline: none; }
+.barra-reporte .selector-reporte:hover, .barra-reporte .selector-reporte:focus {
+  background: color-mix(in srgb, var(--laton) 24%, var(--surface-1)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--laton) 22%, transparent); }
+.barra-reporte .pasos { display: flex; flex-direction: column; gap: 2px; }
+.barra-reporte .paso { width: 26px; padding: 0; border: 1px solid var(--laton); border-radius: 0; font-size: 9px; line-height: 1; cursor: pointer;
+  transition: color 0.2s, background 0.2s; }
+.barra-reporte .paso:focus-visible { outline: 2px solid var(--laton); outline-offset: 1px; }
+.barra-reporte .paso:disabled { opacity: 0.35; cursor: default; }
+.barra-reporte .paso { height: 17px; border-color: var(--laton); color: var(--laton); font-weight: 700;
+  background: color-mix(in srgb, var(--laton) 10%, var(--surface-1)); }
+.barra-reporte .paso:hover:not(:disabled) { background: var(--laton); color: var(--surface-1); }
+/* Al recorrer reportes, los puntos de la alerta aparecen enseguida (sin la espera del fundido general) */
+.tarjeta.visible #s-alertas .scatterlayer .points path, .tarjeta.visible #s-alertas .scatterlayer text { animation: fundido 0.3s ease-out 0s backwards; }
+
+/* ---------- Franja de cifras (estilo libro contable) ---------- */
+.kpis { display: flex; flex-wrap: wrap; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 4px 0 26px; background: var(--surface-1); }
+.kpi { flex: 1 1 170px; padding: 12px 18px 12px 16px; border-right: 1px solid var(--border); }
+.kpi:last-child { border-right: 0; }
+.kpi .etiqueta { font-family: var(--font-datos); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.kpi .valor { font-family: var(--font-datos); font-size: 28px; font-weight: 600; margin-top: 2px; letter-spacing: -0.01em; }
+.kpi .valor.texto-valor { font-family: var(--font-titulo); font-size: 19px; font-weight: 700; padding-top: 6px; line-height: 1.25; letter-spacing: 0; }
+.kpi .detalle { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.kpi .delta-bueno { color: var(--good-text); }
+.kpi .delta-malo { color: var(--critical-text); }
+.kpi .valor.ret { color: var(--ret); }
+/* «⚠ n» de Retiradas (pestaña 2): pulsable, crece y brilla al pasar el mouse; abre la lista de RET */
+.kpi .valor.pulsable { display: inline-block; cursor: pointer; transform-origin: left center; transition: transform 0.15s var(--suave), text-shadow 0.15s; }
+.kpi .valor.pulsable:hover, .kpi .valor.pulsable:focus-visible, .kpi .valor.pulsable[aria-expanded="true"] {
+  transform: scale(1.18); text-shadow: 0 0 14px color-mix(in srgb, var(--ret) 55%, transparent); outline: none; }
+/* Cada bloque del panel se anima en su propia capa: con la lista abierta, los indicadores suben sobre los gráficos (bajo la barra de pestañas, 20). */
+.kpis:has(.con-pop) { position: relative; z-index: 15; }
+.kpi.con-pop { z-index: 30; }
+.pop-ret { position: absolute; top: calc(100% + 6px); right: 0; width: min(600px, 92vw); padding: 10px 12px 8px; background: var(--surface-1);
+  border: 1px solid var(--axis); border-top: 2px solid var(--ret); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); animation: entrar 0.25s var(--suave) both; }
+.pop-ret .pop-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: var(--ret); font-family: var(--font-datos); letter-spacing: 0.04em; }
+.pop-ret .cerrar { all: unset; cursor: pointer; font-size: 20px; line-height: 1; padding: 0 4px; color: var(--text-secondary); }
+.pop-ret .cerrar:hover { color: var(--text-primary); }
+.pop-ret table.datos { font-size: 12.5px; }
+.pop-ret .enlace, .lista-incompatibles .enlace { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pop-ret .enlace.fuerte, .lista-incompatibles .enlace.fuerte { font-weight: 600; }
+.pop-ret .enlace:hover, .lista-incompatibles .enlace:hover { color: var(--laton); }
+.pop-ret .enlace:focus-visible, .lista-incompatibles .enlace:focus-visible { outline: 2px solid var(--laton); outline-offset: 2px; }
+/* Lista de calificaciones incompatibles (pestaña 2), bajo su gráfico */
+.lista-incompatibles { margin-top: 12px; max-height: 380px; overflow: auto; }
+.lista-incompatibles td { vertical-align: middle; }
+.lista-incompatibles td.tipo { color: var(--text-muted); font-size: 12px; }
+.lista-incompatibles .cals { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.lista-incompatibles .cal { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+.lista-incompatibles td.brecha { font-family: var(--font-datos); color: var(--critical-text); white-space: nowrap; }
+.pop-ret .nota { margin: 8px 0 0; }
+
+/* ---------- Rejilla y paneles ---------- */
+.rejilla { display: grid; grid-template-columns: repeat(12, 1fr); gap: 44px 40px; }
+.c12 { grid-column: span 12; } .c8 { grid-column: span 8; } .c7 { grid-column: span 7; }
+.c6 { grid-column: span 6; } .c5 { grid-column: span 5; } .c4 { grid-column: span 4; }
+@media (max-width: 1000px) { .c8, .c7, .c6, .c5, .c4 { grid-column: span 12; } }
+.tarjeta { min-width: 0; }
+/* Cabecera de figura (gráfico o cuadro): regla superior con pestaña de latón, número, título y nota;
+   los controles (Ver tabla, conmutadores, ↺) quedan arriba a la derecha, a la altura del número */
+.tarjeta header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 18px; padding-top: 14px; margin-bottom: 12px; }
+.tarjeta h3 { font-family: var(--font-titulo); font-size: 20px; line-height: 1.22; font-weight: 700; margin: 0; color: var(--text-primary); }
+.tarjeta .nota { color: var(--text-muted); font-size: 12.5px; margin: 2px 0 0; }
+.tarjeta header .nota { margin-top: 5px; }
+@media (max-width: 760px) { .tarjeta header { flex-wrap: wrap; } }
+/* Número de figura por pestaña y en orden de aparición: «Gráfico 2.3»; las tablas, «Cuadro 4.1» */
+.panel { counter-reset: grafico cuadro; }
+.tarjeta:has(.grafico) { counter-increment: grafico; }
+.tarjeta:not(:has(.grafico)):has(.vista-tabla) { counter-increment: cuadro; }
+.tarjeta > header h3::before { display: block; margin-bottom: 6px; font-family: var(--font-datos); font-size: 11px; font-weight: 600; line-height: 1.2;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--laton); }
+.tarjeta:has(.grafico) > header h3::before { content: "Gráfico " var(--pestana) "." counter(grafico); }
+.tarjeta:not(:has(.grafico)):has(.vista-tabla) > header h3::before { content: "Cuadro " var(--pestana) "." counter(cuadro); }
+.grafico { width: 100%; }
+.vista-tabla { display: none; max-height: 440px; overflow: auto; margin-top: 4px; }
+.vista-tabla.fija { display: block; max-height: none; }
+.tarjeta.con-tabla .vista-tabla { display: block; }
+.tarjeta.con-tabla .grafico { display: none; }
+.texto { color: var(--text-primary); font-size: 14px; }
+.texto p { margin: 6px 0; max-width: 1100px; }
+.texto h3 { font-family: var(--font-titulo); font-size: 18px; margin: 0 0 6px; }
+
+/* ---------- Tablas de datos ---------- */
+table.datos { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface-1); }
+table.datos th {
+  font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+  color: var(--text-secondary); padding: 8px 9px; text-align: left; vertical-align: bottom; position: sticky; top: 0;
+  background: var(--surface-1); border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule);
+  z-index: 2;     /* las filas se animan (capa propia): sin esto pasan por encima del encabezado fijo al desplazar */
+}
+table.datos td { padding: 7px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.datos td.num, table.datos th.num { text-align: right; font-family: var(--font-datos); font-variant-numeric: tabular-nums; }
+table.datos tbody tr:hover td { background: var(--accent-wash); }
+.etiqueta-modelo { display: inline-block; font-family: var(--font-datos); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--laton); border: 1px solid var(--laton); padding: 0 4px; margin-left: 6px; vertical-align: 1px; }
+.punto { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.badge { display: inline-block; font-family: var(--font-datos); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--banda-texto); background: var(--banda); border-left: 3px solid var(--laton); padding: 1px 7px; }
+
+/* ---------- Hoja Excel replicada (pestaña 3) ---------- */
+.hoja-excel { overflow-x: auto; }
+.hoja-excel table.datos th { font-family: var(--font); font-size: 11px; text-transform: none; letter-spacing: 0; min-width: 96px; color: var(--text-primary); }
+.hoja-excel .canonico { color: var(--text-muted); font-weight: 400; font-size: 10.5px; margin-top: 2px; }
+.hoja-excel tr.seccion-hoja td { font-family: var(--font-datos); font-weight: 600; letter-spacing: 0.08em; color: var(--laton); padding-top: 14px; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+.hoja-excel td.etq-hoja { white-space: nowrap; }
+.hoja-excel .col-activa { background: var(--accent-wash); }
+.hoja-excel tr.fila-activa td { background: var(--accent-wash); border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.hoja-excel tr.fila-activa td.etq-hoja { color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--laton); }
+.hoja-excel td.celda-activa { font-weight: 700; color: var(--accent); outline: 2px solid var(--laton); outline-offset: -2px; }
+
+/* ---------- Tabla de clasificaciones (pestaña 1) — estructura del reporte SBS ---------- */
+.reporte-envoltura { overflow-x: auto; background: var(--surface-1); border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+table.reporte { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.reporte thead th {
+  font-family: var(--font-datos); font-weight: 600; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-secondary); text-align: center; padding: 12px 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: bottom;
+  background: var(--surface-1);
+}
+table.reporte thead th:not(.izq) { min-width: 118px; }
+/* Encabezado de clasificadora pulsable (pestaña 1): filtra por ella y deja su columna iluminada en dorado */
+table.reporte .cab-cla { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-align: center; justify-content: center;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; padding: 2px 4px; }
+table.reporte .cab-cla:hover { color: var(--laton); text-decoration: underline; text-underline-offset: 3px; }
+table.reporte .cab-cla:focus-visible { outline: 2px solid var(--laton); outline-offset: 2px; }
+table.reporte .cab-cla .quitar { font-size: 11px; opacity: 0.8; }
+table.reporte th.col-filtro { background: color-mix(in srgb, var(--laton) 20%, var(--surface-1)) !important; color: var(--laton) !important;
+  box-shadow: inset 0 -3px 0 var(--laton); }
+table.reporte td.col-filtro { background: color-mix(in srgb, var(--laton) 10%, transparent) !important; }
+table.reporte tbody td { padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--border); vertical-align: middle; }
+table.reporte td.izq, table.reporte th.izq { text-align: left; padding-left: 14px; }
+table.reporte td.tipo { white-space: nowrap; color: var(--text-muted); font-size: 12.5px; }
+table.reporte td.entidad { white-space: nowrap; font-weight: 600; }
+table.reporte tbody tr:not(.grupo):nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 40%, transparent); }
+table.reporte tbody tr:not(.grupo):hover td { background: var(--accent-wash); }
+/* Fila a la que se llega desde el historial de la pestaña 2: destello dorado que queda marcado */
+table.reporte tbody tr.resaltada td { background: color-mix(in srgb, var(--laton) 16%, transparent); animation: resaltar 2.4s var(--suave) both; }
+table.reporte tbody tr.resaltada td:first-child { box-shadow: inset 4px 0 0 var(--laton); }
+@keyframes resaltar { 0%, 35% { background: color-mix(in srgb, var(--laton) 42%, transparent); } 100% { background: color-mix(in srgb, var(--laton) 16%, transparent); } }
+table.reporte tr.grupo td {
+  border-bottom: 1px solid var(--rule); padding: 20px 14px 6px; text-align: left;
+  font-family: var(--font-datos); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laton); font-weight: 600;
+}
+table.reporte tr.grupo td .cuenta { color: var(--text-muted); letter-spacing: 0.04em; margin-left: 10px; font-weight: 400; text-transform: none; }
+
+/* Calificación: recuadro con marco según el movimiento */
+.calif {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 50px; padding: 3px 9px;
+  font-family: var(--font-datos); font-weight: 600; font-size: 14.5px; letter-spacing: 0.02em; color: var(--text-primary);
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 0; cursor: pointer; line-height: 1.35;
+}
+.calif:hover, .calif:focus-visible { outline: none; border-color: var(--text-primary); }
+.calif.sube { border: 2px solid var(--sube); background: var(--sube-wash); padding: 2px 8px; }
+.calif.baja { border: 2px solid var(--baja); background: var(--baja-wash); padding: 2px 8px; }
+.calif .marca { font-size: 11px; line-height: 1; }
+.calif.sube .marca { color: var(--sube); }
+.calif.baja .marca { color: var(--baja); }
+.calif.ret { border: 2px dashed var(--ret); background: var(--ret-wash); padding: 2px 8px; }
+.calif.ret .marca { color: var(--ret); font-size: 12px; }
+.calif.grande { font-size: 24px; min-width: 76px; padding: 4px 14px; cursor: default; }
+.calif.grande .marca { font-size: 14px; }
+.flecha { width: 13px; height: 15px; display: inline-block; }
+.flecha.sube { color: var(--sube); }
+.flecha.baja { color: var(--baja); }
+
+.nota-linea { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px; }
+.nota-linea svg { flex: none; }
+.leyenda { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; color: var(--text-secondary); font-size: 12.5px; margin: 12px 0 0; }
+.leyenda span.item { display: inline-flex; align-items: center; gap: 8px; }
+.leyenda .calif { cursor: default; min-width: 40px; font-size: 13px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Resumen del resultado: libro contable por grupo */
+.libro { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 18px; background: var(--surface-1); }
+.libro .asiento { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 4px 26px; align-items: end; padding: 12px 18px; border-right: 1px solid var(--border); }
+.libro .asiento:last-child { border-right: 0; }
+.libro .grupo-nombre { grid-column: 1 / -1; font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laton); font-weight: 600; }
+.libro .cifra { font-family: var(--font-datos); font-size: 30px; font-weight: 600; line-height: 1; }
+.libro .cifra small { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; margin-top: 5px; }
+.libro .cifra.sube { color: var(--good-text); }
+.libro .cifra.baja { color: var(--critical-text); }
+.libro .cifra.ret { color: var(--ret); }
+.libro .contexto { font-size: 12.5px; color: var(--text-secondary); align-self: center; }
+
+/* ---------- Ficha de una clasificación (diálogo) ---------- */
+dialog.detalle {
+  width: min(780px, 94vw); max-height: 90vh; overflow: auto; padding: 0; color: var(--text-primary);
+  background: var(--page); border: 0; border-top: 5px solid var(--laton); border-radius: 0; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+dialog.detalle::backdrop { background: rgba(10, 14, 18, 0.6); }
+.detalle .barra { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 24px 14px; background: var(--banda); color: var(--banda-texto); }
+.detalle .barra .kicker { font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laton); }
+.detalle .barra h3 { margin: 4px 0 2px; font-family: var(--font-titulo); font-size: 26px; font-weight: 700; color: var(--banda-texto); }
+.detalle .barra .nota { color: var(--banda-tenue); font-size: 12.5px; }
+.detalle .barra .cerrar { font: inherit; background: none; border: 1px solid var(--banda-tenue); color: var(--banda-texto); width: 32px; height: 32px; font-size: 18px; cursor: pointer; flex: none; }
+.detalle .cuerpo { padding: 16px 24px 22px; }
+.detalle .fila-dato { display: flex; gap: 34px; flex-wrap: wrap; align-items: flex-end; margin: 4px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.detalle .fila-dato .et { font-family: var(--font-datos); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.detalle .fila-dato .va { font-family: var(--font-datos); font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.detalle h4 { font-family: var(--font-titulo); font-size: 16px; font-weight: 700; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+.prob { display: grid; grid-template-columns: 84px 1fr 60px; align-items: center; gap: 10px; margin: 4px 0; font-size: 13px; }
+.prob .pista { height: 9px; background: var(--surface-2); }
+.prob .relleno { height: 9px; }
+.prob .val { text-align: right; font-family: var(--font-datos); font-variant-numeric: tabular-nums; }
+.detalle ul { margin: 4px 0 8px; padding-left: 18px; }
+.detalle li { margin: 2px 0; }
+
+/* ---------- Tarjetas de modelo ---------- */
+.modelo-tarjeta { background: var(--surface-1); padding: 14px 16px; border-top: 2px solid var(--rule); }
+.modelo-tarjeta h4 { margin: 0 0 6px; font-family: var(--font-titulo); font-size: 17px; display: flex; align-items: center; gap: 6px; }
+.modelo-tarjeta dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 8px 0 0; font-size: 12.5px; }
+.modelo-tarjeta dt { color: var(--text-muted); }
+.modelo-tarjeta dd { margin: 0; font-family: var(--font-datos); font-variant-numeric: tabular-nums; }
+
+footer.pie { color: var(--text-muted); font-size: 12px; padding: 22px 0 30px; border-top: 2px solid var(--rule); margin-top: 40px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+footer.pie .firma { font-family: var(--font-titulo); font-size: 14px; color: var(--text-secondary); font-style: italic; }
+
+/* =====================================================================
+   Capa de interacción ("game feel"): transiciones, rebotes y respuesta táctil.
+   Se desactiva por completo con prefers-reduced-motion.
+   ===================================================================== */
+:root { --resorte: cubic-bezier(0.34, 1.56, 0.64, 1); --suave: cubic-bezier(0.2, 0.8, 0.2, 1); }
+:root, :root[data-theme="light"] { --boton-sombra: #062f39; --sombra-dura: #1c2129; }
+:root[data-theme="dark"] { --boton-sombra: #164b56; --sombra-dura: #000000; }
+
+@keyframes entrar { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes entrarDerecha { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes fila { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes latidoSube { 0% { box-shadow: 0 0 0 0 var(--sube); } 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes latidoBaja { 0% { box-shadow: 0 0 0 0 var(--baja); } 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes trazo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fichaEntrada { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes fichaSalida { to { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes onda { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@keyframes tiempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* Portada: entrada al cargar */
+.titulares > * { animation: entrar 1.15s var(--suave) both; }
+.titulares > :nth-child(2) { animation-delay: 0.16s; }
+.titulares > :nth-child(3) { animation-delay: 0.32s; }
+.ficha-tecnica > div { animation: entrarDerecha 0.95s var(--suave) both; }
+.ficha-tecnica > div:nth-child(1) { animation-delay: 0.35s; } .ficha-tecnica > div:nth-child(2) { animation-delay: 0.47s; }
+.ficha-tecnica > div:nth-child(3) { animation-delay: 0.59s; } .ficha-tecnica > div:nth-child(4) { animation-delay: 0.71s; }
+.ficha-tecnica > div:nth-child(5) { animation-delay: 0.83s; }
+
+/* Pestañas: indicador deslizante + progreso de lectura */
+#barra-pestanas { position: relative; }
+.pestanas button { position: relative; transition: color 0.2s, background-color 0.25s, transform 0.15s; }
+.pestanas button:hover { transform: translateY(-1px); }
+.pestanas button[aria-selected="true"] { border-top-color: transparent; }
+.indicador-pestana { position: absolute; top: 0; left: 0; height: 3px; width: 0; background: var(--laton); transition: left 0.6s var(--resorte), width 0.6s var(--resorte); pointer-events: none; }
+.pestanas::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: var(--progreso, 0%); background: var(--laton); opacity: 0.85; transition: width 0.1s linear; }
+.atajos { font-family: var(--font-datos); font-size: 11px; letter-spacing: 0.06em; color: var(--banda-tenue); align-self: center; padding: 0 14px; white-space: nowrap; }
+.atajos kbd { font: inherit; border: 1px solid var(--banda-tenue); padding: 0 4px; margin: 0 2px; }
+@media (max-width: 1600px) { .atajos { display: none; } }
+
+/* Paneles: entrada en cascada al cambiar de pestaña */
+.panel.entrando > * { animation: entrar 0.9s var(--suave) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.revelar { opacity: 0; transform: translateY(22px); transition: opacity 1s var(--suave), transform 1s var(--suave); }
+.revelar.visible { opacity: 1; transform: none; }
+.tarjeta header { position: relative; }
+/* Regla superior de cada figura: línea de tinta que se traza a todo el ancho y pestaña de latón al inicio */
+.tarjeta header::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--rule); transform-origin: left; }
+.tarjeta header::after { content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 4px; background: var(--laton); transform-origin: left; }
+.tarjeta.visible header::before, .tarjeta:not(.revelar) header::before { animation: trazo 1.3s var(--suave) 0.15s both; }
+.tarjeta.visible header::after, .tarjeta:not(.revelar) header::after { animation: trazo 0.7s var(--suave) 0.05s both; }
+.tarjeta:hover h3 { color: var(--accent); transition: color 0.2s; }
+
+/* Botones: tecla física (se hunde) + onda */
+.boton:not(.discreto) { position: relative; overflow: hidden; box-shadow: 0 3px 0 var(--boton-sombra); transition: transform 0.08s, box-shadow 0.08s, background-color 0.2s; }
+.boton.secundario { box-shadow: inset 0 0 0 1px var(--text-secondary), 0 3px 0 var(--sombra-dura); }
+.boton:not(.discreto):hover { transform: translateY(-1px); }
+.boton:not(.discreto):active { transform: translateY(3px); box-shadow: 0 0 0 var(--boton-sombra); }
+.boton.secundario:active { box-shadow: inset 0 0 0 1px var(--text-secondary), 0 0 0 var(--sombra-dura); }
+.onda { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: currentColor; opacity: 0.25; transform: translate(-50%, -50%) scale(0); animation: onda 0.55s ease-out forwards; pointer-events: none; }
+.filtros select, .filtros input[type="search"] { transition: border-color 0.2s, box-shadow 0.2s; }
+.filtros select:hover, .filtros input[type="search"]:hover { box-shadow: 0 2px 0 var(--laton); }
+.filtros label.cambiado { animation: pop 0.5s var(--resorte); }
+.filtros label.oculto, .nota-linea.oculto { display: none; }
+.filtros label.aparece-filtro { animation: entrarDerecha 0.9s var(--resorte) both; }
+.filtros label.aparece-filtro select { box-shadow: 0 2px 0 var(--laton); }
+
+/* Tabla de clasificaciones: aparición, mira de fila/columna y recuadros táctiles */
+table.reporte tbody tr.aparece { animation: fila 0.6s var(--suave) both; animation-delay: calc(var(--i, 0) * 30ms); }
+table.reporte tbody tr.aparece .calif { animation: pop 0.7s var(--resorte) both; animation-delay: calc(var(--i, 0) * 30ms + 240ms); }
+table.reporte tbody tr.aparece .calif.sube { animation: pop 0.7s var(--resorte) both, latidoSube 1.5s ease-out 2; animation-delay: calc(var(--i, 0) * 30ms + 240ms), calc(var(--i, 0) * 30ms + 1000ms); }
+table.reporte tbody tr.aparece .calif.baja { animation: pop 0.7s var(--resorte) both, latidoBaja 1.5s ease-out 2; animation-delay: calc(var(--i, 0) * 30ms + 240ms), calc(var(--i, 0) * 30ms + 1000ms); }
+table.reporte tbody td:first-child { transition: box-shadow 0.2s; }
+table.reporte tbody tr:not(.grupo):hover td:first-child { box-shadow: inset 4px 0 0 var(--laton); }
+table.reporte td.mira, table.reporte th.mira { background: var(--accent-wash) !important; }
+table.reporte th.mira { color: var(--accent); }
+table.reporte tr.mira-fila td.entidad { color: var(--accent); }
+.calif { transition: transform 0.14s var(--resorte), box-shadow 0.14s, border-color 0.14s; }
+button.calif:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--sombra-dura); }
+button.calif:active { transform: translateY(1px); box-shadow: none; }
+
+/* Ficha flotante (al pasar sobre una calificación) */
+#tip { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; min-width: 230px; max-width: 300px; background: var(--banda); color: var(--banda-texto);
+  border-top: 3px solid var(--laton); padding: 10px 12px 9px; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0; transition: opacity 0.15s; }
+#tip.visible { opacity: 1; }
+#tip .tip-kicker { font-family: var(--font-datos); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laton); }
+#tip .tip-titulo { font-family: var(--font-titulo); font-weight: 700; font-size: 15px; margin: 2px 0 6px; }
+#tip .tip-cambio { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#tip .tip-cambio .calif { cursor: default; background: var(--surface-1); color: var(--text-primary); }
+#tip .tip-flecha { color: var(--banda-tenue); }
+#tip .mini { display: grid; grid-template-columns: 64px 1fr 42px; gap: 6px; align-items: center; margin: 2px 0; }
+#tip .mini .pista { height: 5px; background: rgba(255, 255, 255, 0.12); }
+#tip .mini .relleno { height: 5px; }
+#tip .mini .v { text-align: right; font-family: var(--font-datos); }
+#tip .tip-pie { margin-top: 7px; color: var(--banda-tenue); font-size: 11px; }
+
+/* Ficha (diálogo): entrada y salida animadas, barras que se llenan */
+dialog.detalle[open] { animation: fichaEntrada 0.7s var(--resorte); }
+dialog.detalle[open]::backdrop { animation: fundido 0.5s ease-out; backdrop-filter: blur(2px); }
+dialog.detalle.cerrando { animation: fichaSalida 0.3s ease-in forwards; }
+.detalle .cuerpo > .aparece-suave { animation: entrar 0.8s var(--suave) both; animation-delay: calc(180ms + var(--i, 0) * 90ms); }
+.prob .relleno { width: 0; transition: width 1.5s var(--suave) 0.25s; }
+.detalle .calif.grande { animation: pop 0.85s var(--resorte) 0.35s both; }
+
+/* Avisos tipo juego */
+#avisos { position: fixed; right: 22px; bottom: 22px; z-index: 70; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.aviso-juego { position: relative; overflow: hidden; min-width: 240px; max-width: 340px; background: var(--banda); color: var(--banda-texto); padding: 10px 14px 12px;
+  border-left: 4px solid var(--laton); font-size: 13px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); transform: translateX(120%); transition: transform 0.65s var(--resorte), opacity 0.45s; }
+.aviso-juego.dentro { transform: none; }
+.aviso-juego.fuera { transform: translateX(30%); opacity: 0; }
+.aviso-juego strong { display: block; font-family: var(--font-datos); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; color: var(--laton); margin-bottom: 2px; }
+.aviso-juego.sube { border-left-color: var(--sube); } .aviso-juego.baja { border-left-color: var(--baja); }
+.aviso-juego .barra-tiempo { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--laton); transform-origin: left; animation: tiempo 3.8s linear forwards; }
+
+/* ---------- Despliegue: más animaciones de construcción ---------- */
+@keyframes crecerY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes crecerX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes trazarLinea { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes barridoClip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes destello { 0% { transform: scaleX(0); opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes caer { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+
+/* Gráficos: barras que crecen, líneas que se trazan, mapas de calor que se descubren */
+.tarjeta.revelar:not(.visible) .grafico .bars path { transform: scaleY(0); }
+.tarjeta.revelar:not(.visible) .grafico path.js-line[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tarjeta.visible .grafico .bars path { transform-box: fill-box; transform-origin: 50% 100%;
+  animation: crecerY 1.1s var(--resorte) both; animation-delay: calc(0.25s + var(--b, 0) * 24ms); }
+.tarjeta.visible .grafico[data-barras="h"] .bars path { transform-origin: 0 50%; animation-name: crecerX; }
+.tarjeta.visible .grafico[data-barras="c"] .bars path { transform-origin: 50% 50%; }
+.tarjeta.visible .grafico path.js-line[pathLength] { stroke-dasharray: 1; animation: trazarLinea 1.9s var(--suave) 0.2s both; }
+.tarjeta.visible .grafico .hm image, .tarjeta.visible .grafico .heatmaplayer image { animation: barridoClip 1.4s var(--suave) 0.2s both; }
+.tarjeta.visible .grafico .scatterlayer .points path, .tarjeta.visible .grafico .js-fill,
+.tarjeta.visible .grafico .bars text, .tarjeta.visible .grafico .boxlayer path { animation: fundido 0.9s ease-out 0.9s backwards; }
+.tarjeta.visible .grafico .xtick, .tarjeta.visible .grafico .ytick,
+.tarjeta.visible .grafico .legend .traces, .tarjeta.visible .grafico .annotation { animation: fundido 0.8s ease-out 0.3s backwards; }
+.tarjeta:not(.con-tabla) .grafico { animation: fundido 0.6s ease-out; }
+.tarjeta.con-tabla .vista-tabla { animation: entrar 0.6s var(--suave); }
+
+/* Filas de las tablas en cascada */
+table.datos tbody tr { animation: fila 0.55s var(--suave) both; animation-delay: calc(var(--i, 0) * 24ms); }
+
+/* Títulos de sección: regla que se traza y letra que salta */
+.seccion-titulo, .panel > h2 { position: relative; border-bottom-color: transparent; }
+.seccion-titulo::after, .panel > h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--rule);
+  transform-origin: left; animation: trazo 1.2s var(--suave) 0.1s both; }
+.seccion-titulo .letra-seccion { display: inline-block; animation: pop 0.8s var(--resorte) 0.25s both; }
+
+/* Franjas de cifras: celdas escalonadas y destello dorado en el borde */
+.kpi, .libro .asiento { position: relative; animation: entrar 0.8s var(--suave) both; }
+.kpi::before, .libro .asiento::before { content: ""; position: absolute; top: -2px; left: 0; right: 0; height: 2px; background: var(--laton);
+  transform-origin: left; animation: destello 1.6s var(--suave) both; pointer-events: none; }
+.kpi:nth-child(2), .libro .asiento:nth-child(2) { animation-delay: 0.1s; } .kpi:nth-child(2)::before, .libro .asiento:nth-child(2)::before { animation-delay: 0.1s; }
+.kpi:nth-child(3) { animation-delay: 0.2s; } .kpi:nth-child(3)::before { animation-delay: 0.2s; }
+.kpi:nth-child(4) { animation-delay: 0.3s; } .kpi:nth-child(4)::before { animation-delay: 0.3s; }
+.kpi:nth-child(5) { animation-delay: 0.4s; } .kpi:nth-child(5)::before { animation-delay: 0.4s; }
+.kpi:nth-child(6) { animation-delay: 0.5s; } .kpi:nth-child(6)::before { animation-delay: 0.5s; }
+
+/* Filtros que entran uno tras otro */
+.filtros > * { animation: entrar 0.7s var(--suave) both; }
+.filtros > :nth-child(2) { animation-delay: 0.08s; } .filtros > :nth-child(3) { animation-delay: 0.16s; }
+.filtros > :nth-child(4) { animation-delay: 0.24s; } .filtros > :nth-child(5) { animation-delay: 0.32s; }
+.filtros > :nth-child(6) { animation-delay: 0.40s; } .filtros > :nth-child(7) { animation-delay: 0.48s; }
+
+/* Separadores de grupo en la tabla de calificaciones */
+table.reporte tr.grupo td { position: relative; border-bottom-color: transparent; }
+table.reporte tr.grupo td::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rule);
+  transform-origin: left; animation: trazo 1.3s var(--suave) 0.2s both; }
+
+/* Portada: pestañas que caen, línea del equipo que se dibuja */
+#barra-pestanas button { animation: caer 0.7s var(--suave) both; }
+#barra-pestanas button:nth-of-type(1) { animation-delay: 0.45s; } #barra-pestanas button:nth-of-type(2) { animation-delay: 0.53s; }
+#barra-pestanas button:nth-of-type(3) { animation-delay: 0.61s; } #barra-pestanas button:nth-of-type(4) { animation-delay: 0.69s; }
+#barra-pestanas button:nth-of-type(5) { animation-delay: 0.77s; } #barra-pestanas button:nth-of-type(6) { animation-delay: 0.85s; }
+.equipo { position: relative; border-top-color: transparent; }
+.equipo::before { content: ""; position: absolute; top: -4px; left: 0; right: 0; height: 4px; background: var(--laton); transform-origin: left; animation: trazo 1.1s var(--suave) 0.2s both; }
+.ficha-tecnica { position: relative; }
+.ficha-tecnica::before { content: ""; position: absolute; top: -2px; left: 0; right: 0; height: 2px; background: var(--rule); transform-origin: right; animation: trazo 1.1s var(--suave) 0.3s both; }
+.ficha-tecnica { border-top-color: transparent; }
+
+/* Textos explicativos en fundido escalonado */
+.texto > p, .texto > ul { animation: entrar 0.7s var(--suave) both; }
+.texto > :nth-child(2) { animation-delay: 0.08s; } .texto > :nth-child(3) { animation-delay: 0.16s; }
+.texto > :nth-child(4) { animation-delay: 0.24s; } .texto > :nth-child(5) { animation-delay: 0.32s; }
+
+/* Cambio de tema con barrido circular (View Transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .revelar { opacity: 1; transform: none; }
+}
+/* Fechas del historial (pestaña 2) que llevan al reporte en la pestaña 1: color normal; al pasar el mouse se agrandan
+   (sobre su propio centro, sin mover la etiqueta girada) y se iluminan en dorado */
+#s-trayectoria .annotation-text, #s-clasificadoras .annotation-text { transform-box: fill-box; transform-origin: center; transition: transform 0.15s var(--suave), fill 0.15s; }
+/* Plotly marca todas las anotaciones con .cursor-pointer; solo las que reciben clics llevan pointer-events: all */
+#s-trayectoria .cursor-pointer[style*="pointer-events: all"], #s-clasificadoras .cursor-pointer[style*="pointer-events: all"] { cursor: pointer; }
+#s-trayectoria .cursor-pointer[style*="pointer-events: all"]:hover .annotation-text,
+#s-clasificadoras .cursor-pointer[style*="pointer-events: all"]:hover .annotation-text { transform: scale(1.35); fill: var(--laton) !important; font-weight: 700 !important; }
+/* Gráfico del historial dentro de la ficha de una clasificación (pestaña 1) */
+dialog.detalle .grafico-ficha { height: 290px; margin: 4px 0 6px; }
+/* Barra fija de importación: aparece al importar un reporte y recuerda descargar el HTML que lo conserva */
+.barra-importacion { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap;
+  justify-content: space-between; padding: 12px max(44px, calc((100vw - 1480px) / 2 + 44px)); background: var(--banda); color: var(--banda-texto);
+  border-top: 4px solid var(--laton); box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28); animation: subirBarra 0.6s var(--resorte) both; }
+@keyframes subirBarra { from { transform: translateY(110%); } to { transform: none; } }
+.barra-importacion .bi-texto { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; min-width: 0; flex: 1 1 420px; }
+.barra-importacion .bi-texto strong { font-family: var(--font-datos); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--laton); }
+.barra-importacion .bi-acciones { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.barra-importacion .bi-descargar { background: var(--laton); color: var(--banda); font-weight: 600; padding: 11px 20px; animation: llamarDescarga 2.4s ease-in-out infinite; }
+.barra-importacion .bi-descargar:hover { background: var(--banda-texto); }
+.barra-importacion .bi-icono { margin-right: 9px; font-size: 15px; }
+.barra-importacion.guardada { border-top-color: var(--sube); }
+.barra-importacion.guardada strong { color: var(--sube); }
+.barra-importacion.guardada .bi-descargar { animation: none; background: none; color: var(--banda-texto); box-shadow: inset 0 0 0 1px var(--banda-tenue); }
+.barra-importacion .bi-descartar { color: var(--banda-tenue); }
+.barra-importacion .bi-descartar:hover { color: var(--banda-texto); }
+@keyframes llamarDescarga { 0%, 100% { box-shadow: 0 0 0 0 rgba(212, 166, 74, 0.55); } 50% { box-shadow: 0 0 0 7px rgba(212, 166, 74, 0); } }
+body.con-barra-importacion main { padding-bottom: 150px; }
+body.con-barra-importacion #avisos { bottom: 118px; }
+@media (max-width: 760px) { .barra-importacion { padding: 12px 16px; } .barra-importacion .bi-texto { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .barra-importacion .bi-descargar { animation: none; } }
+/* Selector de reporte de la alerta: cantidad de calificaciones en Alerta (ámbar) y Crítico (rojo) junto a la fecha */
+.barra-reporte .desplegable { position: relative; z-index: 5; }
+.barra-reporte .selector-reporte { display: inline-flex; align-items: center; gap: 10px; text-align: left; }
+.desplegable-texto { display: inline-flex; align-items: center; gap: 8px; }
+.selector-alerta .lista-buscador li[role="option"] { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 22px; }
+.selector-alerta .fecha-reporte { min-width: 64px; }
+.etiqueta-zona { font-family: var(--font-datos); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 2px 6px; line-height: 1.3; white-space: nowrap; }
+.etiqueta-zona.alerta { color: var(--ret); box-shadow: inset 0 0 0 1.5px var(--ret); background: var(--ret-wash); }
+.etiqueta-zona.critico { color: #fff; background: var(--baja); }
+.etiqueta-zona.ninguna { font-family: var(--font); font-weight: 400; letter-spacing: 0; font-size: 12px; color: var(--text-muted); padding: 0; }
+.selector-alerta .lista-buscador li[aria-selected="true"] .etiqueta-zona.alerta { color: var(--boton-texto); box-shadow: inset 0 0 0 1.5px var(--boton-texto); background: none; }
+.selector-alerta .lista-buscador li[aria-selected="true"] .etiqueta-zona.ninguna { color: var(--boton-texto); }
+/* Pestaña 1 — «En vigilancia»: punto de latón en la esquina de la calificación (no se confunde con el marco de sube/baja ni con RET) */
+.calif.vigilancia { position: relative; }
+.calif.vigilancia::after { content: ""; position: absolute; top: -5px; right: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--laton);
+  box-shadow: 0 0 0 2px var(--surface-1); }
+.vigilancia-lista { margin: -6px 0 16px; border-left: 3px solid var(--laton); background: color-mix(in srgb, var(--laton) 6%, transparent); }
+.vigilancia-lista[hidden] { display: none; }
+.vigilancia-lista summary { cursor: pointer; padding: 9px 12px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; list-style: none; }
+.vigilancia-lista summary::-webkit-details-marker { display: none; }
+.vigilancia-lista summary::after { content: "▸ ver lista"; margin-left: auto; font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--laton); }
+.vigilancia-lista[open] summary::after { content: "▾ ocultar"; }
+.vigilancia-lista summary .cuenta { color: var(--text-muted); }
+.vigilancia-lista summary:focus-visible { outline: 2px solid var(--laton); outline-offset: -2px; }
+.punto-vigilancia { width: 9px; height: 9px; border-radius: 50%; background: var(--laton); flex: none; }
+.vigilancia-cuerpo { padding: 0 12px 12px; overflow-x: auto; }
+.vigilancia-cuerpo .nota { margin: 0 0 10px; max-width: 1100px; }
+.vigilancia-cuerpo .enlace { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.vigilancia-cuerpo .enlace:hover { color: var(--laton); }
+.vigilancia-cuerpo .enlace:focus-visible { outline: 2px solid var(--laton); outline-offset: 2px; }
+.vigilancia-cuerpo td { vertical-align: middle; }
+.tendencia { font-family: var(--font-datos); white-space: nowrap; }
+.tendencia.sube { color: var(--good-text); }
+.tendencia.baja { color: var(--critical-text); }
+.libro .cifra.esperados { color: var(--laton); }
+#tip .tip-vigilancia { color: var(--laton); }
+/* Encabezado de la tabla de clasificaciones fijo bajo la barra de pestañas al desplazar (en pantallas donde la tabla cabe sin desplazamiento lateral) */
+@media (min-width: 1100px) {
+  .reporte-envoltura { overflow-x: clip; }
+  table.reporte thead th { position: sticky; top: var(--alto-pestanas, 46px); z-index: 3; box-shadow: inset 0 -1px 0 var(--rule); }
+}
+/* Pestaña 1 — Proyección vs reporte real: calificación real arriba, resultado de la proyección debajo */
+.seccion-titulo .control-titulo { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.seccion-titulo .control-titulo label.check { text-transform: none; letter-spacing: 0; font-family: var(--font); font-size: 13.5px; color: var(--text-primary); gap: 8px; cursor: pointer; }
+.seccion-titulo .control-titulo label.check input { accent-color: var(--laton); width: 15px; height: 15px; cursor: pointer; }
+.comp { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+.comp-nota { font-family: var(--font-datos); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; }
+.comp-nota.ok { color: var(--good-text); }
+.comp-nota.error { color: var(--critical-text); }
+.comp-nota.ausente { color: var(--text-muted); font-weight: 400; font-style: italic; }
+.comp-nota.nueva { color: var(--accent); }
+.calif.ausente { opacity: 0.45; border-style: dashed; }
+.leyenda-comparacion { margin-top: 6px; }
+.leyenda-comparacion[hidden] { display: none; }
+.libro .cifra.referencia { color: var(--text-muted); }
+#tip .tip-real { margin: -2px 0 8px; }
+#tip .tip-real .tip-pie { margin: 0; }
+.libro .asiento.comp { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+.libro .asiento.comp .contexto { grid-column: 1 / -1; margin-bottom: 4px; }
+
+/* ---------- Vista sin JavaScript (vistas previas de WhatsApp/correo) ---------- */
+.js .sin-js { display: none; }
+html:not(.js) .pestanas { display: none; }
+.sin-js { padding-bottom: 28px; }
+.sin-js-aviso { border-left: 4px solid var(--laton); background: var(--surface-1); padding: 10px 14px; font-size: 13.5px; }
+.sin-js table.reporte td small { color: var(--text-muted); font-size: 11.5px; }
+.sin-js table.reporte th { white-space: normal; }
+
+/* ---------- Celular ---------- */
+.filtros.con-pila { row-gap: 48px; }   /* «Solo entidades con cambios» no se monta sobre la fila siguiente al envolver */
+@media (max-width: 760px) {
+  .portada { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
+  .equipo { min-width: 0; }
+  .seccion-titulo { flex-wrap: wrap; }
+  .seccion-titulo .control-titulo { margin-left: 0; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .seccion-titulo .control-titulo label { flex-wrap: wrap; }
+  .seccion-titulo .control-titulo select { max-width: 100%; }
+  .libro { grid-template-columns: 1fr; }
+  .libro .asiento { grid-template-columns: repeat(2, auto); gap: 10px 18px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .libro .cifra { font-size: 24px; }
+  .filtros .buscador input[type="search"] { width: 100%; max-width: 300px; }
+}
+.sin-js table.reporte td.entidad, .sin-js table.reporte thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface-1); }
+@media (max-width: 760px) { body { overflow-x: clip; } }   /* las entradas animadas desde la derecha no generan desplazamiento lateral */
+
+/* Resumen de la pestaña 1: bancos primero; el de otras entidades, plegado debajo y abierto con un clic. */
+.libro.bancos-primero { grid-template-columns: 1fr; }
+.libro.bancos-primero .asiento { border-right: 0; }
+.otras-plegable { border-top: 1px solid var(--border); }
+.otras-cabecera { all: unset; box-sizing: border-box; width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 11px 18px; cursor: pointer; transition: background 0.2s; }
+.otras-cabecera:hover { background: color-mix(in srgb, var(--laton) 8%, transparent); }
+.otras-cabecera:focus-visible { outline: 2px solid var(--laton); outline-offset: -2px; }
+.libro .otras-cabecera .grupo-nombre { grid-column: auto; }
+.otras-cabecera .cuenta { font-size: 12.5px; color: var(--text-secondary); }
+.otras-accion { margin-left: auto; font-family: var(--font-datos); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--laton); font-weight: 600; }
+.otras-cuerpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--suave); }
+.otras-cuerpo > div { overflow: hidden; min-height: 0; }
+.otras-plegable.abierto .otras-cuerpo { grid-template-rows: 1fr; }
+.otras-cuerpo .asiento > .grupo-nombre { display: none; }   /* ya lo dice la cabecera */
+.otras-plegable:not(.abierto) .otras-cuerpo .asiento { visibility: hidden; transition: visibility 0s 0.45s; }
+.otras-plegable.abierto .otras-cuerpo .asiento > * { animation: entrar 0.6s var(--suave) both; }
+.otras-plegable.abierto .otras-cuerpo .asiento > :nth-child(3) { animation-delay: 0.08s; }
+.otras-plegable.abierto .otras-cuerpo .asiento > :nth-child(4) { animation-delay: 0.16s; }
+.otras-plegable.abierto .otras-cuerpo .asiento > :nth-child(5) { animation-delay: 0.24s; }
+.otras-plegable.abierto .otras-cuerpo .asiento > :nth-child(6) { animation-delay: 0.32s; }
+@media (prefers-reduced-motion: reduce) {
+  .otras-cuerpo { transition: none; }
+  .otras-plegable.abierto .otras-cuerpo .asiento > * { animation: none; }
+}

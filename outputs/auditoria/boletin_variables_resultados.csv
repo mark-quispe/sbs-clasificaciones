@@ -1,0 +1,58 @@
+﻿variable,etiqueta,libros,desde,hasta,observaciones,completa
+gastos_administrativos,GASTOS ADMINISTRATIVOS,129,2015-09,2026-05,6789,True
+gastos_administrativos_directorio,Directorio,129,2015-09,2026-05,6789,True
+gastos_administrativos_impuestos_y_contribuciones,Impuestos y Contribuciones,129,2015-09,2026-05,6789,True
+gastos_administrativos_personal,Personal,129,2015-09,2026-05,6789,True
+gastos_administrativos_servicios_recibidos_de_terceros,Servicios Recibidos de Terceros,129,2015-09,2026-05,6789,True
+gastos_financieros,GASTOS FINANCIEROS,129,2015-09,2026-05,6789,True
+gastos_financieros_adeudos_y_obligaciones_financieras,Adeudos y Obligaciones Financieras,129,2015-09,2026-05,6789,True
+gastos_financieros_depositos_del_sistema_financiero_y_organismos_financieros_internacionales,Depósitos del Sistema Financiero y Organismos Financieros Internacionales,129,2015-09,2026-05,6789,True
+gastos_financieros_diferencia_de_cambio,Diferencia de Cambio,129,2015-09,2026-05,6789,True
+gastos_financieros_fondos_interbancarios,Fondos Interbancarios,129,2015-09,2026-05,6789,True
+gastos_financieros_obligaciones_con_el_publico,Obligaciones con el Público,129,2015-09,2026-05,6789,True
+gastos_financieros_obligaciones_en_circulacion_no_subordinadas,Obligaciones en Circulación no Subordinadas,129,2015-09,2026-05,6789,True
+gastos_financieros_obligaciones_en_circulacion_subordinadas,Obligaciones en Circulación Subordinadas,129,2015-09,2026-05,6789,True
+gastos_financieros_otros,Otros,129,2015-09,2026-05,6789,True
+gastos_financieros_perdida_por_valorizacion_de_inversiones,Pérdida por Valorización de Inversiones,129,2015-09,2026-05,6789,True
+gastos_financieros_perdidas_en_productos_financieros_derivados,Pérdidas en Productos Financieros Derivados,129,2015-09,2026-05,6789,True
+gastos_financieros_perdidas_por_inversiones_en_subsidiarias_asociadas_y_negocios_conjuntos,"Pérdidas por Inversiones en Subsidiarias, Asociadas y Negocios Conjuntos",129,2015-09,2026-05,6789,True
+gastos_financieros_primas_al_fondo_de_seguro_de_depositos,Primas al Fondo de Seguro de Depósitos,129,2015-09,2026-05,6789,True
+gastos_por_servicios_financieros,GASTOS POR SERVICIOS FINANCIEROS,129,2015-09,2026-05,6789,True
+gastos_por_servicios_financieros_creditos_indirectos,Créditos Indirectos,129,2015-09,2026-05,6789,True
+gastos_por_servicios_financieros_cuentas_por_pagar,Cuentas por Pagar,129,2015-09,2026-05,6789,True
+gastos_por_servicios_financieros_fideicomisos_y_comisiones_de_confianza,Fideicomisos y Comisiones de Confianza,129,2015-09,2026-05,6789,True
+gastos_por_servicios_financieros_gastos_diversos,Gastos Diversos,129,2015-09,2026-05,6789,True
+impuesto_a_la_renta,IMPUESTO A LA RENTA,129,2015-09,2026-05,6789,True
+ingresos_financieros,INGRESOS FINANCIEROS,129,2015-09,2026-05,6789,True
+ingresos_financieros_creditos_directos,Créditos Directos,129,2015-09,2026-05,6789,True
+ingresos_financieros_diferencia_de_cambio,Diferencia de Cambio,129,2015-09,2026-05,6789,True
+ingresos_financieros_disponible,Disponible,129,2015-09,2026-05,6789,True
+ingresos_financieros_fondos_interbancarios,Fondos Interbancarios,129,2015-09,2026-05,6789,True
+ingresos_financieros_ganancias_en_productos_financieros_derivados,Ganancias en Productos Financieros Derivados,129,2015-09,2026-05,6789,True
+ingresos_financieros_ganancias_por_inversiones_en_subsidiarias_asociadas_y_negocios_conjuntos,"Ganancias por Inversiones en Subsidiarias, Asociadas y Negocios Conjuntos",129,2015-09,2026-05,6789,True
+ingresos_financieros_ganancias_por_valorizacion_de_inversiones,Ganancias por Valorización de Inversiones,129,2015-09,2026-05,6789,True
+ingresos_financieros_inversiones,Inversiones,129,2015-09,2026-05,6789,True
+ingresos_financieros_otros,Otros,129,2015-09,2026-05,6789,True
+ingresos_por_servicios_financieros,INGRESOS POR SERVICIOS FINANCIEROS,129,2015-09,2026-05,6789,True
+ingresos_por_servicios_financieros_creditos_indirectos,Créditos Indirectos,129,2015-09,2026-05,6789,True
+ingresos_por_servicios_financieros_cuentas_por_cobrar,Cuentas por Cobrar,129,2015-09,2026-05,6789,True
+ingresos_por_servicios_financieros_fideicomisos_y_comisiones_de_confianza,Fideicomisos y Comisiones de Confianza,129,2015-09,2026-05,6789,True
+ingresos_por_servicios_financieros_ingresos_diversos,Ingresos Diversos,129,2015-09,2026-05,6789,True
+margen_financiero_bruto,MARGEN FINANCIERO BRUTO,129,2015-09,2026-05,6789,True
+margen_financiero_neto,MARGEN FINANCIERO NETO,129,2015-09,2026-05,6789,True
+margen_operacional,MARGEN OPERACIONAL,129,2015-09,2026-05,6789,True
+margen_operacional_neto,MARGEN OPERACIONAL NETO,129,2015-09,2026-05,6789,True
+otros_ingresos_y_gastos,OTROS INGRESOS Y GASTOS,129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion,"PROVISIONES, DEPRECIACIÓN Y AMORTIZACIÓN",129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_amortizacion,Amortización,129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_depreciacion,Depreciación,129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_otras_provisiones,Otras Provisiones,129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_provisiones_para_bienes_realizables_recibidos_en_pago_y_adjudicados,"Provisiones para Bienes Realizables, Recibidos en Pago y Adjudicados",129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_provisiones_para_incobrabilidad_de_cuentas_por_cobrar,Provisiones para Incobrabilidad de Cuentas por Cobrar,129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_provisiones_por_perdida_por_deterioro_de_inversiones,Provisiones por Pérdida por Deterioro de Inversiones,129,2015-09,2026-05,6789,True
+provisiones_depreciacion_y_amortizacion_provisones_para_creditos_indirectos,Provisones para Créditos Indirectos,129,2015-09,2026-05,6789,True
+provisiones_para_creditos_directos,PROVISIONES PARA CRÉDITOS DIRECTOS,129,2015-09,2026-05,6789,True
+resultado_antes_de_impuesto_a_la_renta,RESULTADO ANTES DE IMPUESTO A LA RENTA,129,2015-09,2026-05,6789,True
+resultado_neto_del_ejercicio,RESULTADO NETO DEL EJERCICIO,129,2015-09,2026-05,6789,True
+utilidad_perdida_por_venta_de_cartera,UTILIDAD (PÉRDIDA) POR VENTA DE CARTERA,128,2015-10,2026-05,6735,False
+ganancia_perdida_por_venta_de_cartera,GANANCIA (PÉRDIDA) POR VENTA DE CARTERA,1,2015-09,2015-09,54,False

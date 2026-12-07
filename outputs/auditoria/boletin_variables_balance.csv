@@ -1,0 +1,94 @@
+﻿variable,etiqueta,libros,desde,hasta,observaciones,completa
+activo_bienes_realizables_recibidos_en_pago_y_adjudicados_netos,"BIENES REALIZABLES, RECIBIDOS EN PAGO Y ADJUDICADOS NETOS",129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados,CRÉDITOS NETOS DE PROVISIONES Y DE INGRESOS NO DEVENGADOS,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_arrendamiento_financiero,Arrendamiento Financiero,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_atrasados,Atrasados,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_comercio_exterior,Comercio Exterior,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_creditos_por_liquidar,Créditos por Liquidar,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_cuentas_corrientes,Cuentas Corrientes,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_descuentos,Descuentos,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_en_cobranza_judicial,En Cobranza Judicial,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_factoring,Factoring,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_hipotecarios_para_vivienda,Hipotecarios para Vivienda,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_intereses_y_comisiones_no_devengados,Intereses y Comisiones no Devengados,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_otros,Otros,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_prestamos,Préstamos,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_provisiones,Provisiones,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_refinanciados_y_reestructurados,Refinanciados y Reestructurados,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_tarjetas_de_credito,Tarjetas de Crédito,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_vencidos,Vencidos,129,2015-09,2026-05,6789,True
+activo_creditos_netos_de_provisiones_y_de_ingresos_no_devengados_vigentes,Vigentes,129,2015-09,2026-05,6789,True
+activo_cuentas_por_cobrar_netas_de_provisiones,CUENTAS POR COBRAR NETAS DE PROVISIONES,129,2015-09,2026-05,6789,True
+activo_disponible,DISPONIBLE,129,2015-09,2026-05,6789,True
+activo_disponible_bancos_y_corresponsales,Bancos y Corresponsales,129,2015-09,2026-05,6789,True
+activo_disponible_caja,Caja,129,2015-09,2026-05,6789,True
+activo_disponible_canje,Canje,129,2015-09,2026-05,6789,True
+activo_disponible_otros,Otros,129,2015-09,2026-05,6789,True
+activo_fondos_interbancarios,FONDOS INTERBANCARIOS,129,2015-09,2026-05,6789,True
+activo_inmuebles_mobiliario_y_equipo_neto,"INMUEBLES, MOBILIARIO Y EQUIPO NETO",129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones,INVERSIONES NETAS DE PROVISIONES,129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones_inversiones_a_valor_razonable_con_cambios_en_resultados,Inversiones a Valor Razonable con Cambios en Resultados,129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones_inversiones_a_vencimiento,Inversiones a Vencimiento,129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones_inversiones_disponibles_para_la_venta,Inversiones Disponibles para la Venta,129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones_inversiones_en_commodities,Inversiones en Commodities,129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones_inversiones_en_subsidiarias_asociadas_y_negocios_conjuntos,"Inversiones en Subsidiarias, Asociadas y Negocios Conjuntos",129,2015-09,2026-05,6789,True
+activo_inversiones_netas_de_provisiones_provisiones,Provisiones,129,2015-09,2026-05,6789,True
+activo_otros_activos,OTROS ACTIVOS,129,2015-09,2026-05,6789,True
+activo_rendimientos_por_cobrar,RENDIMIENTOS POR COBRAR,129,2015-09,2026-05,6789,True
+activo_rendimientos_por_cobrar_creditos,Créditos,129,2015-09,2026-05,6789,True
+activo_rendimientos_por_cobrar_cuentas_por_cobrar,Cuentas por Cobrar,129,2015-09,2026-05,6789,True
+activo_rendimientos_por_cobrar_disponible,Disponible,129,2015-09,2026-05,6789,True
+activo_rendimientos_por_cobrar_fondos_interbancarios,Fondos Interbancarios,129,2015-09,2026-05,6789,True
+activo_rendimientos_por_cobrar_inversiones,Inversiones,129,2015-09,2026-05,6789,True
+activo_total_activo,TOTAL ACTIVO,129,2015-09,2026-05,6789,True
+pasivo_adeudos_y_obligaciones_financieras,ADEUDOS Y OBLIGACIONES FINANCIERAS,129,2015-09,2026-05,6789,True
+pasivo_adeudos_y_obligaciones_financieras_instituciones_del_exterior_y_organismos_internacionales,Instituciones del Exterior y Organismos Internacionales,129,2015-09,2026-05,6789,True
+pasivo_adeudos_y_obligaciones_financieras_instituciones_del_pais,Instituciones del País,129,2015-09,2026-05,6789,True
+pasivo_c_t_s,C.T.S.,129,2015-09,2026-05,6789,True
+pasivo_c_t_s_a_la_vista,A la vista,129,2015-09,2026-05,6789,True
+pasivo_c_t_s_depositos_restringidos,Depósitos Restringidos,129,2015-09,2026-05,6789,True
+pasivo_c_t_s_otras_obligaciones,Otras Obligaciones,129,2015-09,2026-05,6789,True
+pasivo_c_t_s_otros,Otros,129,2015-09,2026-05,6789,True
+pasivo_c_t_s_relacionadas_con_inversiones,Relacionadas con Inversiones,129,2015-09,2026-05,6789,True
+pasivo_contingentes,CONTINGENTES,129,2015-09,2026-05,6789,True
+pasivo_contingentes_avales_cartas_fianza_cartas_de_credito_y_aceptaciones_bancarias,"Avales, Cartas Fianza, Cartas de Crédito y Aceptaciones Bancarias",129,2015-09,2026-05,6789,True
+pasivo_contingentes_instrumentos_financieros_derivados,Instrumentos Financieros Derivados,129,2015-09,2026-05,6789,True
+pasivo_contingentes_lineas_de_credito_no_utilizadas_y_creditos_concedidos_no_desembolsados,Líneas de Crédito no Utilizadas y Créditos Concedidos no Desembolsados,129,2015-09,2026-05,6789,True
+pasivo_contingentes_otras_cuentas_contingentes,Otras Cuentas Contingentes,129,2015-09,2026-05,6789,True
+pasivo_cuentas_por_pagar,CUENTAS POR PAGAR,129,2015-09,2026-05,6789,True
+pasivo_depositos_del_sistema_financiero_y_organismos_internacionales,DEPÓSITOS DEL SISTEMA FINANCIERO Y ORGANISMOS INTERNACIONALES,129,2015-09,2026-05,6789,True
+pasivo_depositos_del_sistema_financiero_y_organismos_internacionales_depositos_a_la_vista,Depósitos a la Vista,129,2015-09,2026-05,6789,True
+pasivo_depositos_del_sistema_financiero_y_organismos_internacionales_depositos_a_plazo,Depósitos a Plazo,129,2015-09,2026-05,6789,True
+pasivo_depositos_del_sistema_financiero_y_organismos_internacionales_depositos_de_ahorro,Depósitos de Ahorro,129,2015-09,2026-05,6789,True
+pasivo_fondos_interbancarios,FONDOS INTERBANCARIOS,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar,INTERESES Y OTROS GASTOS POR PAGAR,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar_adeudos_y_obligaciones_financieras,Adeudos y Obligaciones Financieras,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar_cuentas_por_pagar,Cuentas por Pagar,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar_depositos_del_sistema_financiero_y_organismos_internacionales,Depósitos del Sistema Financiero y Organismos Internacionales,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar_fondos_interbancarios,Fondos Interbancarios,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar_obligaciones_con_el_publico,Obligaciones con el Público,129,2015-09,2026-05,6789,True
+pasivo_intereses_y_otros_gastos_por_pagar_obligaciones_en_circulacion_no_subordinadas,Obligaciones en Circulación no Subordinadas,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_con_el_publico,OBLIGACIONES CON EL PÚBLICO,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_con_el_publico_certificados_bancarios_y_de_depositos,Certificados Bancarios y de Depósitos,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_con_el_publico_cuentas_a_plazo,Cuentas a Plazo,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_con_el_publico_depositos_a_la_vista,Depósitos a la Vista,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_con_el_publico_depositos_a_plazo,Depósitos a Plazo,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_con_el_publico_depositos_de_ahorro,Depósitos de Ahorro,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_en_circulacion_no_subordinadas,OBLIGACIONES EN CIRCULACIÓN NO SUBORDINADAS,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_en_circulacion_no_subordinadas_bonos_de_arrendamiento_financiero,Bonos de Arrendamiento Financiero,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_en_circulacion_no_subordinadas_instrumentos_hipotecarios,Instrumentos Hipotecarios,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_en_circulacion_no_subordinadas_otros_instrumentos_de_deuda,Otros Instrumentos de Deuda,129,2015-09,2026-05,6789,True
+pasivo_obligaciones_en_circulacion_subordinadas,OBLIGACIONES EN CIRCULACIÓN SUBORDINADAS 1/,129,2015-09,2026-05,6789,True
+pasivo_otros_pasivos,OTROS PASIVOS,129,2015-09,2026-05,6789,True
+pasivo_patrimonio,PATRIMONIO,129,2015-09,2026-05,6789,True
+pasivo_patrimonio_ajustes_al_patrimonio,Ajustes al Patrimonio,129,2015-09,2026-05,6789,True
+pasivo_patrimonio_capital_adicional,Capital Adicional,129,2015-09,2026-05,6789,True
+pasivo_patrimonio_capital_social,Capital Social,129,2015-09,2026-05,6789,True
+pasivo_patrimonio_reservas,Reservas,129,2015-09,2026-05,6789,True
+pasivo_patrimonio_resultado_neto_del_ejercicio,Resultado Neto del Ejercicio,129,2015-09,2026-05,6789,True
+pasivo_patrimonio_resultados_acumulados,Resultados Acumulados,129,2015-09,2026-05,6789,True
+pasivo_provisiones,PROVISIONES,129,2015-09,2026-05,6789,True
+pasivo_provisiones_creditos_indirectos,Créditos Indirectos,129,2015-09,2026-05,6789,True
+pasivo_provisiones_otras_provisiones,Otras Provisiones,129,2015-09,2026-05,6789,True
+pasivo_total_pasivo,TOTAL PASIVO,129,2015-09,2026-05,6789,True
+pasivo_total_pasivo_y_patrimonio,TOTAL PASIVO Y PATRIMONIO,129,2015-09,2026-05,6789,True

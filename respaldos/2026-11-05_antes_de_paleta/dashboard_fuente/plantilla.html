@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyección de Clasificaciones {{ general.objetivo_nombre }}</title>
+<style>{{ estilos }}</style>
+<script>{{ plotly }}</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<header class="portada contenedor">
+  <aside class="equipo" aria-label="Integrantes del equipo">
+    <div class="equipo-titulo"><svg class="silueta" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21.5c.9-4.6 4.3-7.2 8.5-7.2s7.6 2.6 8.5 7.2z" fill="currentColor"/></svg><span>Equipo</span><span class="cuenta">{{ general.integrantes | length }} integrantes</span></div>
+    <ul>
+      {%- for p in general.integrantes %}
+      <li style="--n: {{ loop.index0 }}">
+        <span class="monograma" aria-hidden="true"><span class="cara frente">{{ p.iniciales }}</span><span class="cara dorso"><svg class="silueta" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21.5c.9-4.6 4.3-7.2 8.5-7.2s7.6 2.6 8.5 7.2z" fill="currentColor"/></svg></span></span>
+        <span class="nombre">{{ p.nombre }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </aside>
+  <div class="titulares">
+    <p class="antetitulo">Proyección · Reporte semestral de clasificaciones de riesgo</p>
+    <h1>Clasificaciones e Informes Semestrales <em>de las Empresas Clasificadoras de Riesgo</em></h1>
+    <p class="bajada">Proyección estadística del periodo {{ general.objetivo_etiqueta }} elaborada con los reportes semestrales publicados hasta
+      {{ general.reporte_previo_etiqueta }} y los boletines mensuales de la banca múltiple hasta {{ general.corte_boletin_nombre | lower }}.
+      No son clasificaciones otorgadas por las empresas clasificadoras ni representan la opinión de la SBS; los periodos anteriores muestran lo publicado.</p>
+  </div>
+  <dl class="ficha-tecnica">
+    <div><dt>Periodo proyectado</dt><dd>{{ general.objetivo_etiqueta }}</dd></div>
+    <div><dt>Reporte base</dt><dd>{{ general.reporte_previo_etiqueta }}</dd></div>
+    <div><dt>Boletín de corte</dt><dd>{{ general.corte_boletin_nombre }}</dd></div>
+    <div><dt>Modelo</dt><dd>{{ general.modelos[general.modelo_seleccionado] }}</dd></div>
+    <div><dt>Clasificaciones</dt><dd><span data-contar="{{ general.pares }}">{{ general.pares }}</span> · <span data-contar="{{ general.entidades }}">{{ general.entidades }}</span> entidades</dd></div>
+  </dl>
+</header>
+<nav class="pestanas" aria-label="Secciones">
+  <div class="contenedor">
+    <div id="barra-pestanas" role="tablist"></div>
+    <button id="boton-tema" class="boton discreto tema" type="button">Tema</button>
+  </div>
+</nav>
+<section class="sin-js contenedor" aria-label="Proyección {{ general.objetivo_nombre }} (vista sin JavaScript)">
+  <p class="sin-js-aviso">Vista simplificada: este visor no ejecuta JavaScript. Para filtros, fichas, gráficos y las demás pestañas,
+    abra el archivo en un navegador (Chrome, Safari, Edge; en el celular: «Abrir con…» o «Compartir → Abrir en el navegador»).</p>
+  <h2 class="seccion-titulo">Proyección {{ general.objetivo_etiqueta }} · {{ general.modelos[general.modelo_seleccionado] }}</h2>
+  <p class="nota-linea">{{ estatica.pares }} clasificaciones · ▲ {{ estatica.sube }} suben · ▼ {{ estatica.baja }} bajan.
+    Entre paréntesis, la calificación de {{ general.reporte_previo_nombre }} cuando la proyección la cambia.</p>
+  <div class="reporte-envoltura">
+    <table class="reporte">
+      <thead><tr><th class="izq">Entidad</th>{% for c in estatica.clasificadoras %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {%- for nombre_grupo, entidades in estatica.grupos %}
+        <tr class="grupo"><td colspan="{{ estatica.clasificadoras | length + 1 }}">{{ nombre_grupo }}<span class="cuenta">{{ entidades | length }} entidades</span></td></tr>
+        {%- for e in entidades %}
+        <tr><td class="izq entidad">{{ e.nombre }}</td>
+          {%- for c in estatica.clasificadoras %}{% set f = e.celdas.get(c) %}
+          <td>{% if f %}<span class="calif {{ f.mov }}">{{ f.cat }}{% if f.mov == "sube" %}<span class="marca">▲</span>{% elif f.mov == "baja" %}<span class="marca">▼</span>{% endif %}</span>{% if f.mov != "mantiene" %} <small>({{ f.prev }})</small>{% endif %}{% endif %}</td>
+          {%- endfor %}</tr>
+        {%- endfor %}
+      {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<main id="principal" class="contenedor"></main>
+<footer class="pie contenedor">
+  <span class="firma">{{ general.autores | join(" · ") }}</span>
+  <span>Proyecto académico elaborado exclusivamente con los archivos de la carpeta Data/ (reportes semestrales y boletines mensuales de la SBS) · Generado el {{ general.generado }}</span>
+</footer>
+<dialog id="detalle" class="detalle"></dialog>
+<script type="application/json" id="importados">[]</script>
+<script type="application/json" id="datos">{{ datos }}</script>
+<script>{{ app }}</script>
+</body>
+</html>

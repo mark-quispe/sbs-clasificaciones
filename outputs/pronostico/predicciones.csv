@@ -1,0 +1,601 @@
+﻿modelo,entidad,clasificadora,tipo_entidad,segmento,tiene_boletin,nivel_previo,categoria_previa,p_baja,p_mantiene,p_sube,movimiento_predicho,nivel_pronosticado,categoria_pronosticada,modelos_que_predicen_cambio
+xgboost,AGROBANCO,Apoyo y Asociados Internacionales,Banco,Banco,0,3.0,B+,0.02217618189752102,0.9713894128799438,0.006434381473809481,mantiene,3.0,B+,0
+xgboost,ALFIN BANCO,JCR Latino America,Banco,Banco,1,2.0,A-,0.0230104960501194,0.9665112495422363,0.010478250682353973,mantiene,2.0,A-,0
+xgboost,ALFIN BANCO,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.029873836785554886,0.8874654173851013,0.08266075700521469,mantiene,3.0,B+,2
+xgboost,AVLA Perú,JCR Latino America,Seguros,Seguros,0,1.0,A,0.0049684736877679825,0.9862669706344604,0.00876456405967474,mantiene,1.0,A,0
+xgboost,AVLA Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.01250240858644247,0.9840801358222961,0.0034174693282693624,mantiene,1.0,A,0
+xgboost,AuguStar Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,2.0,A-,0.004705422557890415,0.9864908456802368,0.008803760632872581,mantiene,2.0,A-,0
+xgboost,AuguStar Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.02471155673265457,0.9398972392082214,0.035391222685575485,mantiene,2.0,A-,0
+xgboost,BANBIF,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.005689885932952166,0.9908528923988342,0.003457199316471815,mantiene,1.0,A,0
+xgboost,BANBIF,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.015392204746603966,0.9839612245559692,0.0006465035257861018,mantiene,0.0,A+,0
+xgboost,BANCO BCI,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.001818360760807991,0.9978844523429871,0.0002972105867229402,mantiene,1.0,A,0
+xgboost,BANCO BCI,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0036741362418979406,0.9960153698921204,0.0003104311181232333,mantiene,1.0,A,0
+xgboost,BANCO DE CREDITO,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0004166628932580352,0.9989063739776611,0.0006769995088689029,mantiene,0.0,A+,0
+xgboost,BANCO DE CREDITO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.0007436034502461553,0.9985492825508118,0.000707085826434195,mantiene,0.0,A+,0
+xgboost,BANCO DE CREDITO,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.00045677772141061723,0.9990621209144592,0.00048110171337611973,mantiene,0.0,A+,0
+xgboost,BANCO EFECTIVA,JCR Latino America,Banco,Banco,0,1.0,A,0.09994003921747208,0.8956628441810608,0.00439711008220911,mantiene,1.0,A,0
+xgboost,BANCO EFECTIVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,2.0,A-,0.024896016344428062,0.9705860018730164,0.004518002271652222,mantiene,2.0,A-,0
+xgboost,BANCO EFECTIVA,PCR (Pacific Credit Rating),Banco,Banco,0,2.0,A-,0.03151242062449455,0.9461560249328613,0.022331602871418,mantiene,2.0,A-,0
+xgboost,BANCO FALABELLA,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0333205945789814,0.9601863026618958,0.00649313535541296,mantiene,1.0,A,0
+xgboost,BANCO FALABELLA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.015028257854282856,0.7909855246543884,0.193986177444458,mantiene,2.0,A-,1
+xgboost,BANCO GNB,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0011917832307517529,0.9986943602561951,0.00011382746015442535,mantiene,1.0,A,0
+xgboost,BANCO GNB,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.002078914549201727,0.9975022673606873,0.00041878107003867626,mantiene,1.0,A,0
+xgboost,BANCO PICHINCHA,Apoyo y Asociados Internacionales,Banco,Banco,1,2.0,A-,0.0012433206429705024,0.9984714388847351,0.0002851993776857853,mantiene,2.0,A-,0
+xgboost,BANCO PICHINCHA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.008023700676858425,0.9915003776550293,0.0004759369185194373,mantiene,2.0,A-,0
+xgboost,BANCO RIPLEY,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.007082984782755375,0.9877551198005676,0.005161937791854143,mantiene,3.0,B+,0
+xgboost,BANCO RIPLEY,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.045051150023937225,0.9486421346664429,0.006306732539087534,mantiene,3.0,B+,1
+xgboost,BANCOM,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.006893550045788288,0.9906309247016907,0.0024755275808274746,mantiene,3.0,B+,0
+xgboost,BANCOM,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.015080678276717663,0.9799895882606506,0.004929764661937952,mantiene,3.0,B+,0
+xgboost,BANK OF CHINA (PERU),Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.003412444842979312,0.9963381290435791,0.00024944404140114784,mantiene,0.0,A+,0
+xgboost,BANK OF CHINA (PERU),Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.014454662799835205,0.9768853187561035,0.008660049177706242,mantiene,1.0,A,0
+xgboost,BANK OF CHINA (PERU),PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.032470524311065674,0.9628859162330627,0.004643577616661787,mantiene,1.0,A,0
+xgboost,BBVA,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0016818353906273842,0.9967297315597534,0.0015884788008406758,mantiene,0.0,A+,0
+xgboost,BBVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.0030669160187244415,0.9951574206352234,0.001775688142515719,mantiene,0.0,A+,0
+xgboost,BN. SANTANDER CONS.,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0028053773567080498,0.9955834746360779,0.0016111232107505202,mantiene,1.0,A,0
+xgboost,BN. SANTANDER CONS.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.005874647293239832,0.9926576018333435,0.001467695808969438,mantiene,1.0,A,0
+xgboost,BNP Paribas Cardif,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.009734180755913258,0.9675799012184143,0.022685982286930084,mantiene,1.0,A,0
+xgboost,BNP Paribas Cardif,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.027586806565523148,0.9707863926887512,0.0016268467297777534,mantiene,0.0,A+,0
+xgboost,CENTRAL  SOLIDEZ,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,8.0,C-,0.017372025176882744,0.9728713035583496,0.009756726212799549,mantiene,8.0,C-,0
+xgboost,CENTRAL CIDERURAL,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,7.0,C,0.009924491867423058,0.9831101894378662,0.006965294014662504,mantiene,7.0,C,0
+xgboost,CITIBANK DEL PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0030816260259598494,0.9960588216781616,0.0008595989202149212,mantiene,0.0,A+,0
+xgboost,CITIBANK DEL PERU,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.0097512137144804,0.9888729453086853,0.0013758427230641246,mantiene,0.0,A+,0
+xgboost,CMAC AREQUIPA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.002782176248729229,0.9799506664276123,0.017267141491174698,mantiene,2.0,A-,0
+xgboost,CMAC AREQUIPA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.018654027953743935,0.969048023223877,0.012297982349991798,mantiene,2.0,A-,0
+xgboost,CMAC CUSCO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.0011068079620599747,0.9960806965827942,0.00281245494261384,mantiene,2.0,A-,0
+xgboost,CMAC CUSCO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.0009241963271051645,0.97661292552948,0.022462913766503334,mantiene,2.0,A-,1
+xgboost,CMAC CUSCO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.006781525444239378,0.969969630241394,0.02324877493083477,mantiene,2.0,A-,0
+xgboost,CMAC DEL SANTA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,8.0,C-,0.18022920191287994,0.7854052782058716,0.03436555340886116,mantiene,8.0,C-,1
+xgboost,CMAC DEL SANTA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,9.0,D+,0.15201686322689056,0.6887602806091309,0.1592228263616562,mantiene,9.0,D+,1
+xgboost,CMAC HUANCAYO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.011605140753090382,0.9780871868133545,0.010307655669748783,mantiene,2.0,A-,0
+xgboost,CMAC HUANCAYO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.009774412959814072,0.7630124092102051,0.22721315920352936,mantiene,3.0,B+,1
+xgboost,CMAC HUANCAYO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.005081500858068466,0.9924103021621704,0.002508235862478614,mantiene,2.0,A-,0
+xgboost,CMAC ICA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.003550788853317499,0.9425767660140991,0.053872477263212204,mantiene,3.0,B+,1
+xgboost,CMAC ICA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.004813615698367357,0.9776074290275574,0.01757894456386566,mantiene,3.0,B+,0
+xgboost,CMAC MAYNAS,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.056402601301670074,0.9139191508293152,0.029678236693143845,mantiene,5.0,B-,0
+xgboost,CMAC MAYNAS,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.180576354265213,0.7938627600669861,0.025560850277543068,mantiene,5.0,B-,0
+xgboost,CMAC PAITA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.1161474660038948,0.8387953639030457,0.04505717381834984,mantiene,7.0,C,0
+xgboost,CMAC PAITA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.27078160643577576,0.7009828090667725,0.02823561243712902,mantiene,7.0,C,0
+xgboost,CMAC PIURA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.059862662106752396,0.9101849794387817,0.02995235100388527,mantiene,4.0,B,0
+xgboost,CMAC PIURA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.06637349724769592,0.9102604389190674,0.023366043344140053,mantiene,4.0,B,0
+xgboost,CMAC TACNA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.010881033726036549,0.9399277567863464,0.0491911880671978,mantiene,7.0,C,0
+xgboost,CMAC TACNA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.06742926687002182,0.9102337956428528,0.022336993366479874,mantiene,7.0,C,0
+xgboost,CMAC TRUJILLO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.003793352982029319,0.9904395341873169,0.0057670422829687595,mantiene,3.0,B+,0
+xgboost,CMAC TRUJILLO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.006942134816199541,0.9893679022789001,0.0036899279803037643,mantiene,3.0,B+,0
+xgboost,CMCP LIMA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.061119720339775085,0.8549420237541199,0.08393825590610504,mantiene,6.0,C+,0
+xgboost,CMCP LIMA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.1854555308818817,0.7834002375602722,0.031144222244620323,mantiene,6.0,C+,0
+xgboost,COFIDE,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.001337314024567604,0.9983581900596619,0.0003044807235710323,mantiene,1.0,A,0
+xgboost,COFIDE,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.005292854271829128,0.9944737553596497,0.00023342634085565805,mantiene,1.0,A,0
+xgboost,COMPARTAMOS BANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0033792450558394194,0.9959912896156311,0.0006295025814324617,mantiene,1.0,A,0
+xgboost,COMPARTAMOS BANCO,JCR Latino America,Banco,Banco,1,1.0,A,0.003966465592384338,0.9925498962402344,0.0034836127888411283,mantiene,1.0,A,1
+xgboost,COMPARTAMOS BANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.00669550895690918,0.9757492542266846,0.01755521260201931,mantiene,2.0,A-,1
+xgboost,CRAC CENCOSUD SCOTIA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.005393263418227434,0.9916154742240906,0.002991278190165758,mantiene,2.0,A-,0
+xgboost,CRAC CENCOSUD SCOTIA,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.00984727032482624,0.9876558780670166,0.0024967824574559927,mantiene,2.0,A-,0
+xgboost,CRAC DEL CENTRO,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,9.0,D+,0.5873510241508484,0.38886213302612305,0.023786863312125206,baja,10.0,D,4
+xgboost,CRAC DEL CENTRO,PCR (Pacific Credit Rating),Caja Rural de Ahorro y Crédito,CRAC,0,10.0,D,0.35901063680648804,0.6206873655319214,0.020302047953009605,mantiene,10.0,D,2
+xgboost,CRAC INCASUR,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.15526683628559113,0.8279603123664856,0.016772832721471786,mantiene,8.0,C-,1
+xgboost,CRAC INCASUR,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.2981783449649811,0.6805863380432129,0.021235266700387,mantiene,8.0,C-,1
+xgboost,CRAC LOS ANDES,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,5.0,B-,0.7393035292625427,0.24783343076705933,0.01286302600055933,baja,6.0,C+,4
+xgboost,CRAC LOS ANDES,Microrate,Caja Rural de Ahorro y Crédito,CRAC,0,6.0,C+,0.6677019000053406,0.31221988797187805,0.02007824368774891,baja,7.0,C,3
+xgboost,CRAC PRYMERA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.04267878830432892,0.9533509016036987,0.0039703031070530415,mantiene,7.0,C,1
+xgboost,CRAC PRYMERA,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.16440099477767944,0.8092908263206482,0.026308126747608185,mantiene,7.0,C,1
+xgboost,Cesce,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.005390324164181948,0.9926784038543701,0.0019312734948471189,mantiene,1.0,A,0
+xgboost,Cesce,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.009103495627641678,0.9813934564590454,0.009503001347184181,mantiene,1.0,A,0
+xgboost,Chubb Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.002487206133082509,0.9952260255813599,0.0022867831867188215,mantiene,1.0,A,0
+xgboost,Chubb Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.009103495627641678,0.9813934564590454,0.009503001347184181,mantiene,1.0,A,0
+xgboost,Crecer Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.012744830921292305,0.8391441702842712,0.14811094105243683,mantiene,2.0,A-,1
+xgboost,Crecer Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.11799412220716476,0.8775997161865234,0.004406123887747526,mantiene,1.0,A,0
+xgboost,EFIDE,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,4.0,B,0.005313853733241558,0.973471999168396,0.021214118227362633,mantiene,4.0,B,0
+xgboost,EMP.CRED.SANTANDER,Apoyo y Asociados Internacionales,Empresa de Créditos,Otros,0,1.0,A,0.03278287500143051,0.9642317295074463,0.0029853417072445154,mantiene,1.0,A,0
+xgboost,EMP.CRED.SANTANDER,Moodys Local PE Clasificadora de Riesgo,Empresa de Créditos,Otros,0,2.0,A-,0.020135894417762756,0.9438304901123047,0.03603357821702957,mantiene,2.0,A-,0
+xgboost,EMP.CRED.VIVELA,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,3.0,B+,0.14386041462421417,0.8201314806938171,0.036008089780807495,mantiene,3.0,B+,0
+xgboost,FINANC. PROEMPRESA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,7.0,C,0.4035625457763672,0.5917350053787231,0.0047024814411997795,mantiene,7.0,C,3
+xgboost,FINANC. PROEMPRESA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.3859173059463501,0.611383855342865,0.0026987844612449408,mantiene,7.0,C,3
+xgboost,FINANCIERA CONFIANZA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.013778201304376125,0.9695609211921692,0.01666090451180935,mantiene,2.0,A-,0
+xgboost,FINANCIERA CONFIANZA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.05626029521226883,0.940436840057373,0.003302896860986948,mantiene,2.0,A-,0
+xgboost,FINANCIERA QAPAQ,Apoyo y Asociados Internacionales,Financiera,Financiera,0,6.0,C+,0.08457554131746292,0.9106343388557434,0.004790132865309715,mantiene,6.0,C+,2
+xgboost,FINANCIERA QAPAQ,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.27727919816970825,0.7163085341453552,0.006412322632968426,mantiene,7.0,C,1
+xgboost,FINANCIERA QAPAQ,PCR (Pacific Credit Rating),Financiera,Financiera,0,7.0,C,0.8131520748138428,0.18475526571273804,0.0020926434081047773,baja,8.0,C-,3
+xgboost,FINANCIERA SURGIR,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.02464330941438675,0.967674732208252,0.007681882008910179,mantiene,2.0,A-,0
+xgboost,FINANCIERA SURGIR,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.013149268925189972,0.9832619428634644,0.003588798688724637,mantiene,2.0,A-,0
+xgboost,FOGAPI,PCR (Pacific Credit Rating),Afianzadora y de Garantías,Otros,0,1.0,A,0.05680953711271286,0.9282272458076477,0.014963194727897644,mantiene,1.0,A,0
+xgboost,FONDO MIVIVIENDA,Apoyo y Asociados Internacionales,Fondo,Otros,0,1.0,A,0.0028493618592619896,0.9933041930198669,0.0038464588578790426,mantiene,1.0,A,0
+xgboost,FONDO MIVIVIENDA,Moodys Local PE Clasificadora de Riesgo,Fondo,Otros,0,1.0,A,0.006775589659810066,0.9874826669692993,0.005741759669035673,mantiene,1.0,A,0
+xgboost,ICBC PERU BANK S.A.,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.014301618561148643,0.9850543737411499,0.0006439673015847802,mantiene,0.0,A+,0
+xgboost,ICBC PERU BANK S.A.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.01867453008890152,0.950221836566925,0.031103648245334625,mantiene,1.0,A,1
+xgboost,ICBC PERU BANK S.A.,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.03843732923269272,0.9260909557342529,0.035471707582473755,mantiene,1.0,A,1
+xgboost,INFINANCE XP S.A.,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.018837889656424522,0.9749735593795776,0.006188585422933102,mantiene,2.0,A-,0
+xgboost,INFINANCE XP S.A.,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.05626029521226883,0.940436840057373,0.003302896860986948,mantiene,2.0,A-,0
+xgboost,INTERBANK,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0005022821133024991,0.99934321641922,0.00015448930207639933,mantiene,0.0,A+,0
+xgboost,INTERBANK,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.0010765151819214225,0.9976859092712402,0.0012375704245641828,mantiene,0.0,A+,1
+xgboost,Insur,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.005390324164181948,0.9926784038543701,0.0019312734948471189,mantiene,1.0,A,0
+xgboost,Insur,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.009103495627641678,0.9813934564590454,0.009503001347184181,mantiene,1.0,A,0
+xgboost,Interseguro,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.001519436715170741,0.9973965883255005,0.0010839379392564297,mantiene,0.0,A+,0
+xgboost,Interseguro,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.010563758201897144,0.9864979982376099,0.0029382025822997093,mantiene,0.0,A+,0
+xgboost,KORI,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.015919720754027367,0.9794910550117493,0.004589245188981295,mantiene,6.0,C+,0
+xgboost,LOS ANDES COTARUSI,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,5.0,B-,0.006372212897986174,0.9748542308807373,0.018773555755615234,mantiene,5.0,B-,0
+xgboost,La Positiva,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.0019016561564058065,0.9963448643684387,0.0017535124206915498,mantiene,1.0,A,0
+xgboost,La Positiva,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.002426768420264125,0.9958198070526123,0.0017534518847241998,mantiene,1.0,A,0
+xgboost,La Positiva Vida,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.0019016561564058065,0.9963448643684387,0.0017535124206915498,mantiene,1.0,A,0
+xgboost,La Positiva Vida,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.002426768420264125,0.9958198070526123,0.0017534518847241998,mantiene,1.0,A,0
+xgboost,Liberty Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.004075896926224232,0.993087112903595,0.0028369538486003876,mantiene,1.0,A,0
+xgboost,Liberty Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.00264051859267056,0.9965052604675293,0.0008542411378584802,mantiene,1.0,A,0
+xgboost,MIBANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0012712132884189487,0.9974381923675537,0.0012905501062050462,mantiene,1.0,A,0
+xgboost,MIBANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0022219230886548758,0.9965882301330566,0.0011898637749254704,mantiene,1.0,A,0
+xgboost,MITSUI AUTO FINANCE,Apoyo y Asociados Internacionales,Financiera,Financiera,0,1.0,A,0.039949264377355576,0.9578120708465576,0.0022386815398931503,mantiene,1.0,A,0
+xgboost,MITSUI AUTO FINANCE,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.028369247913360596,0.9580193161964417,0.013611402362585068,mantiene,2.0,A-,0
+xgboost,Mapfre Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.0039502824656665325,0.9953367114067078,0.0007129816222004592,mantiene,0.0,A+,0
+xgboost,Mapfre Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.005217466503381729,0.9902693033218384,0.004513216204941273,mantiene,0.0,A+,0
+xgboost,NACION,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.0020895216148346663,0.9973828196525574,0.0005276408628560603,mantiene,1.0,A,0
+xgboost,NACION,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.005292854271829128,0.9944737553596497,0.00023342634085565805,mantiene,1.0,A,0
+xgboost,Pacífico Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.0010041412897408009,0.9980375170707703,0.000958372198510915,mantiene,0.0,A+,0
+xgboost,Pacífico Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.002027274575084448,0.9967343807220459,0.0012383206048980355,mantiene,0.0,A+,0
+xgboost,Protecta,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.002426768420264125,0.9958198070526123,0.0017534518847241998,mantiene,1.0,A,0
+xgboost,Protecta,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.010230260901153088,0.9859771728515625,0.0037925229407846928,mantiene,1.0,A,0
+xgboost,Quálitas,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.023685866966843605,0.9667110443115234,0.009603114798665047,mantiene,2.0,A-,0
+xgboost,Quálitas,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.013703281991183758,0.971764326095581,0.014532402157783508,mantiene,2.0,A-,0
+xgboost,Rímac Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.0010041412897408009,0.9980375170707703,0.000958372198510915,mantiene,0.0,A+,0
+xgboost,Rímac Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.0020842207595705986,0.9966427087783813,0.0012731051538139582,mantiene,0.0,A+,0
+xgboost,SAN CRISTOBAL HUAM,PCR (Pacific Credit Rating),Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.01658182591199875,0.9797562956809998,0.0036618532612919807,mantiene,6.0,C+,0
+xgboost,SAN ISIDRO,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.008602169342339039,0.9815989136695862,0.009798910468816757,mantiene,6.0,C+,0
+xgboost,SAN MARTIN DE PORRES,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.005313853733241558,0.973471999168396,0.021214118227362633,mantiene,4.0,B,0
+xgboost,SAN MIGUEL LTDA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.009924491867423058,0.9831101894378662,0.006965294014662504,mantiene,7.0,C,0
+xgboost,SANTANDER PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.004011285025626421,0.9952549934387207,0.0007337733986787498,mantiene,0.0,A+,0
+xgboost,SANTANDER PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.006159272510558367,0.993040919303894,0.0007998087094165385,mantiene,0.0,A+,0
+xgboost,SCOTIABANK PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0014956326922401786,0.9978785514831543,0.00062580342637375,mantiene,0.0,A+,0
+xgboost,SCOTIABANK PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.0024071279913187027,0.99709153175354,0.0005012918845750391,mantiene,0.0,A+,0
+xgboost,SN CRISTO DE BAGAZÁN,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.005313853733241558,0.973471999168396,0.021214118227362633,mantiene,4.0,B,0
+xgboost,STA ISABEL PERUNORTE,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.01730322279036045,0.9794397950172424,0.0032569561153650284,mantiene,7.0,C,0
+xgboost,STA MA MAGDALENA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.008602169342339039,0.9815989136695862,0.009798910468816757,mantiene,6.0,C+,0
+xgboost,TOTAL SERVICIOS,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,2.0,A-,0.0645112469792366,0.9195746183395386,0.01591411978006363,mantiene,2.0,A-,0
+xgboost,Vivir Seguros,JCR Latino America,Seguros,Seguros,0,2.0,A-,0.012750649824738503,0.9229756593704224,0.06427370011806488,mantiene,2.0,A-,0
+xgboost,Vivir Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.023685866966843605,0.9667110443115234,0.009603114798665047,mantiene,2.0,A-,0
+logit_ordinal,AGROBANCO,Apoyo y Asociados Internacionales,Banco,Banco,0,3.0,B+,0.24036996488850593,0.6141023741078636,0.14552766100363046,mantiene,3.0,B+,0
+logit_ordinal,ALFIN BANCO,JCR Latino America,Banco,Banco,1,2.0,A-,0.06768857452004279,0.506270016656247,0.4260414088237101,mantiene,2.0,A-,0
+logit_ordinal,ALFIN BANCO,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.005003428507550623,0.08034152324278786,0.9146550482496615,sube,2.0,A-,2
+logit_ordinal,AVLA Perú,JCR Latino America,Seguros,Seguros,0,1.0,A,0.15712961112353283,0.6186132962271159,0.22425709264935123,mantiene,1.0,A,0
+logit_ordinal,AVLA Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.20951859789369276,0.6215108238909995,0.1689705782153077,mantiene,1.0,A,0
+logit_ordinal,AuguStar Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,2.0,A-,0.16456868182151355,0.6206176523361925,0.214813665842294,mantiene,2.0,A-,0
+logit_ordinal,AuguStar Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.17562330677826324,0.6224803443095805,0.20189634891215624,mantiene,2.0,A-,0
+logit_ordinal,BANBIF,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.08695475904212446,0.5516636701467325,0.3613815708111431,mantiene,1.0,A,0
+logit_ordinal,BANBIF,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.2788987360005151,0.5988025084622384,0.12229875553724656,mantiene,0.0,A+,0
+logit_ordinal,BANCO BCI,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.10565733742878916,0.5810740931976353,0.3132685693735756,mantiene,1.0,A,0
+logit_ordinal,BANCO BCI,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.12196528614086989,0.5985100292447396,0.2795246846143905,mantiene,1.0,A,0
+logit_ordinal,BANCO DE CREDITO,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.09169249474972761,0.5602588751355716,0.3480486301147008,mantiene,0.0,A+,0
+logit_ordinal,BANCO DE CREDITO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.1051320778938656,0.5803996348779034,0.31446828722823106,mantiene,0.0,A+,0
+logit_ordinal,BANCO DE CREDITO,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.12151161367429396,0.5981083665468923,0.28038001977881377,mantiene,0.0,A+,0
+logit_ordinal,BANCO EFECTIVA,JCR Latino America,Banco,Banco,0,1.0,A,0.24018635057235632,0.6141608657417155,0.14565278368592827,mantiene,1.0,A,0
+logit_ordinal,BANCO EFECTIVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,2.0,A-,0.11477904281580174,0.5916164965090198,0.2936044606751784,mantiene,2.0,A-,0
+logit_ordinal,BANCO EFECTIVA,PCR (Pacific Credit Rating),Banco,Banco,0,2.0,A-,0.09800493443741344,0.5704441840001696,0.33155088156241697,mantiene,2.0,A-,0
+logit_ordinal,BANCO FALABELLA,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.17224808786315585,0.622043760618526,0.20570815151831823,mantiene,1.0,A,0
+logit_ordinal,BANCO FALABELLA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.01316996846301007,0.18531529793728582,0.8015147335997042,sube,1.0,A,1
+logit_ordinal,BANCO GNB,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.08371817820634894,0.5452755617311985,0.3710062600624525,mantiene,1.0,A,0
+logit_ordinal,BANCO GNB,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.06424765698632623,0.49599935967307246,0.4397529833406013,mantiene,1.0,A,0
+logit_ordinal,BANCO PICHINCHA,Apoyo y Asociados Internacionales,Banco,Banco,1,2.0,A-,0.13201291806823925,0.6063531028882083,0.26163397904355246,mantiene,2.0,A-,0
+logit_ordinal,BANCO PICHINCHA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.14580929766567358,0.614233712987696,0.23995698934663046,mantiene,2.0,A-,0
+logit_ordinal,BANCO RIPLEY,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.06061018146725716,0.4842693480528152,0.45512047047992765,mantiene,3.0,B+,0
+logit_ordinal,BANCO RIPLEY,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.055805658916245546,0.46725633556202417,0.47693800552173027,sube,2.0,A-,1
+logit_ordinal,BANCOM,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.11416710536417135,0.5909748496115041,0.29485804502432444,mantiene,3.0,B+,0
+logit_ordinal,BANCOM,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.10695632464577785,0.5827090356253003,0.31033463972892184,mantiene,3.0,B+,0
+logit_ordinal,BANK OF CHINA (PERU),Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.3307246047448685,0.5709401796907669,0.09833521556436453,mantiene,0.0,A+,0
+logit_ordinal,BANK OF CHINA (PERU),Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.13315141063354957,0.6071225198079022,0.25972606955854816,mantiene,1.0,A,0
+logit_ordinal,BANK OF CHINA (PERU),PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.13062370304951232,0.6053828718273451,0.2639934251231426,mantiene,1.0,A,0
+logit_ordinal,BBVA,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.09311459893279238,0.5626745937488044,0.34421080731840326,mantiene,0.0,A+,0
+logit_ordinal,BBVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.10673812862293025,0.5824376616288591,0.31082420974821057,mantiene,0.0,A+,0
+logit_ordinal,BN. SANTANDER CONS.,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.17851285855295473,0.6227672871116208,0.1987198543354245,mantiene,1.0,A,0
+logit_ordinal,BN. SANTANDER CONS.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.21578669684675084,0.6204349320396996,0.16377837111354954,mantiene,1.0,A,0
+logit_ordinal,BNP Paribas Cardif,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.1022469897499043,0.5765538892347412,0.3211991210153545,mantiene,1.0,A,0
+logit_ordinal,BNP Paribas Cardif,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.44860107153250367,0.4892726161139565,0.062126312353539825,mantiene,0.0,A+,0
+logit_ordinal,CENTRAL  SOLIDEZ,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,8.0,C-,0.2785249828687515,0.5989765541050444,0.12249846302620415,mantiene,8.0,C-,0
+logit_ordinal,CENTRAL CIDERURAL,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,7.0,C,0.27178339375707333,0.60203794381787,0.1261786624250566,mantiene,7.0,C,0
+logit_ordinal,CITIBANK DEL PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.23751932221915925,0.6149928733173874,0.14748780446345333,mantiene,0.0,A+,0
+logit_ordinal,CITIBANK DEL PERU,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.22879433119467393,0.6174754037885338,0.1537302650167922,mantiene,0.0,A+,0
+logit_ordinal,CMAC AREQUIPA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.12190022127461776,0.5984526900454276,0.2796470886799547,mantiene,2.0,A-,0
+logit_ordinal,CMAC AREQUIPA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.1543298614364276,0.6176867164073233,0.22798342215624912,mantiene,2.0,A-,0
+logit_ordinal,CMAC CUSCO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.12051809185657257,0.5972134698761116,0.28226843826731585,mantiene,2.0,A-,0
+logit_ordinal,CMAC CUSCO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.03454451563544367,0.36446808306345824,0.6009874013010981,sube,1.0,A,1
+logit_ordinal,CMAC CUSCO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.07713055713738144,0.5308382036892749,0.3920312391733436,mantiene,2.0,A-,0
+logit_ordinal,CMAC DEL SANTA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,8.0,C-,0.47910517577386647,0.46554505343222774,0.055349770793905795,baja,9.0,D+,1
+logit_ordinal,CMAC DEL SANTA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,9.0,D+,0.12015716830363489,0.5968831285177773,0.2829597031785879,mantiene,9.0,D+,1
+logit_ordinal,CMAC HUANCAYO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.16233567972889026,0.6200832943305034,0.21758102594060635,mantiene,2.0,A-,0
+logit_ordinal,CMAC HUANCAYO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.05704563874621434,0.47182320691369556,0.4711311543400901,mantiene,3.0,B+,1
+logit_ordinal,CMAC HUANCAYO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.19387631492917662,0.6230639464014098,0.1830597386694136,mantiene,2.0,A-,0
+logit_ordinal,CMAC ICA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.05081665781144014,0.4475314606977815,0.5016518814907784,sube,2.0,A-,1
+logit_ordinal,CMAC ICA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.05927905324893812,0.47973638987419265,0.46098455687686923,mantiene,3.0,B+,0
+logit_ordinal,CMAC MAYNAS,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.18304477746031897,0.6230632711999786,0.19389195133970238,mantiene,5.0,B-,0
+logit_ordinal,CMAC MAYNAS,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.2053889661012042,0.6220840809823428,0.17252695291645304,mantiene,5.0,B-,0
+logit_ordinal,CMAC PAITA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.21569878410987164,0.6204516724968383,0.16384954339329005,mantiene,7.0,C,0
+logit_ordinal,CMAC PAITA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.1966116968247343,0.6229177570041191,0.18047054617114655,mantiene,7.0,C,0
+logit_ordinal,CMAC PIURA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.1659799833940855,0.6209267868571501,0.21309322974876443,mantiene,4.0,B,0
+logit_ordinal,CMAC PIURA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.1977373105166725,0.6228414485567519,0.17942124092657552,mantiene,4.0,B,0
+logit_ordinal,CMAC TACNA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.20374889986203146,0.6222804903681574,0.17397060976981116,mantiene,7.0,C,0
+logit_ordinal,CMAC TACNA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.2438058457058972,0.6129796737521138,0.14321448054198893,mantiene,7.0,C,0
+logit_ordinal,CMAC TRUJILLO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.16691679816633298,0.621120010914513,0.21196319091915405,mantiene,3.0,B+,0
+logit_ordinal,CMAC TRUJILLO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.20188944009892412,0.6224810453597001,0.17562951454137576,mantiene,3.0,B+,0
+logit_ordinal,CMCP LIMA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.21085770249713526,0.621301387290643,0.1678409102122218,mantiene,6.0,C+,0
+logit_ordinal,CMCP LIMA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.20947667404826165,0.6215171974834268,0.16900612846831153,mantiene,6.0,C+,0
+logit_ordinal,COFIDE,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.17045920183086927,0.6217664937561018,0.2077743044130289,mantiene,1.0,A,0
+logit_ordinal,COFIDE,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.2054650929512699,0.622074526034562,0.17246038101416805,mantiene,1.0,A,0
+logit_ordinal,COMPARTAMOS BANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.07580615527656703,0.5276837635688842,0.3965100811545488,mantiene,1.0,A,0
+logit_ordinal,COMPARTAMOS BANCO,JCR Latino America,Banco,Banco,1,1.0,A,0.032070774043244786,0.3486609460797055,0.6192682798770497,sube,0.0,A+,1
+logit_ordinal,COMPARTAMOS BANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.012735743441217764,0.18040111101140288,0.8068631455473794,sube,1.0,A,1
+logit_ordinal,CRAC CENCOSUD SCOTIA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.2719588083476387,0.6019601987601626,0.12608099289219865,mantiene,2.0,A-,0
+logit_ordinal,CRAC CENCOSUD SCOTIA,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.30300619953349883,0.5867003324110374,0.1102934680554638,mantiene,2.0,A-,0
+logit_ordinal,CRAC DEL CENTRO,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,9.0,D+,0.853758025221954,0.1370951123806653,0.009146862397380717,baja,10.0,D,4
+logit_ordinal,CRAC DEL CENTRO,PCR (Pacific Credit Rating),Caja Rural de Ahorro y Crédito,CRAC,0,10.0,D,0.45471848801128717,0.484578964393693,0.06070254759501981,mantiene,10.0,D,2
+logit_ordinal,CRAC INCASUR,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.43946157530727376,0.49621961584716795,0.0643188088455583,mantiene,8.0,C-,1
+logit_ordinal,CRAC INCASUR,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.4334009951777632,0.5007812412964049,0.06581776352583191,mantiene,8.0,C-,1
+logit_ordinal,CRAC LOS ANDES,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,5.0,B-,0.5198773372135863,0.4327113113233736,0.0474113514630401,baja,6.0,C+,4
+logit_ordinal,CRAC LOS ANDES,Microrate,Caja Rural de Ahorro y Crédito,CRAC,0,6.0,C+,0.1907300819668507,0.6231613766058887,0.18610854142726063,mantiene,6.0,C+,3
+logit_ordinal,CRAC PRYMERA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.47035470745645896,0.47243178341870856,0.05721350912483247,mantiene,7.0,C,1
+logit_ordinal,CRAC PRYMERA,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.33190040387935194,0.5702339510420333,0.09786564507861473,mantiene,7.0,C,1
+logit_ordinal,Cesce,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.19883203043791545,0.6227583763258457,0.17840959323623884,mantiene,1.0,A,0
+logit_ordinal,Cesce,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.1605845736243449,0.619624510496925,0.21979091587873012,mantiene,1.0,A,0
+logit_ordinal,Chubb Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.18764419632156984,0.6231807500155478,0.18917505366288234,mantiene,1.0,A,0
+logit_ordinal,Chubb Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.1605845736243449,0.619624510496925,0.21979091587873012,mantiene,1.0,A,0
+logit_ordinal,Crecer Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.03713788291089345,0.3800076285659081,0.5828544885231985,sube,1.0,A,1
+logit_ordinal,Crecer Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.40547367947923224,0.5212936695215611,0.07323265099920673,mantiene,1.0,A,0
+logit_ordinal,EFIDE,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,4.0,B,0.25218313279224636,0.6100268154151607,0.13779005179259296,mantiene,4.0,B,0
+logit_ordinal,EMP.CRED.SANTANDER,Apoyo y Asociados Internacionales,Empresa de Créditos,Otros,0,1.0,A,0.38834127832518844,0.5334170202383484,0.07824170143646325,mantiene,1.0,A,0
+logit_ordinal,EMP.CRED.SANTANDER,Moodys Local PE Clasificadora de Riesgo,Empresa de Créditos,Otros,0,2.0,A-,0.1294358865135935,0.604525406642298,0.26603870684410846,mantiene,2.0,A-,0
+logit_ordinal,EMP.CRED.VIVELA,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,3.0,B+,0.27121292924113866,0.60229005604195,0.12649701471691144,mantiene,3.0,B+,0
+logit_ordinal,FINANC. PROEMPRESA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,7.0,C,0.5697285757404253,0.3911626381177429,0.039108786141831775,baja,8.0,C-,3
+logit_ordinal,FINANC. PROEMPRESA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.5874288582710795,0.3761012501786569,0.03646989155026359,baja,8.0,C-,3
+logit_ordinal,FINANCIERA CONFIANZA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.24361573330156738,0.6130431765455093,0.1433410901529233,mantiene,2.0,A-,0
+logit_ordinal,FINANCIERA CONFIANZA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.2808486014652431,0.5978873480188638,0.12126405051589306,mantiene,2.0,A-,0
+logit_ordinal,FINANCIERA QAPAQ,Apoyo y Asociados Internacionales,Financiera,Financiera,0,6.0,C+,0.4739912616306625,0.4695772290140363,0.05643150935530117,baja,7.0,C,2
+logit_ordinal,FINANCIERA QAPAQ,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.23928871388624826,0.6144445817015246,0.1462667044122271,mantiene,7.0,C,1
+logit_ordinal,FINANCIERA QAPAQ,PCR (Pacific Credit Rating),Financiera,Financiera,0,7.0,C,0.25506650056147384,0.6089430965614832,0.135990402877043,mantiene,7.0,C,3
+logit_ordinal,FINANCIERA SURGIR,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.23895442467287942,0.6145492886594206,0.14649628666769998,mantiene,2.0,A-,0
+logit_ordinal,FINANCIERA SURGIR,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.25199818864157486,0.6100951806283718,0.13790663073005338,mantiene,2.0,A-,0
+logit_ordinal,FOGAPI,PCR (Pacific Credit Rating),Afianzadora y de Garantías,Otros,0,1.0,A,0.25610011099983754,0.6085465405521515,0.13535334844801095,mantiene,1.0,A,0
+logit_ordinal,FONDO MIVIVIENDA,Apoyo y Asociados Internacionales,Fondo,Otros,0,1.0,A,0.21162268491389793,0.6211766881030141,0.16720062698308802,mantiene,1.0,A,0
+logit_ordinal,FONDO MIVIVIENDA,Moodys Local PE Clasificadora de Riesgo,Fondo,Otros,0,1.0,A,0.2169403006516972,0.6202110280725431,0.16284867127575964,mantiene,1.0,A,0
+logit_ordinal,ICBC PERU BANK S.A.,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.1553050477860704,0.6180206117084395,0.22667434050549007,mantiene,0.0,A+,0
+logit_ordinal,ICBC PERU BANK S.A.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.04494722412731726,0.42122767310781545,0.5338251027648673,sube,0.0,A+,1
+logit_ordinal,ICBC PERU BANK S.A.,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.045767284609725935,0.42512370978756925,0.5291090056027048,sube,0.0,A+,1
+logit_ordinal,INFINANCE XP S.A.,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.256355106942142,0.608448062173351,0.13519683088450696,mantiene,2.0,A-,0
+logit_ordinal,INFINANCE XP S.A.,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.2808486014652431,0.5978873480188638,0.12126405051589306,mantiene,2.0,A-,0
+logit_ordinal,INTERBANK,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.13225134842810646,0.6065161397612495,0.261232511810644,mantiene,0.0,A+,0
+logit_ordinal,INTERBANK,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.043943812050116986,0.4163562691969575,0.5396999187529254,sube,0.0,A+,1
+logit_ordinal,Insur,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.19883203043791545,0.6227583763258457,0.17840959323623884,mantiene,1.0,A,0
+logit_ordinal,Insur,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.16304794292403874,0.6202598405055364,0.2166922165704248,mantiene,1.0,A,0
+logit_ordinal,Interseguro,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.18607081395247674,0.6231606533190289,0.19076853272849437,mantiene,0.0,A+,0
+logit_ordinal,Interseguro,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.17190120043651977,0.6219925194929741,0.20610628007050613,mantiene,0.0,A+,0
+logit_ordinal,KORI,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.2514336330080935,0.6103030056064938,0.13826336138541273,mantiene,6.0,C+,0
+logit_ordinal,LOS ANDES COTARUSI,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,5.0,B-,0.2586111957828668,0.6075657508590566,0.13382305335807665,mantiene,5.0,B-,0
+logit_ordinal,La Positiva,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.16714023272125725,0.6211647003363799,0.21169506694236284,mantiene,1.0,A,0
+logit_ordinal,La Positiva,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.19397689709199778,0.6230595705490967,0.1829635323589055,mantiene,1.0,A,0
+logit_ordinal,La Positiva Vida,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.16714023272125725,0.6211647003363799,0.21169506694236284,mantiene,1.0,A,0
+logit_ordinal,La Positiva Vida,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.19397689709199778,0.6230595705490967,0.1829635323589055,mantiene,1.0,A,0
+logit_ordinal,Liberty Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.18026828862801733,0.6229038229568424,0.1968278884151402,mantiene,1.0,A,0
+logit_ordinal,Liberty Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.25713269812265654,0.6081461905859629,0.13472111129138065,mantiene,1.0,A,0
+logit_ordinal,MIBANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.09892416016892873,0.5718159319095327,0.3292599079215386,mantiene,1.0,A,0
+logit_ordinal,MIBANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.11226545733990383,0.5889230141225683,0.2988115285375279,mantiene,1.0,A,0
+logit_ordinal,MITSUI AUTO FINANCE,Apoyo y Asociados Internacionales,Financiera,Financiera,0,1.0,A,0.4406704598957899,0.4953053552668134,0.06402418483739669,mantiene,1.0,A,0
+logit_ordinal,MITSUI AUTO FINANCE,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.14360932864760903,0.6131769223412097,0.2432137490111813,mantiene,2.0,A-,0
+logit_ordinal,Mapfre Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.18965039211102952,0.6231768831290737,0.18717272475989677,mantiene,0.0,A+,0
+logit_ordinal,Mapfre Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.148188119460536,0.6152978206965412,0.23651405984292284,mantiene,0.0,A+,0
+logit_ordinal,NACION,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.15394983649553756,0.6175533212694704,0.22849684223499211,mantiene,1.0,A,0
+logit_ordinal,NACION,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.2041771069827837,0.6222309587640401,0.1735919342531762,mantiene,1.0,A,0
+logit_ordinal,Pacífico Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.13857012713513583,0.61048007453354,0.25094979833132414,mantiene,0.0,A+,0
+logit_ordinal,Pacífico Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.18063207213725258,0.6229286205945197,0.19643930726822778,mantiene,0.0,A+,0
+logit_ordinal,Protecta,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.19397689709199778,0.6230595705490967,0.1829635323589055,mantiene,1.0,A,0
+logit_ordinal,Protecta,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.20966261270019057,0.6214888444639965,0.16884854283581285,mantiene,1.0,A,0
+logit_ordinal,Quálitas,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.21439869930540706,0.6206938527307442,0.1649074479638487,mantiene,2.0,A-,0
+logit_ordinal,Quálitas,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.21551255204355663,0.6204869833541982,0.16400046460224516,mantiene,2.0,A-,0
+logit_ordinal,Rímac Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.13857012713513583,0.61048007453354,0.25094979833132414,mantiene,0.0,A+,0
+logit_ordinal,Rímac Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.1576878322619467,0.618786417136421,0.22352575060163227,mantiene,0.0,A+,0
+logit_ordinal,SAN CRISTOBAL HUAM,PCR (Pacific Credit Rating),Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.30642879421421193,0.5848530324880026,0.10871817329778555,mantiene,6.0,C+,0
+logit_ordinal,SAN ISIDRO,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.2651450137784081,0.6049019346701685,0.12995305155142345,mantiene,6.0,C+,0
+logit_ordinal,SAN MARTIN DE PORRES,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.25218313279224636,0.6100268154151607,0.13779005179259296,mantiene,4.0,B,0
+logit_ordinal,SAN MIGUEL LTDA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.27178339375707333,0.60203794381787,0.1261786624250566,mantiene,7.0,C,0
+logit_ordinal,SANTANDER PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.16730292240447928,0.6211969039683113,0.2115001736272094,mantiene,0.0,A+,0
+logit_ordinal,SANTANDER PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.2065771887119796,0.6219305582161874,0.17149225307183302,mantiene,0.0,A+,0
+logit_ordinal,SCOTIABANK PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.14636442897164637,0.6144892438064548,0.23914632722189888,mantiene,0.0,A+,0
+logit_ordinal,SCOTIABANK PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.17838324273389175,0.6227560867707257,0.19886067049538259,mantiene,0.0,A+,0
+logit_ordinal,SN CRISTO DE BAGAZÁN,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.25218313279224636,0.6100268154151607,0.13779005179259296,mantiene,4.0,B,0
+logit_ordinal,STA ISABEL PERUNORTE,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.2578491787816133,0.6078659626451881,0.1342848585731986,mantiene,7.0,C,0
+logit_ordinal,STA MA MAGDALENA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.2651450137784081,0.6049019346701685,0.12995305155142345,mantiene,6.0,C+,0
+logit_ordinal,TOTAL SERVICIOS,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,2.0,A-,0.2746795000428534,0.6007411391270878,0.12457936083005883,mantiene,2.0,A-,0
+logit_ordinal,Vivir Seguros,JCR Latino America,Seguros,Seguros,0,2.0,A-,0.1602290781512602,0.6195270204566247,0.22024390139211514,mantiene,2.0,A-,0
+logit_ordinal,Vivir Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.21439869930540706,0.6206938527307442,0.1649074479638487,mantiene,2.0,A-,0
+random_forest,AGROBANCO,Apoyo y Asociados Internacionales,Banco,Banco,0,3.0,B+,0.12194069319514676,0.6903642140479191,0.1876950927569315,mantiene,3.0,B+,0
+random_forest,ALFIN BANCO,JCR Latino America,Banco,Banco,1,2.0,A-,0.11327764233563395,0.7003235122344036,0.1863988454299606,mantiene,2.0,A-,0
+random_forest,ALFIN BANCO,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.0774463926578286,0.4536346927311182,0.4689189146110522,sube,2.0,A-,2
+random_forest,AVLA Perú,JCR Latino America,Seguros,Seguros,0,1.0,A,0.04224332958857648,0.8431674765664751,0.11458919384494715,mantiene,1.0,A,0
+random_forest,AVLA Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.04332232546452413,0.8494818440428901,0.10719583049258435,mantiene,1.0,A,0
+random_forest,AuguStar Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,2.0,A-,0.06826283253326206,0.7592858781411006,0.17245128932563508,mantiene,2.0,A-,0
+random_forest,AuguStar Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.06847662343683812,0.7569934787516047,0.17452989781155492,mantiene,2.0,A-,0
+random_forest,BANBIF,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.06359014585635268,0.6174288803610675,0.31898097378258006,mantiene,1.0,A,0
+random_forest,BANBIF,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.08266950716063426,0.7947377588890882,0.12259273395027676,mantiene,0.0,A+,0
+random_forest,BANCO BCI,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.04716904981624552,0.8473659191798886,0.10546503100386465,mantiene,1.0,A,0
+random_forest,BANCO BCI,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.04716904981624552,0.8473659191798886,0.10546503100386465,mantiene,1.0,A,0
+random_forest,BANCO DE CREDITO,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.04442045557758817,0.8455160986507994,0.11006344577161112,mantiene,0.0,A+,0
+random_forest,BANCO DE CREDITO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.04442045557758817,0.8455160986507994,0.11006344577161112,mantiene,0.0,A+,0
+random_forest,BANCO DE CREDITO,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.0458814480731196,0.8489995064440287,0.10511904548285039,mantiene,0.0,A+,0
+random_forest,BANCO EFECTIVA,JCR Latino America,Banco,Banco,0,1.0,A,0.10478594390155717,0.7456242203527607,0.14958983574568038,mantiene,1.0,A,0
+random_forest,BANCO EFECTIVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,2.0,A-,0.07527392374800626,0.5714799209180965,0.35324615533389686,mantiene,2.0,A-,0
+random_forest,BANCO EFECTIVA,PCR (Pacific Credit Rating),Banco,Banco,0,2.0,A-,0.06727473540311217,0.5419232208765348,0.3908020437203522,mantiene,2.0,A-,0
+random_forest,BANCO FALABELLA,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.11817826132102895,0.7073579073786427,0.17446383130032633,mantiene,1.0,A,0
+random_forest,BANCO FALABELLA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.05931571594158543,0.473628919883332,0.4670553641750818,mantiene,2.0,A-,1
+random_forest,BANCO GNB,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0444447762309682,0.8519198069260921,0.1036354168429381,mantiene,1.0,A,0
+random_forest,BANCO GNB,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.04463861376708603,0.8514213442987089,0.10394004193420356,mantiene,1.0,A,0
+random_forest,BANCO PICHINCHA,Apoyo y Asociados Internacionales,Banco,Banco,1,2.0,A-,0.08028490069922505,0.7507624841447391,0.1689526151560337,mantiene,2.0,A-,0
+random_forest,BANCO PICHINCHA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.07897528422135526,0.7517227016042941,0.16930201417434823,mantiene,2.0,A-,0
+random_forest,BANCO RIPLEY,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.10344577112655931,0.6593815039189937,0.23717272495444408,mantiene,3.0,B+,0
+random_forest,BANCO RIPLEY,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.10356310626564398,0.6591814241261938,0.23725546960815924,mantiene,3.0,B+,1
+random_forest,BANCOM,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.09218324418976774,0.686610070995619,0.22120668481461095,mantiene,3.0,B+,0
+random_forest,BANCOM,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.09161931806889011,0.6865291275616582,0.22185155436944934,mantiene,3.0,B+,0
+random_forest,BANK OF CHINA (PERU),Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.09800467646448294,0.7768431287986848,0.12515219473683162,mantiene,0.0,A+,0
+random_forest,BANK OF CHINA (PERU),Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.07454611881847113,0.5714491923037328,0.3540046888777959,mantiene,1.0,A,0
+random_forest,BANK OF CHINA (PERU),PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.07984401382689937,0.5837220591420137,0.336433927031087,mantiene,1.0,A,0
+random_forest,BBVA,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.04531345619976928,0.8433935799599502,0.1112929638402793,mantiene,0.0,A+,0
+random_forest,BBVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.04531345619976928,0.8433935799599502,0.1112929638402793,mantiene,0.0,A+,0
+random_forest,BN. SANTANDER CONS.,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.07365198254292245,0.7912748931578631,0.13507312429921317,mantiene,1.0,A,0
+random_forest,BN. SANTANDER CONS.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.07462183360034542,0.7999854855724047,0.1253926808272488,mantiene,1.0,A,0
+random_forest,BNP Paribas Cardif,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.06010960687024522,0.5626107160081112,0.3772796771216434,mantiene,1.0,A,0
+random_forest,BNP Paribas Cardif,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.08199684631872102,0.7956955748070886,0.12230757887418911,mantiene,0.0,A+,0
+random_forest,CENTRAL  SOLIDEZ,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,8.0,C-,0.2293175588693294,0.5669106077221859,0.20377183340848098,mantiene,8.0,C-,0
+random_forest,CENTRAL CIDERURAL,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,7.0,C,0.2293175588693294,0.5669106077221859,0.20377183340848098,mantiene,7.0,C,0
+random_forest,CITIBANK DEL PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.06953330964081109,0.8293150685708188,0.10115162178836885,mantiene,0.0,A+,0
+random_forest,CITIBANK DEL PERU,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.069435618967907,0.824121143286276,0.10644323774581595,mantiene,0.0,A+,0
+random_forest,CMAC AREQUIPA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.072927527270457,0.7453560403961277,0.18171643233341328,mantiene,2.0,A-,0
+random_forest,CMAC AREQUIPA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.07337919173941519,0.7521765782105643,0.1744442300500183,mantiene,2.0,A-,0
+random_forest,CMAC CUSCO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.07283342921540274,0.7519131352332111,0.17525343555138392,mantiene,2.0,A-,0
+random_forest,CMAC CUSCO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.06900216000173255,0.7365954806417905,0.19440235935647526,mantiene,2.0,A-,1
+random_forest,CMAC CUSCO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.07136286772527278,0.7478070793689158,0.18083005290580936,mantiene,2.0,A-,0
+random_forest,CMAC DEL SANTA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,8.0,C-,0.3744055804427763,0.39028406099572066,0.23531035856150048,mantiene,8.0,C-,1
+random_forest,CMAC DEL SANTA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,9.0,D+,0.29482744033016844,0.37550084680043405,0.3296717128693946,mantiene,9.0,D+,1
+random_forest,CMAC HUANCAYO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.10515139257175724,0.7132962247787031,0.18155238264953766,mantiene,2.0,A-,0
+random_forest,CMAC HUANCAYO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.0785088277702333,0.4434724985928141,0.47801867363695083,sube,2.0,A-,1
+random_forest,CMAC HUANCAYO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.10690104091832142,0.7135834612248829,0.17951549785679377,mantiene,2.0,A-,0
+random_forest,CMAC ICA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.09065354052272655,0.6783691698004004,0.23097728967687045,mantiene,3.0,B+,1
+random_forest,CMAC ICA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.0899798618382844,0.682688849345538,0.22733128881617484,mantiene,3.0,B+,0
+random_forest,CMAC MAYNAS,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.3201547604852083,0.39622202095284603,0.283623218561942,mantiene,5.0,B-,0
+random_forest,CMAC MAYNAS,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.319313719423815,0.40168080742855405,0.27900547314762736,mantiene,5.0,B-,0
+random_forest,CMAC PAITA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.32172905846926986,0.39808136747405726,0.2801895740566692,mantiene,7.0,C,0
+random_forest,CMAC PAITA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.3256115270301455,0.39661993215135866,0.2777685408184924,mantiene,7.0,C,0
+random_forest,CMAC PIURA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.2573910851090193,0.4187244716149554,0.3238844432760221,mantiene,4.0,B,0
+random_forest,CMAC PIURA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.25859161553575405,0.4197878304566412,0.3216205540076013,mantiene,4.0,B,0
+random_forest,CMAC TACNA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.31292840564384355,0.4066689961196541,0.28040259823649893,mantiene,7.0,C,0
+random_forest,CMAC TACNA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.3219863439894677,0.39369080161739123,0.28432285439313754,mantiene,7.0,C,0
+random_forest,CMAC TRUJILLO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.09661816019249063,0.6885204687385762,0.21486137106893066,mantiene,3.0,B+,0
+random_forest,CMAC TRUJILLO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.09678396299158559,0.6864450917866426,0.21677094522176935,mantiene,3.0,B+,0
+random_forest,CMCP LIMA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.31792254192446867,0.4031832542311915,0.27889420384433644,mantiene,6.0,C+,0
+random_forest,CMCP LIMA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.32176609443132526,0.39831218417452635,0.279921721394145,mantiene,6.0,C+,0
+random_forest,COFIDE,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.0471116086068445,0.8445263605297831,0.10836203086337101,mantiene,1.0,A,0
+random_forest,COFIDE,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.04649890968002559,0.8414666731738686,0.11203441714610443,mantiene,1.0,A,0
+random_forest,COMPARTAMOS BANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.11197566880485263,0.7117639044828918,0.17626042671225395,mantiene,1.0,A,0
+random_forest,COMPARTAMOS BANCO,JCR Latino America,Banco,Banco,1,1.0,A,0.11062320807156584,0.6988587976695626,0.19051799425886992,mantiene,1.0,A,1
+random_forest,COMPARTAMOS BANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.07460154528165838,0.49888973435255246,0.42650872036578874,mantiene,2.0,A-,1
+random_forest,CRAC CENCOSUD SCOTIA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.0799323908825504,0.74441291110233,0.1756546980151173,mantiene,2.0,A-,0
+random_forest,CRAC CENCOSUD SCOTIA,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.0799323908825504,0.74441291110233,0.1756546980151173,mantiene,2.0,A-,0
+random_forest,CRAC DEL CENTRO,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,9.0,D+,0.587747393675339,0.28425192193187626,0.12800068439278092,baja,10.0,D,4
+random_forest,CRAC DEL CENTRO,PCR (Pacific Credit Rating),Caja Rural de Ahorro y Crédito,CRAC,0,10.0,D,0.46757843002810456,0.3348975320043154,0.1975240379675754,baja,11.0,D-,2
+random_forest,CRAC INCASUR,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.4585685798051346,0.3622672954330459,0.17916412476181354,baja,9.0,D+,1
+random_forest,CRAC INCASUR,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.45337745191863155,0.36449787438373327,0.1821246736976291,baja,9.0,D+,1
+random_forest,CRAC LOS ANDES,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,5.0,B-,0.5273810682623893,0.32164690120314304,0.1509720305344637,baja,6.0,C+,4
+random_forest,CRAC LOS ANDES,Microrate,Caja Rural de Ahorro y Crédito,CRAC,0,6.0,C+,0.4324445156581001,0.35904453838294226,0.20851094595895275,baja,7.0,C,3
+random_forest,CRAC PRYMERA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.45597879960088245,0.3627489765740653,0.1812722238250462,baja,8.0,C-,1
+random_forest,CRAC PRYMERA,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.4510059990029965,0.3611331492097766,0.18786085178722098,baja,8.0,C-,1
+random_forest,Cesce,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04332333443128573,0.8505932169478485,0.10608344862086441,mantiene,1.0,A,0
+random_forest,Cesce,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.042544279934124546,0.8383708630124092,0.11908485705346504,mantiene,1.0,A,0
+random_forest,Chubb Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04310316456731209,0.8510651260337261,0.10583170939896043,mantiene,1.0,A,0
+random_forest,Chubb Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.042544279934124546,0.8383708630124092,0.11908485705346504,mantiene,1.0,A,0
+random_forest,Crecer Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.05374282301815299,0.47596781450955983,0.47028936247228637,mantiene,2.0,A-,1
+random_forest,Crecer Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.1000781671054184,0.7499200573651931,0.15000177552938682,mantiene,1.0,A,0
+random_forest,EFIDE,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,4.0,B,0.2191895808016328,0.5694265766782283,0.2113838425201353,mantiene,4.0,B,0
+random_forest,EMP.CRED.SANTANDER,Apoyo y Asociados Internacionales,Empresa de Créditos,Otros,0,1.0,A,0.10396254676629957,0.7454056610933071,0.1506317921403917,mantiene,1.0,A,0
+random_forest,EMP.CRED.SANTANDER,Moodys Local PE Clasificadora de Riesgo,Empresa de Créditos,Otros,0,2.0,A-,0.06407225179235063,0.5234682317534141,0.4124595164542345,mantiene,2.0,A-,0
+random_forest,EMP.CRED.VIVELA,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,3.0,B+,0.12372371010475208,0.6908006588947525,0.18547563100049266,mantiene,3.0,B+,0
+random_forest,FINANC. PROEMPRESA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,7.0,C,0.4648092705771228,0.3605141905506744,0.1746765388721973,baja,8.0,C-,3
+random_forest,FINANC. PROEMPRESA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.465240260451281,0.3611592303351588,0.17360050921355477,baja,8.0,C-,3
+random_forest,FINANCIERA CONFIANZA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.07263587806209953,0.7526116870620331,0.1747524348758652,mantiene,2.0,A-,0
+random_forest,FINANCIERA CONFIANZA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.07263587806209953,0.7526116870620331,0.1747524348758652,mantiene,2.0,A-,0
+random_forest,FINANCIERA QAPAQ,Apoyo y Asociados Internacionales,Financiera,Financiera,0,6.0,C+,0.5013097603841212,0.34596281643024807,0.15272742318562668,baja,7.0,C,2
+random_forest,FINANCIERA QAPAQ,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.4351459783524598,0.363124974107049,0.20172904754048598,baja,8.0,C-,1
+random_forest,FINANCIERA QAPAQ,PCR (Pacific Credit Rating),Financiera,Financiera,0,7.0,C,0.4538005883320269,0.3519622054436595,0.1942372062243084,baja,8.0,C-,3
+random_forest,FINANCIERA SURGIR,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.07285604792607317,0.7521397779761554,0.1750041740977692,mantiene,2.0,A-,0
+random_forest,FINANCIERA SURGIR,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.07345915512117306,0.7507852499686122,0.1757555949102126,mantiene,2.0,A-,0
+random_forest,FOGAPI,PCR (Pacific Credit Rating),Afianzadora y de Garantías,Otros,0,1.0,A,0.07816482955803862,0.7996166687168942,0.12221850172506482,mantiene,1.0,A,0
+random_forest,FONDO MIVIVIENDA,Apoyo y Asociados Internacionales,Fondo,Otros,0,1.0,A,0.04718827878735478,0.843392613900096,0.10941910731254785,mantiene,1.0,A,0
+random_forest,FONDO MIVIVIENDA,Moodys Local PE Clasificadora de Riesgo,Fondo,Otros,0,1.0,A,0.04718827878735478,0.843392613900096,0.10941910731254785,mantiene,1.0,A,0
+random_forest,ICBC PERU BANK S.A.,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.08853853820627594,0.7865499743195389,0.12491148747418421,mantiene,0.0,A+,0
+random_forest,ICBC PERU BANK S.A.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.06597417592648258,0.5676638206868765,0.36636200338664077,mantiene,1.0,A,1
+random_forest,ICBC PERU BANK S.A.,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.06412216981329286,0.5634957688546449,0.37238206133206203,mantiene,1.0,A,1
+random_forest,INFINANCE XP S.A.,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.07223775474031688,0.7504553666761387,0.17730687858354227,mantiene,2.0,A-,0
+random_forest,INFINANCE XP S.A.,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.07263587806209953,0.7526116870620331,0.1747524348758652,mantiene,2.0,A-,0
+random_forest,INTERBANK,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.04468783518534201,0.8474156978247,0.10789646698995656,mantiene,0.0,A+,0
+random_forest,INTERBANK,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.0415679070595432,0.8311404796891907,0.12729161325126476,mantiene,0.0,A+,1
+random_forest,Insur,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04332333443128573,0.8505932169478485,0.10608344862086441,mantiene,1.0,A,0
+random_forest,Insur,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.04292420214274148,0.8473255236569958,0.10975027420026139,mantiene,1.0,A,0
+random_forest,Interseguro,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.04225982368140961,0.8529096443913834,0.10483053192720564,mantiene,0.0,A+,0
+random_forest,Interseguro,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.04291990996694494,0.8521750289909085,0.10490506104214509,mantiene,0.0,A+,0
+random_forest,KORI,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.23016924143018008,0.5656516711352666,0.20417908743454954,mantiene,6.0,C+,0
+random_forest,LOS ANDES COTARUSI,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,5.0,B-,0.22650179072146379,0.5678986761160522,0.20559953316248034,mantiene,5.0,B-,0
+random_forest,La Positiva,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.04364346018831789,0.8487324211197113,0.10762411869196964,mantiene,1.0,A,0
+random_forest,La Positiva,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04332333443128573,0.8505932169478485,0.10608344862086441,mantiene,1.0,A,0
+random_forest,La Positiva Vida,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.04364346018831789,0.8487324211197113,0.10762411869196964,mantiene,1.0,A,0
+random_forest,La Positiva Vida,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04332333443128573,0.8505932169478485,0.10608344862086441,mantiene,1.0,A,0
+random_forest,Liberty Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.04364346018831789,0.8487324211197113,0.10762411869196964,mantiene,1.0,A,0
+random_forest,Liberty Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04310316456731209,0.8510651260337261,0.10583170939896043,mantiene,1.0,A,0
+random_forest,MIBANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.04983514495736146,0.8443213683694247,0.10584348667321214,mantiene,1.0,A,0
+random_forest,MIBANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.04983514495736146,0.8443213683694247,0.10584348667321214,mantiene,1.0,A,0
+random_forest,MITSUI AUTO FINANCE,Apoyo y Asociados Internacionales,Financiera,Financiera,0,1.0,A,0.10396254676629957,0.7454056610933071,0.1506317921403917,mantiene,1.0,A,0
+random_forest,MITSUI AUTO FINANCE,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.07071911475520594,0.5350283387816528,0.39425254646314073,mantiene,2.0,A-,0
+random_forest,Mapfre Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.04270074906973291,0.8537583109817447,0.10354093994852118,mantiene,0.0,A+,0
+random_forest,Mapfre Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.04209906237000473,0.8423717017559608,0.11552923587403319,mantiene,0.0,A+,0
+random_forest,NACION,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.04649890968002559,0.8414666731738686,0.11203441714610443,mantiene,1.0,A,0
+random_forest,NACION,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.046713485285061834,0.8423700401438887,0.1109164745710481,mantiene,1.0,A,0
+random_forest,Pacífico Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.041879901472792684,0.8439549837467967,0.11416511478040928,mantiene,0.0,A+,0
+random_forest,Pacífico Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.04225982368140961,0.8529096443913834,0.10483053192720564,mantiene,0.0,A+,0
+random_forest,Protecta,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.04332333443128573,0.8505932169478485,0.10608344862086441,mantiene,1.0,A,0
+random_forest,Protecta,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.04292420214274148,0.8473255236569958,0.10975027420026139,mantiene,1.0,A,0
+random_forest,Quálitas,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.06848300239723569,0.7588139690552229,0.17270302854753908,mantiene,2.0,A-,0
+random_forest,Quálitas,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.06847662343683812,0.7569934787516047,0.17452989781155492,mantiene,2.0,A-,0
+random_forest,Rímac Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.041879901472792684,0.8439549837467967,0.11416511478040928,mantiene,0.0,A+,0
+random_forest,Rímac Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.041879901472792684,0.8439549837467967,0.11416511478040928,mantiene,0.0,A+,0
+random_forest,SAN CRISTOBAL HUAM,PCR (Pacific Credit Rating),Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.2347231604101114,0.572544981785192,0.19273185780469282,mantiene,6.0,C+,0
+random_forest,SAN ISIDRO,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.2293175588693294,0.5669106077221859,0.20377183340848098,mantiene,6.0,C+,0
+random_forest,SAN MARTIN DE PORRES,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.2191895808016328,0.5694265766782283,0.2113838425201353,mantiene,4.0,B,0
+random_forest,SAN MIGUEL LTDA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.2293175588693294,0.5669106077221859,0.20377183340848098,mantiene,7.0,C,0
+random_forest,SANTANDER PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.06304099427301696,0.839453358988091,0.09750564673889055,mantiene,0.0,A+,0
+random_forest,SANTANDER PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.06260566314363104,0.8362247438597342,0.10116959299663336,mantiene,0.0,A+,0
+random_forest,SCOTIABANK PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.05009590593104103,0.8409392295321069,0.1089648645368507,mantiene,0.0,A+,0
+random_forest,SCOTIABANK PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.05082276526944882,0.8488633073176235,0.10031392741292626,mantiene,0.0,A+,0
+random_forest,SN CRISTO DE BAGAZÁN,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.2191895808016328,0.5694265766782283,0.2113838425201353,mantiene,4.0,B,0
+random_forest,STA ISABEL PERUNORTE,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.23016924143018008,0.5656516711352666,0.20417908743454954,mantiene,7.0,C,0
+random_forest,STA MA MAGDALENA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.2293175588693294,0.5669106077221859,0.20377183340848098,mantiene,6.0,C+,0
+random_forest,TOTAL SERVICIOS,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,2.0,A-,0.08928149642886014,0.7553111932296935,0.1554073103414438,mantiene,2.0,A-,0
+random_forest,Vivir Seguros,JCR Latino America,Seguros,Seguros,0,2.0,A-,0.0676806125791097,0.7508215886694064,0.18149779875148173,mantiene,2.0,A-,0
+random_forest,Vivir Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.06848300239723569,0.7588139690552229,0.17270302854753908,mantiene,2.0,A-,0
+hist_gradient_boosting,AGROBANCO,Apoyo y Asociados Internacionales,Banco,Banco,0,3.0,B+,0.0118646886891436,0.9684000221756821,0.019735289135174274,mantiene,3.0,B+,0
+hist_gradient_boosting,ALFIN BANCO,JCR Latino America,Banco,Banco,1,2.0,A-,0.0006311913710843053,0.9608351157324345,0.03853369289648115,mantiene,2.0,A-,0
+hist_gradient_boosting,ALFIN BANCO,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.007073900483931248,0.5368053966875487,0.45612070282852013,mantiene,3.0,B+,2
+hist_gradient_boosting,AVLA Perú,JCR Latino America,Seguros,Seguros,0,1.0,A,0.005706633902614076,0.9494907479939466,0.04480261810343926,mantiene,1.0,A,0
+hist_gradient_boosting,AVLA Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.0065379000519034895,0.9919431500670726,0.001518949881024143,mantiene,1.0,A,0
+hist_gradient_boosting,AuguStar Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,2.0,A-,0.0008132918249489828,0.9984123193436429,0.0007743888314082366,mantiene,2.0,A-,0
+hist_gradient_boosting,AuguStar Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.0032057190400985873,0.9887597006460905,0.008034580313810819,mantiene,2.0,A-,0
+hist_gradient_boosting,BANBIF,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0012254253952437436,0.9922287611222298,0.006545813482526586,mantiene,1.0,A,0
+hist_gradient_boosting,BANBIF,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.005297999615878465,0.9907381671408558,0.003963833243265545,mantiene,0.0,A+,0
+hist_gradient_boosting,BANCO BCI,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0008131912952367371,0.9982583921919284,0.0009284165128350152,mantiene,1.0,A,0
+hist_gradient_boosting,BANCO BCI,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.002169548639107964,0.9970000418721395,0.0008304094887525279,mantiene,1.0,A,0
+hist_gradient_boosting,BANCO DE CREDITO,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0006990122874690136,0.9963267921641129,0.002974195548418149,mantiene,0.0,A+,0
+hist_gradient_boosting,BANCO DE CREDITO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.0008564802297692662,0.9961076227220618,0.0030358970481688613,mantiene,0.0,A+,0
+hist_gradient_boosting,BANCO DE CREDITO,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.001604112479585239,0.9967875943498006,0.0016082931706141589,mantiene,0.0,A+,0
+hist_gradient_boosting,BANCO EFECTIVA,JCR Latino America,Banco,Banco,0,1.0,A,0.009411870517445055,0.9820900722986696,0.00849805718388548,mantiene,1.0,A,0
+hist_gradient_boosting,BANCO EFECTIVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,2.0,A-,0.018589498945240843,0.9766151061546962,0.004795394900063034,mantiene,2.0,A-,0
+hist_gradient_boosting,BANCO EFECTIVA,PCR (Pacific Credit Rating),Banco,Banco,0,2.0,A-,0.0033529967541653825,0.9787622045773559,0.017884798668478658,mantiene,2.0,A-,0
+hist_gradient_boosting,BANCO FALABELLA,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.002818364486932424,0.9406484940920123,0.05653314142105509,mantiene,1.0,A,0
+hist_gradient_boosting,BANCO FALABELLA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.0013698497374043472,0.6015249241127643,0.39710522614983146,mantiene,2.0,A-,1
+hist_gradient_boosting,BANCO GNB,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0003837911382605341,0.9994045977607098,0.00021161110102961182,mantiene,1.0,A,0
+hist_gradient_boosting,BANCO GNB,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.0005428522805098822,0.999089168932631,0.0003679787868591408,mantiene,1.0,A,0
+hist_gradient_boosting,BANCO PICHINCHA,Apoyo y Asociados Internacionales,Banco,Banco,1,2.0,A-,0.0015536549626548395,0.9971112995819263,0.0013350454554188489,mantiene,2.0,A-,0
+hist_gradient_boosting,BANCO PICHINCHA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.003563714109281598,0.9934588748752489,0.0029774110154695064,mantiene,2.0,A-,0
+hist_gradient_boosting,BANCO RIPLEY,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.0005946001770832262,0.9957081100715645,0.0036972897513525183,mantiene,3.0,B+,0
+hist_gradient_boosting,BANCO RIPLEY,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.0033437003495295856,0.9901400919605992,0.006516207689871177,mantiene,3.0,B+,1
+hist_gradient_boosting,BANCOM,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,3.0,B+,0.0008167691975710576,0.9984330324877304,0.0007501983146984974,mantiene,3.0,B+,0
+hist_gradient_boosting,BANCOM,PCR (Pacific Credit Rating),Banco,Banco,1,3.0,B+,0.0008595272624917652,0.9979753552029808,0.0011651175345274102,mantiene,3.0,B+,0
+hist_gradient_boosting,BANK OF CHINA (PERU),Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0036052853947061807,0.9959963544190044,0.00039836018628946145,mantiene,0.0,A+,0
+hist_gradient_boosting,BANK OF CHINA (PERU),Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0008728626096573217,0.9944454918877621,0.004681645502580601,mantiene,1.0,A,0
+hist_gradient_boosting,BANK OF CHINA (PERU),PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.0018530714213660037,0.9970062112225593,0.0011407173560746447,mantiene,1.0,A,0
+hist_gradient_boosting,BBVA,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0012997678293231397,0.9959417315633091,0.00275850060736776,mantiene,0.0,A+,0
+hist_gradient_boosting,BBVA,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.001630021971218057,0.9953336181576129,0.0030363598711690754,mantiene,0.0,A+,0
+hist_gradient_boosting,BN. SANTANDER CONS.,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0034440795301416416,0.9941352521193962,0.0024206683504622334,mantiene,1.0,A,0
+hist_gradient_boosting,BN. SANTANDER CONS.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.005437343689051653,0.9928821443240722,0.001680511986876308,mantiene,1.0,A,0
+hist_gradient_boosting,BNP Paribas Cardif,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.002166532352917744,0.986418877399317,0.011414590247765238,mantiene,1.0,A,0
+hist_gradient_boosting,BNP Paribas Cardif,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.0025485266288124133,0.9961516388733268,0.001299834497860767,mantiene,0.0,A+,0
+hist_gradient_boosting,CENTRAL  SOLIDEZ,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,8.0,C-,0.012325916190729334,0.9784299917823367,0.009244092026934065,mantiene,8.0,C-,0
+hist_gradient_boosting,CENTRAL CIDERURAL,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,7.0,C,0.008831816993146118,0.9839723192614194,0.007195863745434642,mantiene,7.0,C,0
+hist_gradient_boosting,CITIBANK DEL PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0036056159779455275,0.9952001842851592,0.0011941997368953973,mantiene,0.0,A+,0
+hist_gradient_boosting,CITIBANK DEL PERU,PCR (Pacific Credit Rating),Banco,Banco,1,0.0,A+,0.006122752183247503,0.9898564627003517,0.004020785116400916,mantiene,0.0,A+,0
+hist_gradient_boosting,CMAC AREQUIPA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.00048204075409382264,0.9899575848492137,0.009560374396692441,mantiene,2.0,A-,0
+hist_gradient_boosting,CMAC AREQUIPA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.005536513523122889,0.9887043066050485,0.0057591798718287495,mantiene,2.0,A-,0
+hist_gradient_boosting,CMAC CUSCO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.0007041961898541987,0.9927564426135713,0.006539361196574652,mantiene,2.0,A-,0
+hist_gradient_boosting,CMAC CUSCO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.0001360050540544701,0.9792043924185634,0.020659602527382127,mantiene,2.0,A-,1
+hist_gradient_boosting,CMAC CUSCO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.000438598616715796,0.9960133202768893,0.0035480811063950523,mantiene,2.0,A-,0
+hist_gradient_boosting,CMAC DEL SANTA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,8.0,C-,0.03362551211512474,0.8487713794883253,0.11760310839654996,mantiene,8.0,C-,1
+hist_gradient_boosting,CMAC DEL SANTA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,9.0,D+,0.085764433064734,0.40817921543639707,0.506056351498869,sube,8.0,C-,1
+hist_gradient_boosting,CMAC HUANCAYO,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.0005691923932252735,0.9980427411588791,0.001388066447895614,mantiene,2.0,A-,0
+hist_gradient_boosting,CMAC HUANCAYO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.005934038753716023,0.8182036193077985,0.17586234193848538,mantiene,3.0,B+,1
+hist_gradient_boosting,CMAC HUANCAYO,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,2.0,A-,0.0004851484454747892,0.9990662404780052,0.00044861107651993385,mantiene,2.0,A-,0
+hist_gradient_boosting,CMAC ICA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.0009175156512543833,0.9071648142035852,0.09191767014516043,mantiene,3.0,B+,1
+hist_gradient_boosting,CMAC ICA,PCR (Pacific Credit Rating),Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.0013351542473253393,0.9522490646242413,0.046415781128433156,mantiene,3.0,B+,0
+hist_gradient_boosting,CMAC MAYNAS,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.020863794616636393,0.9213012277090342,0.057834977674329414,mantiene,5.0,B-,0
+hist_gradient_boosting,CMAC MAYNAS,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,5.0,B-,0.05116008994366651,0.9328437177819889,0.015996192274344463,mantiene,5.0,B-,0
+hist_gradient_boosting,CMAC PAITA,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.027959620824935607,0.9362194943303576,0.03582088484470695,mantiene,7.0,C,0
+hist_gradient_boosting,CMAC PAITA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.3178931108085875,0.6192705189346956,0.06283637025671684,mantiene,7.0,C,0
+hist_gradient_boosting,CMAC PIURA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.04572968253978295,0.8880884246800015,0.06618189278021558,mantiene,4.0,B,0
+hist_gradient_boosting,CMAC PIURA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,4.0,B,0.07877651205419905,0.8709052704070935,0.0503182175387074,mantiene,4.0,B,0
+hist_gradient_boosting,CMAC TACNA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.007570053847543051,0.8968247851714132,0.09560516098104378,mantiene,7.0,C,0
+hist_gradient_boosting,CMAC TACNA,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,7.0,C,0.042542126170982505,0.9019137549728702,0.05554411885614717,mantiene,7.0,C,0
+hist_gradient_boosting,CMAC TRUJILLO,Apoyo y Asociados Internacionales,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.005281732585411178,0.9766450727184472,0.0180731946961415,mantiene,3.0,B+,0
+hist_gradient_boosting,CMAC TRUJILLO,Moodys Local PE Clasificadora de Riesgo,Caja Municipal de Ahorro y Crédito,CMAC,0,3.0,B+,0.004123682495306367,0.9859578983241257,0.009918419180567989,mantiene,3.0,B+,0
+hist_gradient_boosting,CMCP LIMA,JCR Latino America,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.011040675906611333,0.7786135879648414,0.21034573612854746,mantiene,6.0,C+,0
+hist_gradient_boosting,CMCP LIMA,Microrate,Caja Municipal de Ahorro y Crédito,CMAC,0,6.0,C+,0.14820153601979752,0.7813150644699621,0.07048339951024031,mantiene,6.0,C+,0
+hist_gradient_boosting,COFIDE,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.0007984045507191963,0.9989734973403178,0.00022809810896301432,mantiene,1.0,A,0
+hist_gradient_boosting,COFIDE,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.0016315941981045448,0.9978920603777749,0.00047634542412077196,mantiene,1.0,A,0
+hist_gradient_boosting,COMPARTAMOS BANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0011171582927300445,0.9965432023087585,0.002339639398511432,mantiene,1.0,A,0
+hist_gradient_boosting,COMPARTAMOS BANCO,JCR Latino America,Banco,Banco,1,1.0,A,0.0006138521917163579,0.9981213818890909,0.001264765919192479,mantiene,1.0,A,1
+hist_gradient_boosting,COMPARTAMOS BANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,2.0,A-,0.0019270206199220995,0.9734164950277997,0.024656484352278216,mantiene,2.0,A-,1
+hist_gradient_boosting,CRAC CENCOSUD SCOTIA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.0015793624407439508,0.9894776194577065,0.008943018101549474,mantiene,2.0,A-,0
+hist_gradient_boosting,CRAC CENCOSUD SCOTIA,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,2.0,A-,0.0024119316302407246,0.9913031445679743,0.006284923801784996,mantiene,2.0,A-,0
+hist_gradient_boosting,CRAC DEL CENTRO,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,9.0,D+,0.8124939047341236,0.1447281056716039,0.04277798959427253,baja,10.0,D,4
+hist_gradient_boosting,CRAC DEL CENTRO,PCR (Pacific Credit Rating),Caja Rural de Ahorro y Crédito,CRAC,0,10.0,D,0.5351078043779769,0.4508096934933061,0.014082502128717006,baja,11.0,D-,2
+hist_gradient_boosting,CRAC INCASUR,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.12099894330388121,0.828445075115978,0.05055598158014088,mantiene,8.0,C-,1
+hist_gradient_boosting,CRAC INCASUR,Moodys Local PE Clasificadora de Riesgo,Caja Rural de Ahorro y Crédito,CRAC,0,8.0,C-,0.17880236575621206,0.8066349957897966,0.014562638453991406,mantiene,8.0,C-,1
+hist_gradient_boosting,CRAC LOS ANDES,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,5.0,B-,0.7074133946286011,0.2789958082731825,0.01359079709821629,baja,6.0,C+,4
+hist_gradient_boosting,CRAC LOS ANDES,Microrate,Caja Rural de Ahorro y Crédito,CRAC,0,6.0,C+,0.5235652752572522,0.4386472825618212,0.03778744218092672,baja,7.0,C,3
+hist_gradient_boosting,CRAC PRYMERA,Apoyo y Asociados Internacionales,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.07367295583879618,0.9100161222489725,0.016310921912231113,mantiene,7.0,C,1
+hist_gradient_boosting,CRAC PRYMERA,JCR Latino America,Caja Rural de Ahorro y Crédito,CRAC,0,7.0,C,0.15373344990640292,0.7570365123652776,0.08923003772831932,mantiene,7.0,C,1
+hist_gradient_boosting,Cesce,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.003960472031113839,0.9950739998324828,0.0009655281364034019,mantiene,1.0,A,0
+hist_gradient_boosting,Cesce,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.0026244917392763477,0.968195901897689,0.029179606363034575,mantiene,1.0,A,0
+hist_gradient_boosting,Chubb Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.0010745177123501787,0.9946518108376271,0.004273671450022569,mantiene,1.0,A,0
+hist_gradient_boosting,Chubb Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.0026244917392763477,0.968195901897689,0.029179606363034575,mantiene,1.0,A,0
+hist_gradient_boosting,Crecer Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.005493012220324663,0.5074832959618745,0.4870236918178008,mantiene,2.0,A-,1
+hist_gradient_boosting,Crecer Seguros,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.012651289703698637,0.9837256397625512,0.0036230705337499825,mantiene,1.0,A,0
+hist_gradient_boosting,EFIDE,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,4.0,B,0.003647001407321706,0.9825601405394453,0.01379285805323304,mantiene,4.0,B,0
+hist_gradient_boosting,EMP.CRED.SANTANDER,Apoyo y Asociados Internacionales,Empresa de Créditos,Otros,0,1.0,A,0.06409545698753442,0.9336596812242847,0.0022448617881809098,mantiene,1.0,A,0
+hist_gradient_boosting,EMP.CRED.SANTANDER,Moodys Local PE Clasificadora de Riesgo,Empresa de Créditos,Otros,0,2.0,A-,0.008264007136898541,0.9712680414935707,0.020467951369530866,mantiene,2.0,A-,0
+hist_gradient_boosting,EMP.CRED.VIVELA,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,3.0,B+,0.12307271074947461,0.8560371646666596,0.02089012458386595,mantiene,3.0,B+,0
+hist_gradient_boosting,FINANC. PROEMPRESA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,7.0,C,0.6225264695111101,0.375604718698881,0.0018688117900088814,baja,8.0,C-,3
+hist_gradient_boosting,FINANC. PROEMPRESA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.8141360551312022,0.18545535946042474,0.00040858540837292526,baja,8.0,C-,3
+hist_gradient_boosting,FINANCIERA CONFIANZA,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.010679113902660717,0.9833042416451251,0.00601664445221428,mantiene,2.0,A-,0
+hist_gradient_boosting,FINANCIERA CONFIANZA,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.038476477764302984,0.9597158223036202,0.0018076999320768658,mantiene,2.0,A-,0
+hist_gradient_boosting,FINANCIERA QAPAQ,Apoyo y Asociados Internacionales,Financiera,Financiera,0,6.0,C+,0.08671887994694757,0.905821764094783,0.007459355958269383,mantiene,6.0,C+,2
+hist_gradient_boosting,FINANCIERA QAPAQ,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,7.0,C,0.173294325820456,0.8228343459635676,0.0038713282159764124,mantiene,7.0,C,1
+hist_gradient_boosting,FINANCIERA QAPAQ,PCR (Pacific Credit Rating),Financiera,Financiera,0,7.0,C,0.568937866131559,0.4216605203872382,0.009401613481202822,baja,8.0,C-,3
+hist_gradient_boosting,FINANCIERA SURGIR,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.01327528845153718,0.9846374094253127,0.0020873021231500853,mantiene,2.0,A-,0
+hist_gradient_boosting,FINANCIERA SURGIR,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.010250120553721447,0.9887641630949942,0.0009857163512842033,mantiene,2.0,A-,0
+hist_gradient_boosting,FOGAPI,PCR (Pacific Credit Rating),Afianzadora y de Garantías,Otros,0,1.0,A,0.015055788822985978,0.9699546895597717,0.014989521617242176,mantiene,1.0,A,0
+hist_gradient_boosting,FONDO MIVIVIENDA,Apoyo y Asociados Internacionales,Fondo,Otros,0,1.0,A,0.0038932625264276135,0.9931999855536146,0.002906751919957612,mantiene,1.0,A,0
+hist_gradient_boosting,FONDO MIVIVIENDA,Moodys Local PE Clasificadora de Riesgo,Fondo,Otros,0,1.0,A,0.0031597077341726162,0.9904395286348331,0.006400763630994208,mantiene,1.0,A,0
+hist_gradient_boosting,ICBC PERU BANK S.A.,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.011582675075217232,0.9832137646536004,0.005203560271182179,mantiene,0.0,A+,0
+hist_gradient_boosting,ICBC PERU BANK S.A.,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.003460564750353082,0.9319272338966086,0.06461220135303823,mantiene,1.0,A,1
+hist_gradient_boosting,ICBC PERU BANK S.A.,PCR (Pacific Credit Rating),Banco,Banco,1,1.0,A,0.004110437333586841,0.9219482408715881,0.07394132179482504,mantiene,1.0,A,1
+hist_gradient_boosting,INFINANCE XP S.A.,Apoyo y Asociados Internacionales,Financiera,Financiera,0,2.0,A-,0.0033494467261333703,0.9915455720684294,0.005104981205437195,mantiene,2.0,A-,0
+hist_gradient_boosting,INFINANCE XP S.A.,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.038476477764302984,0.9597158223036202,0.0018076999320768658,mantiene,2.0,A-,0
+hist_gradient_boosting,INTERBANK,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0008099423506433451,0.9965334138739882,0.002656643775368568,mantiene,0.0,A+,0
+hist_gradient_boosting,INTERBANK,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.001841930369317959,0.9673027904908637,0.030855279139818458,mantiene,0.0,A+,1
+hist_gradient_boosting,Insur,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.003960472031113839,0.9950739998324828,0.0009655281364034019,mantiene,1.0,A,0
+hist_gradient_boosting,Insur,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.0026244917392763477,0.968195901897689,0.029179606363034575,mantiene,1.0,A,0
+hist_gradient_boosting,Interseguro,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.0002789920706187127,0.9991716292482452,0.0005493786811361745,mantiene,0.0,A+,0
+hist_gradient_boosting,Interseguro,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.0031820994666811177,0.9965860528895157,0.00023184764380314963,mantiene,0.0,A+,0
+hist_gradient_boosting,KORI,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.03940788706168736,0.956958801811367,0.003633311126945713,mantiene,6.0,C+,0
+hist_gradient_boosting,LOS ANDES COTARUSI,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,5.0,B-,0.004610506225559919,0.98147697332475,0.013912520449690088,mantiene,5.0,B-,0
+hist_gradient_boosting,La Positiva,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.0012186943109202385,0.998373335185175,0.00040797050390473083,mantiene,1.0,A,0
+hist_gradient_boosting,La Positiva,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.0014054800852207779,0.9967413074637977,0.0018532124509813082,mantiene,1.0,A,0
+hist_gradient_boosting,La Positiva Vida,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.0012186943109202385,0.998373335185175,0.00040797050390473083,mantiene,1.0,A,0
+hist_gradient_boosting,La Positiva Vida,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.0014054800852207779,0.9967413074637977,0.0018532124509813082,mantiene,1.0,A,0
+hist_gradient_boosting,Liberty Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,1.0,A,0.0012432986622647757,0.9981919875448112,0.0005647137929240287,mantiene,1.0,A,0
+hist_gradient_boosting,Liberty Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.001299729553054949,0.9973572252269451,0.0013430452199999698,mantiene,1.0,A,0
+hist_gradient_boosting,MIBANCO,Apoyo y Asociados Internacionales,Banco,Banco,1,1.0,A,0.0013820486548670853,0.9980483947351757,0.0005695566099572177,mantiene,1.0,A,0
+hist_gradient_boosting,MIBANCO,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,1.0,A,0.0015924210645093364,0.997580436759899,0.0008271421755916638,mantiene,1.0,A,0
+hist_gradient_boosting,MITSUI AUTO FINANCE,Apoyo y Asociados Internacionales,Financiera,Financiera,0,1.0,A,0.035245106399746574,0.9626916763001535,0.0020632173001000056,mantiene,1.0,A,0
+hist_gradient_boosting,MITSUI AUTO FINANCE,Moodys Local PE Clasificadora de Riesgo,Financiera,Financiera,0,2.0,A-,0.012368677340905448,0.984573666926355,0.003057655732739503,mantiene,2.0,A-,0
+hist_gradient_boosting,Mapfre Perú,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.0007801372473289907,0.999114642601808,0.00010522015086284446,mantiene,0.0,A+,0
+hist_gradient_boosting,Mapfre Perú,PCR (Pacific Credit Rating),Seguros,Seguros,0,0.0,A+,0.0006071163446092614,0.9964297786495853,0.0029631050058054717,mantiene,0.0,A+,0
+hist_gradient_boosting,NACION,Apoyo y Asociados Internacionales,Banco,Banco,0,1.0,A,0.00092788041241248,0.9985227762239361,0.0005493433636512884,mantiene,1.0,A,0
+hist_gradient_boosting,NACION,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,0,1.0,A,0.0016563346018114398,0.997860096990491,0.00048356840769743026,mantiene,1.0,A,0
+hist_gradient_boosting,Pacífico Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.00022960991825571932,0.9993235207491546,0.00044686933258963023,mantiene,0.0,A+,0
+hist_gradient_boosting,Pacífico Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.00028941430893457176,0.9991224415437326,0.0005881441473327472,mantiene,0.0,A+,0
+hist_gradient_boosting,Protecta,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,1.0,A,0.0014054800852207779,0.9967413074637977,0.0018532124509813082,mantiene,1.0,A,0
+hist_gradient_boosting,Protecta,PCR (Pacific Credit Rating),Seguros,Seguros,0,1.0,A,0.003479894683465892,0.9891743912647961,0.007345714051737877,mantiene,1.0,A,0
+hist_gradient_boosting,Quálitas,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.021650454309109658,0.9743460407369755,0.0040035049539149,mantiene,2.0,A-,0
+hist_gradient_boosting,Quálitas,PCR (Pacific Credit Rating),Seguros,Seguros,0,2.0,A-,0.0032006317670423036,0.993009088940885,0.003790279292072732,mantiene,2.0,A-,0
+hist_gradient_boosting,Rímac Seguros,Apoyo y Asociados Internacionales,Seguros,Seguros,0,0.0,A+,0.00022960991825571932,0.9993235207491546,0.00044686933258963023,mantiene,0.0,A+,0
+hist_gradient_boosting,Rímac Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,0.0,A+,0.0003809192446816259,0.9987542967378791,0.0008647840174391894,mantiene,0.0,A+,0
+hist_gradient_boosting,SAN CRISTOBAL HUAM,PCR (Pacific Credit Rating),Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.014105509553232037,0.9832049697660059,0.002689520680762173,mantiene,6.0,C+,0
+hist_gradient_boosting,SAN ISIDRO,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 B,Otros,0,6.0,C+,0.007549989602704531,0.9820990008815591,0.010351009515736307,mantiene,6.0,C+,0
+hist_gradient_boosting,SAN MARTIN DE PORRES,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.003647001407321706,0.9825601405394453,0.01379285805323304,mantiene,4.0,B,0
+hist_gradient_boosting,SAN MIGUEL LTDA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.008831816993146118,0.9839723192614194,0.007195863745434642,mantiene,7.0,C,0
+hist_gradient_boosting,SANTANDER PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.003750428925241535,0.9955740837606039,0.0006754873141545787,mantiene,0.0,A+,0
+hist_gradient_boosting,SANTANDER PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.002084893238059363,0.9970187075136596,0.0008963992482809108,mantiene,0.0,A+,0
+hist_gradient_boosting,SCOTIABANK PERU,Apoyo y Asociados Internacionales,Banco,Banco,1,0.0,A+,0.0019528877304600511,0.9936016655558889,0.004445446713651117,mantiene,0.0,A+,0
+hist_gradient_boosting,SCOTIABANK PERU,Moodys Local PE Clasificadora de Riesgo,Banco,Banco,1,0.0,A+,0.001977185874006711,0.9964953156276825,0.0015274984983109242,mantiene,0.0,A+,0
+hist_gradient_boosting,SN CRISTO DE BAGAZÁN,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,4.0,B,0.003647001407321706,0.9825601405394453,0.01379285805323304,mantiene,4.0,B,0
+hist_gradient_boosting,STA ISABEL PERUNORTE,Microrate,Cooperativa de Ahorro y Crédito - Nivel 2 A,Otros,0,7.0,C,0.04419323844690426,0.953554148417075,0.002252613136020676,mantiene,7.0,C,0
+hist_gradient_boosting,STA MA MAGDALENA,JCR Latino America,Cooperativa de Ahorro y Crédito - Nivel 3,Otros,0,6.0,C+,0.007549989602704531,0.9820990008815591,0.010351009515736307,mantiene,6.0,C+,0
+hist_gradient_boosting,TOTAL SERVICIOS,PCR (Pacific Credit Rating),Empresa de Créditos,Otros,0,2.0,A-,0.0313425134662299,0.9644887325168233,0.004168754016946651,mantiene,2.0,A-,0
+hist_gradient_boosting,Vivir Seguros,JCR Latino America,Seguros,Seguros,0,2.0,A-,0.0026019550150207732,0.8821208811104468,0.11527716387453225,mantiene,2.0,A-,0
+hist_gradient_boosting,Vivir Seguros,Moodys Local PE Clasificadora de Riesgo,Seguros,Seguros,0,2.0,A-,0.021650454309109658,0.9743460407369755,0.0040035049539149,mantiene,2.0,A-,0

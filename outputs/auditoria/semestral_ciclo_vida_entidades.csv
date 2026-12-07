@@ -1,0 +1,105 @@
+﻿entidad,tipo_entidad,desde,hasta,reportes,clasificadoras,huecos
+ALFIN BANCO,Banco,2012-03,2026-03,29,5,0
+AMERIKA FINANC. EL,Financiera,2012-03,2022-09,22,2,0
+BANBIF,Banco,2012-03,2026-03,29,3,0
+BANCO DE CREDITO,Banco,2012-03,2026-03,29,3,0
+BANCO EFECTIVA,Banco,2012-03,2026-03,29,5,0
+BANCO FALABELLA,Banco,2012-03,2026-03,29,3,0
+BANCO GNB,Banco,2012-03,2026-03,29,4,0
+BANCO PICHINCHA,Banco,2012-03,2026-03,29,4,0
+BANCO RIPLEY,Banco,2012-03,2026-03,29,4,0
+BANCOM,Banco,2012-03,2026-03,29,2,0
+BBVA,Banco,2012-03,2026-03,29,3,0
+BN. SANTANDER CONS.,Banco,2012-03,2026-03,29,3,0
+BNP Paribas Cardif,Seguros,2012-03,2026-03,29,3,0
+CAJA LOS LIBERTADORE,Caja Rural de Ahorro y Crédito,2012-03,2015-03,7,2,0
+CITIBANK DEL PERU,Banco,2012-03,2026-03,29,2,0
+CMAC AREQUIPA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,5,0
+CMAC CUSCO,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,5,0
+CMAC DEL SANTA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,3,0
+CMAC HUANCAYO,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,5,0
+CMAC ICA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,6,0
+CMAC MAYNAS,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,5,0
+CMAC PAITA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,4,0
+CMAC PISCO,Caja Municipal de Ahorro y Crédito,2012-03,2014-03,5,2,0
+CMAC PIURA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,3,0
+CMAC SULLANA,Caja Municipal de Ahorro y Crédito,2012-03,2024-03,25,3,0
+CMAC TACNA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,4,0
+CMAC TRUJILLO,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,3,0
+CMCP LIMA,Caja Municipal de Ahorro y Crédito,2012-03,2026-03,29,5,0
+COFIDE,Banco,2012-03,2026-03,29,3,0
+COMPARTAMOS BANCO,Banco,2012-03,2026-03,29,4,0
+CR SR LUREN EL,Caja Rural de Ahorro y Crédito,2012-03,2015-03,7,2,0
+CRAC CAJAMARCA,Caja Rural de Ahorro y Crédito,2012-03,2016-03,9,3,0
+CRAC CREDINKA,Caja Rural de Ahorro y Crédito,2012-03,2015-09,8,2,0
+CRAC LOS ANDES,Caja Rural de Ahorro y Crédito,2012-03,2026-03,29,5,0
+CRAC NUESTRA GENTE,Caja Rural de Ahorro y Crédito,2012-03,2013-03,3,2,0
+CRAC PROFINANZAS,Caja Rural de Ahorro y Crédito,2012-03,2012-09,2,2,0
+CRAC PRYMERA,Caja Rural de Ahorro y Crédito,2012-03,2026-03,29,5,0
+CRAC Raíz en Liquida,Caja Rural de Ahorro y Crédito,2012-03,2023-09,24,6,0
+CRAC SIPAN LIQUID.,Caja Rural de Ahorro y Crédito,2012-03,2021-09,20,4,0
+Cesce,Seguros,2012-03,2026-03,29,3,0
+Chubb Perú,Seguros,2012-03,2026-03,29,3,0
+DEUTSCHE BANK PERU,Banco,2012-03,2016-03,9,2,0
+EDPYME CREDIVISION,Empresa de Créditos,2012-03,2012-03,1,1,0
+EDPYME RAIZ,Empresa de Créditos,2012-03,2016-03,9,1,0
+FINANC. CREDINKA,Financiera,2012-03,2024-09,26,3,0
+FINANC. PROEMPRESA,Financiera,2012-03,2026-03,29,3,0
+FINANCIERA CONFIANZA,Financiera,2012-03,2026-03,29,3,0
+FINANCIERA EDYFICAR,Financiera,2012-03,2015-09,8,2,0
+FINANCIERA QAPAQ,Financiera,2012-03,2026-03,29,4,0
+FINANCIERA TFC EL,Financiera,2012-03,2019-03,15,2,0
+FONDO MIVIVIENDA,Fondo,2012-03,2026-03,29,3,0
+INTERBANK,Banco,2012-03,2026-03,29,3,0
+Insur,Seguros,2012-03,2026-03,29,3,0
+Interseguro,Seguros,2012-03,2026-03,29,3,0
+La Positiva,Seguros,2012-03,2026-03,29,4,0
+La Positiva Vida,Seguros,2012-03,2026-03,29,4,0
+MIBANCO,Banco,2012-03,2026-03,29,4,0
+Mapfre Peru (Abs),Seguros,2012-03,2022-03,21,2,0
+Mapfre Perú,Seguros,2012-03,2026-03,29,3,0
+NACION,Banco,2012-03,2026-03,29,3,0
+Pacifico Seguros-Abs,Seguros,2012-03,2017-09,12,2,0
+Pacífico Seguros,Seguros,2012-03,2026-03,29,2,0
+Protecta,Seguros,2012-03,2026-03,29,3,0
+Rímac Seguros,Seguros,2012-03,2026-03,29,2,0
+SANTANDER PERU,Banco,2012-03,2026-03,29,3,0
+SCOTIABANK PERU,Banco,2012-03,2026-03,29,3,0
+SEGUROS SURA,Seguros,2012-03,2018-03,13,2,0
+AGROBANCO,Banco,2012-09,2026-03,26,3,2
+CRAC INCASUR,Caja Rural de Ahorro y Crédito,2012-09,2026-03,28,3,0
+CRAC CENCOSUD SCOTIA,Caja Rural de Ahorro y Crédito,2013-09,2026-03,26,2,0
+INFINANCE XP S.A.,Financiera,2013-09,2026-03,26,3,0
+Rigel Peru EL,Seguros,2013-09,2019-09,13,2,0
+ICBC PERU BANK S.A.,Banco,2014-03,2026-03,25,3,0
+ACCESO CREDITICIO,Empresa de Créditos,2014-09,2022-09,15,3,2
+AuguStar Seguros,Seguros,2014-09,2026-03,24,2,0
+Quálitas,Seguros,2014-09,2026-03,24,3,0
+Vivir Seguros,Seguros,2014-09,2026-03,24,4,0
+CRAC DEL CENTRO,Caja Rural de Ahorro y Crédito,2015-09,2026-03,22,4,0
+INVERSIONES LA CRUZ,Empresa de Créditos,2015-09,2020-03,10,2,0
+Crecer Seguros,Seguros,2016-03,2026-03,21,4,0
+AVLA Perú,Seguros,2016-09,2026-03,20,3,0
+COFACE EL,Seguros,2017-03,2020-09,8,2,0
+Liberty Seguros,Seguros,2017-03,2026-03,19,4,0
+BANK OF CHINA (PERU),Banco,2020-03,2026-03,13,4,0
+FOGAPI,Afianzadora y de Garantías,2021-09,2026-03,10,1,0
+EMP.CRED.SANTANDER,Empresa de Créditos,2022-03,2026-03,9,3,0
+EMP.CRED.VIVELA,Empresa de Créditos,2022-03,2026-03,9,1,0
+BANCO BCI,Banco,2022-09,2026-03,8,3,0
+EMP.CRED.ALTERNATIVA,Empresa de Créditos,2023-03,2023-09,2,1,0
+FINANCIERA SURGIR,Financiera,2024-03,2026-03,5,3,0
+MITSUI AUTO FINANCE,Financiera,2024-03,2026-03,5,2,0
+TOTAL SERVICIOS,Empresa de Créditos,2024-09,2026-03,4,1,0
+CENTRAL  SOLIDEZ,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0
+CENTRAL CIDERURAL,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0
+EFIDE,Cooperativa de Ahorro y Crédito - Nivel 2 B,2026-03,2026-03,1,1,0
+KORI,Cooperativa de Ahorro y Crédito - Nivel 2 B,2026-03,2026-03,1,1,0
+LOS ANDES COTARUSI,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0
+SAN CRISTOBAL HUAM,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0
+SAN ISIDRO,Cooperativa de Ahorro y Crédito - Nivel 2 B,2026-03,2026-03,1,1,0
+SAN MARTIN DE PORRES,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0
+SAN MIGUEL LTDA,Cooperativa de Ahorro y Crédito - Nivel 2 A,2026-03,2026-03,1,1,0
+SN CRISTO DE BAGAZÁN,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0
+STA ISABEL PERUNORTE,Cooperativa de Ahorro y Crédito - Nivel 2 A,2026-03,2026-03,1,1,0
+STA MA MAGDALENA,Cooperativa de Ahorro y Crédito - Nivel 3,2026-03,2026-03,1,1,0

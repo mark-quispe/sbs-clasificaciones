@@ -1,152 +1,125 @@
-# Historial de Clasificaciones de Riesgo SBS
+# sbs-clasificaciones
 
-El objetivo final del proyecto es predecir las clasificaciones de riesgo SBS de septiembre de 2026.
+Proyección de las clasificaciones de riesgo del reporte semestral SBS (septiembre 2026).
 
-El proyecto incluye un cargador, una competencia retrospectiva y el pronóstico de septiembre de 2026 con XGBoost. La competencia sigue separada: sus resultados históricos no se sobrescriben. **El nuevo reporte es una estimación propia, no una publicación oficial de la SBS.**
+Autores: Mark Quispe, Yoshiro Vilchez, Junior Yanac.
 
-## Mapa del proyecto
+El proyecto proyecta las clasificaciones de riesgo institucional del Reporte Semestral de la SBS de
+**septiembre de 2026**. Usa únicamente los archivos de `Data/` y compara XGBoost multiclase contra tres modelos
+alternativos. Los requisitos están en [INSTRUCCIONES.md](INSTRUCCIONES.md).
 
-```text
-Data/                         Originales por año y los dos entregables de septiembre 2026
-src/                          Cargador, pronóstico XGBoost y exportación Excel
-tests/                        Comprobaciones del benchmark y del pronóstico
-tools/
-  benchmark/                  Preparación y ejecución de la competencia histórica
-  scraping_sbs/               Proceso original de recopilación de la SBS
-    descargas_sbs/            Bitácora, sesión local y copias originales de descarga
-docs/                         Protocolo y estado de preparación
-outputs/
-  competencia_historica/      Resultados y auditoría de cada ejecución
-  prediccion_septiembre2026/   Modelos, variables, auditoría y copias de los entregables
-requirements.txt              Dependencias del cargador
-requirements-benchmark.txt    Dependencias de la competencia
-requirements-prediction.txt   Dependencias del pronóstico
-.venv-benchmark/               Entorno local, excluido de Git
-```
+## Resultados
 
-- [Estado para la siguiente etapa](docs/estado_proyecto.md).
-- [Proceso de recopilación](tools/scraping_sbs/README.md).
-- [Protocolo de la competencia](docs/protocolo_competencia.md).
-- [Resultados del benchmark](outputs/competencia_historica/20260908T043556Z/RESULTADOS.md).
+| Entregable | Ubicación |
+|---|---|
+| Dashboard HTML con 5 pestañas (autocontenido, funciona sin internet) | [outputs/dashboard/index.html](outputs/dashboard/index.html) |
+| Informe de resultados | [outputs/RESULTADOS.md](outputs/RESULTADOS.md) |
+| Auditoría de datos | [outputs/auditoria/AUDITORIA_DATOS.md](outputs/auditoria/AUDITORIA_DATOS.md) |
+| Pronóstico septiembre 2026 (todos los modelos) | `outputs/pronostico/predicciones.csv` |
+| Pronóstico oficial en formato del reporte | `outputs/pronostico/pronostico_oficial.csv` |
+| Métricas walk-forward e hiperparámetros | `outputs/modelado/` |
 
-Se conservaron las rutas de `Data`, `tests` y `outputs`, y el cargador compartido permanece en `src`. El benchmark se trasladó a `tools/benchmark` ajustando únicamente importaciones, registro de rutas e instrucciones; no se cambiaron los modelos ni se repitió la competencia. La carpeta antes llamada `web scrapping` está en `tools/scraping_sbs`, con su contenido original intacto.
+Pestañas del dashboard:
 
-## Reportes utilizados
+1. **Proyección septiembre 2026**: réplica funcional de la página "Clasificaciones e Informes Semestrales" de la SBS.
+   Tiene selector de periodo (proyección o periodos publicados), tipo de entidad, Consultar / Exportar / Búsqueda
+   avanzada y bancos primero. Al hacer clic en una letra se abre el detalle: probabilidades, los 4 modelos, factores
+   SHAP, historial y, para las entidades que figuran en el boletín, sus indicadores como apoyo a la calificación.
+   Solo muestra entidades del reporte semestral.
+2. **Reportes semestrales**: estadísticas históricas (por defecto, bancos).
+3. **Boletines mensuales** (adicional): gráficos de evolución y, debajo, réplica de la hoja 3 "Indicadores Financieros"
+   del Excel del mes elegido (mismas filas, columnas y formato; celda de origen al pasar el cursor).
+4. **Comparativo de modelos**: incluye el desempeño en bancos.
+5. **Interpretabilidad**: SHAP de XGBoost.
 
-El cargador encuentra recursivamente los reportes llamados `marzoAAAA.xls` y `septiembreAAAA.xls`. Actualmente utiliza los **29 reportes semestrales consecutivos**, desde marzo de 2012 hasta marzo de 2026.
+Diseño propio de informe financiero editorial: tema *papel* por defecto (y *nocturno*), titulares serif, cifras en Bahnschrift
+y acento latón. De la referencia SBS solo se conserva la estructura de la tabla de clasificaciones, para comparar con facilidad.
+Cada calificación va en un recuadro: marco verde ▲ si sube y rojo ▼ si baja respecto del periodo anterior.
+Interacción: indicador de pestaña deslizante y entrada en cascada, cifras que cuentan hasta su valor, filas y recuadros
+que aparecen escalonados (los cambios laten en verde/rojo), mira de fila y columna con ficha flotante, botones que se hunden
+con onda, ficha con apertura/cierre animados, avisos al consultar o exportar, gráficos que se transforman al filtrar, cambio
+de tema con barrido circular y atajos de teclado (1–5, ←/→). Los gráficos se construyen al aparecer: barras que crecen
+escalonadas, líneas que se trazan y mapas de calor que se descubren; tablas, títulos de sección, franjas de cifras, filtros y
+el cajón de búsqueda avanzada también tienen animación de despliegue. Todo se desactiva si el sistema pide reducir el movimiento
+(`sbs_clasificaciones/dashboard/interaccion.js`).
+Enlaces directos: `index.html#modelos`, `?tema=claro|oscuro`, `?periodo=AAAA-MM` (pestaña 1), `?abrir=ENTIDAD|CLASIFICADORA`,
+`?hasta=AAAA-MM#boletines`.
 
-El código comprueba:
-
-- continuidad de los periodos semestrales;
-- estructura y agencias requeridas en cada archivo;
-- duplicados por periodo y entidad;
-- categorías de rating desconocidas;
-- normalización conservadora de nombres para mayúsculas, tildes y puntuación.
-
-La categoría histórica `D-` se reconoce. El modelo codifica las notas ordinarias de A+ a E con rangos de 0 a 12. `RET` y las celdas vacías no se convierten en notas ordinarias.
-
-## Organización de `Data`
-
-```text
-Data/
-├── BM-00101_Boletin_Informativo_Mensual/
-│   ├── 2015/  # septiembre a diciembre
-│   ├── ...
-│   └── 2026/  # enero a mayo
-└── reportes_semestrales/
-    ├── 2012/
-    │   ├── marzo2012.xls
-    │   └── septiembre2012.xls
-    ├── ...
-    └── 2026/
-        └── marzo2026.xls
-```
-
-`Data/` conserva los 29 reportes semestrales y los 129 boletines bancarios mensuales originales, organizados por año. Por petición del usuario, se añaden directamente en su raíz `reporte semestral 2026.xlsx` y `reporte semestral 2026.json`. Ninguno es una fuente de entrenamiento: los lectores solo buscan dentro de las dos carpetas de originales. Los derivados de la competencia siguen exclusivamente en `outputs/competencia_historica/`.
-
-## Código fuente
-
-- `src/prepare_sbs_history.py`: carga y valida los 29 reportes; no predice ni genera resultados.
-- `src/predict_september2026.py`: reconstruye variables, verifica el CSV auxiliar, reentrena XGBoost con los parámetros congelados y genera las notas de septiembre.
-- `src/export_semestral.mjs`: presenta el resultado en Excel y produce vistas de verificación con `@oai/artifact-tool`.
-- `tools/benchmark/benchmark_data.py`: extrae diez indicadores comunes de los boletines y construye variables históricas con cortes temporales.
-- `tools/benchmark/benchmark_models.py`: Ordered Logit regularizado, XGBoost y MLP de tres semillas.
-- `tools/benchmark/run_historical_benchmark.py`: ajusta, evalúa y documenta la competencia histórica junto con persistencia.
-- `docs/protocolo_competencia.md`: protocolo fijado antes de los resultados.
-- `tests/test_historical_benchmark.py`: controles de matemáticas, métricas, correspondencias y exclusión temporal.
-
-## Ejecución
+## Uso
 
 ```bash
 pip install -r requirements.txt
-python src/prepare_sbs_history.py
+
+python -m sbs_clasificaciones todo           # pipeline completo (~15 min)
+
+# o paso a paso
+python -m sbs_clasificaciones consolidar     # Data/ -> outputs/intermedios/
+python -m sbs_clasificaciones auditoria      # -> outputs/auditoria/
+python -m sbs_clasificaciones variables      # dataset de modelado con corte temporal
+python -m sbs_clasificaciones evaluar        # ajuste + walk-forward de los 4 modelos -> outputs/modelado/
+python -m sbs_clasificaciones pronosticar    # septiembre 2026 + SHAP -> outputs/pronostico/
+python -m sbs_clasificaciones informe        # -> outputs/RESULTADOS.md
+python -m sbs_clasificaciones dashboard      # -> outputs/dashboard/index.html
+
+python -m unittest discover -s tests -t .    # pruebas
 ```
 
-El programa informa cuántos reportes, entidades y clasificaciones logró cargar y termina con el mensaje `No se ejecuto ninguna prediccion.` No escribe archivos derivados.
+## Metodología
 
-Para utilizar el historial desde el futuro código del modelo:
+- **Unidad**: cada par (entidad, clasificadora) vigente en el reporte previo.
+- **Objetivo**: dirección del movimiento entre el reporte previo y el objetivo (baja / mantiene / sube). La categoría
+  proyectada es la previa desplazada un escalón en esa dirección. Con un 94% de persistencia, este planteamiento
+  obliga a los modelos a aprender cuándo cambia una calificación, en vez de copiar la anterior.
+- **Corte de información**: para el periodo P se usan el reporte semestral P − 6 meses y el boletín P − 4 meses.
+  Para septiembre 2026 son marzo 2026 y mayo 2026. La misma regla se aplica a cada periodo histórico
+  (`periodos.ventana_informacion`), y una prueba verifica que alterar datos futuros no cambia las variables.
+- **Validación walk-forward**: hiperparámetros elegidos en 2015-03…2017-09 y evaluación en 2018-03…2026-03
+  (17 reportes) con hiperparámetros fijos. Los preprocesadores se ajustan dentro de cada partición.
+- **Criterio**: F1 macro del movimiento, con IC 95% por bootstrap de reportes. También se reportan la detección de
+  cambios, las falsas alarmas, la exactitud de categoría y los baselines de persistencia y momentum.
+- **Modelos**:
+  - XGBoost multiclase (principal).
+  - Regresión logística ordinal con L2, implementación propia en `modelos/ordinal.py`.
+  - Random Forest.
+  - HistGradientBoosting.
 
-```python
-from prepare_sbs_history import load_all_semester_reports
+  La justificación de cada uno está en `modelos/catalogo.py` y en la pestaña 5.
 
-history = load_all_semester_reports()
-datos_por_entidad = history.wide
-datos_por_agencia = history.long
-control_de_calidad = history.quality
+## Arquitectura
+
+```
+config/
+  proyecto.yaml            rutas, periodo objetivo, regla de corte, escala, hojas a extraer
+  alias_entidades.csv      grafías de los boletines -> nombre canónico del reporte semestral
+sbs_clasificaciones/
+  __main__.py              CLI
+  config.py · periodos.py · texto.py · entidades.py
+  fuentes/                 formato real por bytes, parser HTML semestral, parser de boletines por título de hoja
+  consolidacion.py         ETL: Data/ -> tablas largas (parquet)
+  auditoria/               inventario, perfiles semestral/boletín, relaciones, informe
+  variables/               historial de calificaciones, variables financieras, ensamblado del dataset
+  modelos/                 catálogo de los 4 modelos y regresión ordinal propia
+  evaluacion/              walk-forward, búsqueda de hiperparámetros, métricas, experimento y selección
+  pronostico.py            reentrenamiento final y pronóstico del periodo objetivo
+  interpretabilidad.py     SHAP exacto de XGBoost (global, dependencias, explicaciones locales)
+  informe_resultados.py    outputs/RESULTADOS.md
+  dashboard/               datos.py (payload), nucleo.js + una pestaña por archivo, estilos.css, plantilla.html
+tests/                     parsers, periodos, ausencia de fuga temporal, modelo ordinal, métricas
 ```
 
-## Competencia histórica
+### Principios
 
-Preparación de un entorno local en Windows y ejecución:
+- **`Data/` es de solo lectura**: todo lo derivado se escribe en `outputs/`.
+- **No se confía en extensiones ni en números de hoja**: el formato se detecta por bytes y las hojas del boletín se
+  ubican por su título interno.
+- **Identidad de entidades explícita**: la auditoría falla de forma visible ante nombres sin mapear o colisiones.
+- **Las predicciones no se corrigen** hacia la calificación previa.
 
-```powershell
-python -m venv .venv-benchmark
-.\.venv-benchmark\Scripts\python.exe -m pip install -r requirements-benchmark.txt
-.\.venv-benchmark\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv-benchmark\Scripts\python.exe tools/benchmark/run_historical_benchmark.py
-```
+## Hallazgos de la auditoría que condicionan el diseño
 
-Cada ejecución crea una carpeta nueva, nunca sobrescribe los XLS. Entrega `RESULTADOS.md`, métricas, predicciones históricas, parámetros seleccionados, advertencias, versiones y huellas de las fuentes en JSON.
-
-- Validación para seleccionar parámetros: cinco cortes de marzo 2022 a marzo 2024.
-- Prueba final: septiembre 2024, marzo 2025, septiembre 2025 y marzo 2026.
-- Parámetros congelados antes de la prueba; cada corte se entrena con el historial anterior.
-- Todas las entidades compiten con historial; los bancos vinculables compiten además con boletines. Un tercer brazo usa esos mismos bancos sin indicadores para medir su aporte.
-- Criterio principal: nota exacta. También se muestran cambios, rebajas, error ordinal, probabilidades y resultados específicos de septiembre.
-- Ordered Logit es acumulativo con penalización L2 y efectos categóricos; no se presenta como implementación completa del modelo multivariado jerárquico del artículo.
-
-### Límite de disponibilidad histórica
-
-Para septiembre se utilizan boletines como máximo de mayo; para marzo, de noviembre. Se supone disponibilidad dos fines de mes después del período y se respeta cualquier fecha de actualización explícita posterior. Las versiones originales no están disponibles para todos los archivos: el backtest es conservador, pero no una reconstrucción point-in-time certificada.
-
-El pronóstico de septiembre 2026 tiene un punto de entrada independiente, descrito a continuación. El dashboard HTML y SHAP no forman parte de esta entrega.
-
-## Pronóstico de septiembre de 2026
-
-En el entorno local existente:
-
-```powershell
-.\.venv-benchmark\Scripts\python.exe src/predict_september2026.py
-```
-
-Para instalar las dependencias en otro entorno, usar `requirements-prediction.txt`. La exportación Excel requiere además Node y `@oai/artifact-tool`: el script detecta el runtime incluido en esta instalación de Codex. En otro equipo, indicar `SBS_NODE` (ejecutable) y `SBS_NODE_MODULES` (directorio de paquetes que contiene `@oai/artifact-tool`). No descarga ni instala dependencias automáticamente. `--json-only` permite ejecutar el modelo sin el exportador Excel. `--replace` permite regenerar los entregables de `Data`; las ejecuciones anteriores permanecen en `outputs`.
-
-- Lee los 29 reportes y 129 boletines. Usa diez indicadores comunes de la hoja 3, sus rezagos y variabilidad; no todas las hojas del boletín.
-- En esta base, 119 boletines aportan a las variables históricas o de septiembre. Diez se leen y conservan en el JSON, pero sus actualizaciones son posteriores al origen donde habrían servido y quedan fuera de las ventanas elegibles. `financial_source_usage` documenta cada exclusión. El encabezado histórico `B. Cencosud` no se vincula automáticamente a otra entidad.
-- El modelo global usa objetivos desde septiembre de 2012; marzo de 2012 aporta antecedentes. La variante financiera usa casos vinculables desde marzo de 2016. Ambos se reentrenan hasta marzo de 2026, incluidos los anteriores cortes de prueba.
-- Aplica XGBoost con boletines a los bancos vinculables y XGBoost histórico a las demás filas. Conserva también la predicción global histórica de referencia. **Esta política combinada no fue evaluada como un único sistema y no hereda automáticamente el 90,63 % del benchmark global.**
-- Mantiene el horizonte del benchmark: corte informativo anterior al 1 de agosto de 2026 y boletines como máximo de mayo. Las fechas de disponibilidad son supuestas salvo actualizaciones explícitas.
-- Pronostica solo las relaciones entidad–clasificadora con nota ordinaria en marzo de 2026. No anticipa nuevas entidades, retiros o altas de cobertura. `RET` y vacíos se conservan como antecedentes, con pronóstico nulo.
-- Las probabilidades son del modelo sin calibración; no son exactitud garantizada. La escasa detección de cambios en el benchmark sigue siendo una limitación importante.
-
-El Excel contiene la matriz por entidad y agencia, el detalle de notas/probabilidades y la metodología. El JSON tiene `schema_version`, metadatos, escala, agencias, `history` (observado), `forecast` (estimado), `monthly` (indicadores) y procedencia. Conserva identificadores estables por entidad y campos de periodo/tipo/agencia para el futuro dashboard. `kind` y `status` impiden confundir observaciones con predicciones; valores ausentes se escriben como `null`, nunca `NaN`.
-
-`dataset_SBS_completo.csv`, si está presente, se coteja con los datos reconstruidos. Es una exportación derivada: no se concatena como si aportara observaciones independientes. Ante discrepancias, el proceso se detiene para revisión.
-
-En `outputs/prediccion_septiembre2026/<ejecución>/` quedan los modelos `.ubj`, los transformadores, las clases/variables, los datos de entrenamiento e inferencia, las huellas de los originales, el entorno y los controles de exportación. Los transformadores `.joblib` solo deben cargarse desde ejecuciones propias y confiables.
-
-## Primera ejecución
-
-[Resultados completos](outputs/competencia_historica/20260908T043556Z/RESULTADOS.md).
-
-XGBoost obtuvo 503/555 aciertos globales frente a 500/555 de persistencia. En bancos con boletines, persistencia obtuvo 143/149 y Ordered Logit y XGBoost 142/149. La ventaja global de XGBoost es pequeña y su intervalo descriptivo incluye cero; no prueba superioridad estable. Los ajustes MLP registraron límites de convergencia y sus resultados son provisionales bajo el presupuesto fijado. No se alteraron los hiperparámetros tras ver la prueba.
+- Los reportes semestrales de 2012-03 a 2026-03 (29) son HTML; los boletines BM-00101 de 2015-09 a 2026-05 (129)
+  son xlsx y BIFF.
+- La SBS exporta la historia con el **nombre y tipo vigentes** de cada entidad (p.ej. ALFIN BANCO desde 2012).
+- **Class y Asociados** deja de calificar tras 2022-09, y Moody's Local absorbe 30 de sus entidades en 2023-03.
+- El boletín cubre **solo la banca múltiple**: 42 de los 150 pares a pronosticar tienen variables financieras.
+- El Ratio de Capital Global se publica con 1 o 2 meses de rezago; la fecha real se guarda como `periodo_dato`.

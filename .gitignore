@@ -1,41 +1,9 @@
-# Python compiled files
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-
-# Virtual Environments
-venv/
+*.py[cod]
+.pytest_cache/
 .venv/
-.venv-benchmark/
-env/
 
-# IDE / Editor configuration
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.swp
-
-# OS generated files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-.DS_Store
-
-# Temporary / Log files
-*.log
-
-# Sesiones locales del scraper; no publicar cookies
-**/sbs_cookies.json
-
-# Runtime de exportación Excel: unión local, no datos ni dependencias versionadas
-node_modules/
-
-# Copias de descarga: los originales de trabajo ya están en Data/
-tools/scraping_sbs/descargas_sbs/BM-00101_Boletin_Informativo_Mensual/
+# Regenerables con `python -m sbs_clasificaciones todo`
+outputs/intermedios/
+outputs/pronostico/modelos/
+outputs/*.log

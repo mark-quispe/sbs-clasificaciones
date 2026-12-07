@@ -1,0 +1,76 @@
+﻿entidad,entidad_original,desde,hasta,meses,hojas
+ALFIN BANCO,B. Azteca Perú,2015-09,2021-10,74,indicadores
+ALFIN BANCO,Banco Azteca Perú,2015-09,2021-10,74,"balance, resultados"
+ALFIN BANCO,Alfin Banco* 1/,2021-11,2021-11,1,resultados
+ALFIN BANCO,Alfin Banco* 2/,2021-11,2021-11,1,balance
+ALFIN BANCO,Alfin Banco*** 1/,2021-11,2021-11,1,indicadores
+ALFIN BANCO,Alfin Banco,2021-12,2026-05,54,"balance, indicadores, resultados"
+BANBIF,B. Interamericano de Finanzas,2015-09,2026-05,129,indicadores
+BANBIF,Banco Interamericano de Finanzas,2015-09,2026-05,129,"balance, resultados"
+BANCO BCI,B. BCI Perú***,2022-07,2022-09,3,indicadores
+BANCO BCI,Banco BCI Perú*,2022-07,2022-09,3,"balance, resultados"
+BANCO BCI,B. BCI Perú,2022-10,2026-05,44,indicadores
+BANCO BCI,Banco BCI Perú,2022-10,2026-05,44,"balance, resultados"
+BANCO DE CREDITO,B. De Crédito del Perú (con sucursales en el exterior),2015-09,2026-05,129,indicadores
+BANCO DE CREDITO,Banco de Crédito con Sucursales en el Exterior,2015-09,2026-05,129,"balance, resultados"
+BANCO DE CREDITO,Banco de Crédito del Perú,2018-10,2018-10,1,balance
+BANCO FALABELLA,B. Falabella Perú,2015-09,2026-05,129,indicadores
+BANCO FALABELLA,Banco Falabella Perú,2015-09,2026-05,129,"balance, resultados"
+BANCO GNB,B. GNB HSBC Bank Perú,2015-09,2026-05,128,indicadores
+BANCO GNB,Banco GNB,2015-09,2026-05,128,"balance, resultados"
+BANCO GNB,B. GNB** HSBC Bank Perú,2017-12,2017-12,1,indicadores
+BANCO GNB,Banco GNB*,2017-12,2017-12,1,"balance, resultados"
+BANCO PICHINCHA,B. Financiero,2015-09,2018-11,38,indicadores
+BANCO PICHINCHA,Banco Financiero,2015-09,2018-11,38,"balance, resultados"
+BANCO PICHINCHA,B. Pichincha**,2018-08,2018-08,1,indicadores
+BANCO PICHINCHA,Banco Pichincha*,2018-08,2018-08,1,"balance, resultados"
+BANCO PICHINCHA,B. Pichincha,2018-12,2026-05,90,indicadores
+BANCO PICHINCHA,Banco Pichincha,2018-12,2026-05,90,"balance, resultados"
+BANCO RIPLEY,B. Ripley,2015-09,2026-05,129,indicadores
+BANCO RIPLEY,Banco Ripley,2015-09,2026-05,129,"balance, resultados"
+BANCOM,B. De Comercio,2015-09,2023-07,95,indicadores
+BANCOM,Banco de Comercio,2015-09,2026-05,124,"balance, resultados"
+BANCOM,BANCOM,2023-08,2026-05,34,"balance, indicadores, resultados"
+BANK OF CHINA (PERU),Bank of China*,2020-07,2020-07,1,"balance, resultados"
+BANK OF CHINA (PERU),Bank of China***,2020-07,2020-07,1,indicadores
+BANK OF CHINA (PERU),B. China Perú,2020-08,2024-06,47,indicadores
+BANK OF CHINA (PERU),Banco de China Perú,2020-08,2020-08,1,"balance, resultados"
+BANK OF CHINA (PERU),Bank of China,2020-09,2026-05,69,"balance, indicadores, resultados"
+BBVA,B. Continental,2015-09,2019-05,45,indicadores
+BBVA,Banco Continental,2015-09,2019-05,45,"balance, resultados"
+BBVA,B. BBVA Perú*,2019-06,2019-06,1,indicadores
+BBVA,Banco BBVA Perú*,2019-06,2019-06,1,"balance, resultados"
+BBVA,B. BBVA Perú,2019-07,2026-05,83,indicadores
+BBVA,Banco BBVA Perú,2019-07,2026-05,83,"balance, resultados"
+BN. SANTANDER CONS.,Santander Consumer Bank,2025-06,2026-05,12,"balance, indicadores, resultados"
+BN. SANTANDER CONS.,Santander Consumer Bank*,2025-06,2026-05,11,"balance, resultados"
+CITIBANK DEL PERU,Citibank,2015-09,2026-05,126,"balance, indicadores, resultados"
+CITIBANK DEL PERU,Citibank***,2023-08,2023-10,3,"balance, indicadores, resultados"
+COMPARTAMOS BANCO,Compartamos Banco,2025-01,2026-05,17,"balance, indicadores, resultados"
+COMPARTAMOS BANCO,Compartamos Banco*,2025-01,2025-05,5,"balance, resultados"
+COMPARTAMOS BANCO,Compartamos Banco***,2025-01,2025-04,3,indicadores
+CRAC CENCOSUD SCOTIA,B. Cencosud,2015-09,2019-02,42,indicadores
+CRAC CENCOSUD SCOTIA,Banco Cencosud,2015-09,2019-02,42,"balance, resultados"
+DEUTSCHE BANK PERU,Deutsche Bank Perù,2015-09,2016-06,10,balance
+DEUTSCHE BANK PERU,Deutsche Bank Perú,2015-09,2016-06,10,"indicadores, resultados"
+ICBC PERU BANK S.A.,B. ICBC,2015-09,2026-05,129,indicadores
+ICBC PERU BANK S.A.,Banco ICBC,2015-09,2026-05,129,"balance, resultados"
+INTERBANK,Interbank (con sucursales en el exterior),2015-09,2020-12,64,indicadores
+INTERBANK,Interbank Perú con Sucursales en el Exterior,2015-09,2020-12,64,"balance, resultados"
+INTERBANK,Interbank,2021-01,2026-05,65,"balance, indicadores, resultados"
+INTERBANK,Interbank***,2021-01,2021-01,1,indicadores
+MIBANCO,Mibanco,2015-09,2026-05,129,"balance, indicadores, resultados"
+SANTANDER PERU,B. Santander Perú,2015-09,2026-05,129,indicadores
+SANTANDER PERU,Banco Santander Perú,2015-09,2026-05,129,"balance, resultados"
+SCOTIABANK PERU,Scotiabank Perú (con Sucursales en el Exterior),2015-09,2016-12,16,indicadores
+SCOTIABANK PERU,Scotiabank Perú con Sucursales en el Exterior,2015-09,2016-12,16,"balance, resultados"
+SCOTIABANK PERU,Scotiabank Perú*,2017-01,2017-11,9,"balance, resultados"
+SCOTIABANK PERU,Scotiabank Perú**,2017-01,2017-01,1,indicadores
+SCOTIABANK PERU,Scotiabank Perú,2017-02,2026-05,112,"balance, indicadores, resultados"
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple (con sucursales en el exterior),2015-09,2025-12,124,indicadores
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple Incluye Sucursales en el Exterior,2015-09,2026-05,128,"balance, resultados"
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple Incluye Sucursales en el Exterior*,2017-01,2017-01,1,balance
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple,2018-10,2018-10,1,balance
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple Incluye Sucursales en el Exterior**,2021-01,2021-01,1,balance
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple* Incluye Sucursales en el Exterior,2021-01,2021-01,1,resultados
+__SISTEMA_BANCA_MULTIPLE__,Total Banca Múltiple (con sucursales en el exterior) 1/,2026-01,2026-05,5,indicadores

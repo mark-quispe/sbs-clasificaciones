@@ -1,2 +1,18 @@
-pandas>=2.0.0
-beautifulsoup4>=4.12.0
+# Lectura y consolidación de Data/
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1        # boletines xlsx
+xlrd>=2.0            # boletines BIFF (.XLS antiguos)
+beautifulsoup4>=4.12 # reportes semestrales (HTML con extensión .xls)
+pyyaml>=6.0          # config/proyecto.yaml
+pyarrow>=15          # tablas intermedias en parquet
+
+# Modelado y evaluación
+scikit-learn>=1.6    # Random Forest, HistGradientBoosting, preprocesamiento, métricas
+xgboost>=2.0         # modelo principal y valores SHAP (pred_contribs)
+scipy>=1.11          # optimización del modelo ordinal
+joblib>=1.3          # búsqueda en paralelo y modelos serializados
+
+# Dashboard
+plotly>=5.20         # plotly.js embebido en el HTML
+jinja2>=3.1

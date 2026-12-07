@@ -1,0 +1,24 @@
+﻿variable,etiqueta,libros,desde,hasta,observaciones,completa
+caja_y_bancos_en_me_obligaciones_a_la_vista_me_n_de_veces,Caja y Bancos en ME / Obligaciones a la Vista ME ( N° de veces),129,2015-09,2026-05,2263,True
+caja_y_bancos_mn_obligaciones_a_la_vista_mn_n_de_veces,Caja y Bancos MN / Obligaciones a la Vista MN ( N° de veces ),129,2015-09,2026-05,2263,True
+creditos_atrasados_con_mas_de_90_dias_de_atraso_creditos_directos,Créditos Atrasados con más de 90 días de atraso / Créditos Directos,129,2015-09,2026-05,2241,True
+creditos_atrasados_criterio_sbs_creditos_directos,Créditos Atrasados (criterio SBS)* / Créditos Directos,129,2015-09,2026-05,2263,True
+creditos_atrasados_me_criterio_sbs_creditos_directos_me,Créditos Atrasados ME (criterio SBS)* / Créditos Directos ME,129,2015-09,2026-05,2263,True
+creditos_atrasados_mn_criterio_sbs_creditos_directos_mn,Créditos Atrasados MN (criterio SBS)* / Créditos Directos MN,129,2015-09,2026-05,2263,True
+creditos_directos_personal_s_miles,Créditos Directos / Personal ( S/ Miles ),129,2015-09,2026-05,2263,True
+creditos_refinanciados_y_reestructurados_creditos_directos,Créditos Refinanciados y Reestructurados / Créditos Directos,129,2015-09,2026-05,2263,True
+depositos_numero_de_oficinas_s_miles,Depósitos / Número de Oficinas ( S/ Miles ),129,2015-09,2026-05,2257,True
+gastos_de_administracion_anualizados_activo_productivo_promedio,Gastos de Administración Anualizados / Activo Productivo Promedio,129,2015-09,2026-05,2255,True
+gastos_de_operacion_margen_financiero_total,Gastos de Operación / Margen Financiero Total,129,2015-09,2026-05,2263,True
+ingresos_financieros_anualizados_activo_productivo_promedio,Ingresos Financieros Anualizados / Activo Productivo Promedio,129,2015-09,2026-05,2255,True
+ingresos_financieros_ingresos_totales,Ingresos Financieros / Ingresos Totales,129,2015-09,2026-05,2263,True
+pasivo_total_capital_social_y_reservas_n_de_veces,Pasivo Total / Capital Social y Reservas ( N° de veces ),129,2015-09,2026-05,2263,True
+provisiones_creditos_atrasados,Provisiones / Créditos Atrasados,129,2015-09,2026-05,2263,True
+ratio_de_capital_global,Ratio de Capital Global (al 31/07/2023),129,2015-09,2026-05,2260,True
+ratio_de_liquidez_me_promedio_de_saldos_del_mes,Ratio de Liquidez ME (Promedio de saldos del mes),129,2015-09,2026-05,2263,True
+ratio_de_liquidez_mn_promedio_de_saldos_del_mes,Ratio de Liquidez MN (Promedio de saldos del mes),129,2015-09,2026-05,2263,True
+utilidad_neta_anualizada_activo_promedio,Utilidad Neta Anualizada / Activo Promedio,129,2015-09,2026-05,2255,True
+utilidad_neta_anualizada_patrimonio_promedio,Utilidad Neta Anualizada / Patrimonio Promedio,129,2015-09,2026-05,2255,True
+posicion_global_promedio_patrimonio_efectivo,Posición Global Promedio / Patrimonio Efectivo **,22,2015-10,2017-10,382,False
+cartera_atrasada_ajustada,Cartera Atrasada Ajustada **,5,2026-01,2026-05,100,False
+cartera_de_alto_riesgo_ajustada,Cartera de Alto Riesgo Ajustada ***,5,2026-01,2026-05,100,False

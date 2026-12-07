@@ -1,0 +1,40 @@
+# Configuración central del proyecto.
+# Todas las rutas son relativas a la raíz del repositorio.
+
+rutas:
+  datos_crudos: Data                      # fuente única de información (solo lectura)
+  semestrales: Data/reportes_semestrales
+  boletines: Data/BM-00101_Boletin_Informativo_Mensual
+  salidas: outputs
+  auditoria: outputs/auditoria
+  intermedios: outputs/intermedios
+  alias_entidades: config/alias_entidades.csv
+
+# Periodo que se desea proyectar.
+objetivo:
+  anio: 2026
+  mes: 9                                  # Reporte Semestral de septiembre
+
+# Regla de disponibilidad de información (control de fuga temporal).
+# Para un reporte semestral publicado en el mes P, solo se usan:
+#   - el reporte semestral inmediatamente anterior (P - 6 meses);
+#   - boletines mensuales con fecha de corte <= P - rezago_boletin_meses.
+# El rezago replica la situación real del pronóstico: para septiembre 2026
+# el último boletín disponible en Data/ es mayo 2026 (rezago = 4 meses).
+corte_informacion:
+  rezago_boletin_meses: 4
+
+# Escala de clasificación institucional SBS, de mejor a peor.
+escala:
+  categorias: [A+, A, A-, B+, B, B-, C+, C, C-, D+, D, D-, E]
+  especiales:
+    RET: retirada                         # la clasificadora retiró la calificación
+
+# Hojas del boletín BM-00101 que el ETL extrae. Se identifican por el título
+# interno (prefijo normalizado), nunca por el número de hoja: la numeración
+# cambia entre años (p.ej. "Estructura de Inversiones" desplaza el resto).
+boletin:
+  hojas_extraer:
+    indicadores: indicadores financieros por empresa bancaria
+    balance: balance general por empresa bancaria
+    resultados: estado de ganancias y perdidas por empresa bancaria
