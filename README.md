@@ -1,125 +1,146 @@
-# sbs-clasificaciones
+<br>
+<p align="center">
+  <a href="https://github.com/mark-quispe/sbs-clasificaciones"><img src="docs/logo.svg" alt="SBS clasificaciones" height="250" width="250"/></a>
+</p>
 
-Proyección de las clasificaciones de riesgo del reporte semestral SBS (septiembre 2026).
+<p align="center">
+  Anticipa qué <b>clasificaciones</b> de riesgo de la <b>SBS</b> suben o bajan en el próximo reporte semestral 📈📉
+</p>
 
-Autores: Mark Quispe, Yoshiro Vilchez, Junior Yanac.
+<p align="center">
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/hecho%20con-Python-8A6A24?logo=python&logoColor=white" alt="Hecho con Python"></a>
+  <a href="sbs_clasificaciones/modelos/catalogo.py"><img src="https://img.shields.io/badge/modelo-XGBoost-8A6A24?logo=scikitlearn&logoColor=white" alt="Modelo XGBoost"></a>
+  <a href="Data/"><img src="https://img.shields.io/badge/datos-SBS%202012%E2%80%932026-8A6A24" alt="Datos SBS 2012–2026"></a>
+  <a href="outputs/RESULTADOS.md"><img src="https://img.shields.io/badge/septiembre%202026-3%20de%206%20cambios-8A6A24" alt="Septiembre 2026: 3 de 6 cambios acertados"></a>
+</p>
 
-El proyecto proyecta las clasificaciones de riesgo institucional del Reporte Semestral de la SBS de
-**septiembre de 2026**. Usa únicamente los archivos de `Data/` y compara XGBoost multiclase contra tres modelos
-alternativos. Los requisitos están en [INSTRUCCIONES.md](INSTRUCCIONES.md).
+<p align="center">
+  <a href="#resultado-principal">Resultados</a> | <a href="outputs/dashboard/index.html">Dashboard</a> | <a href="#reproducirlo">Reproducirlo</a>
+</p>
 
-## Resultados
+<div align="center">
+<table>
+<tbody>
+<td align="center">
+<img width="2000" height="0" alt="" aria-hidden><br>
+<sub>Proyecto de Mark Quispe, Yoshiro Vilchez y Junior Yanac. Los requisitos del trabajo están en <a href="INSTRUCCIONES.md">INSTRUCCIONES.md</a>.</sub><br>
+<img width="2000" height="0" alt="" aria-hidden>
+</td>
+</tbody>
+</table>
+</div>
 
-| Entregable | Ubicación |
-|---|---|
-| Dashboard HTML con 5 pestañas (autocontenido, funciona sin internet) | [outputs/dashboard/index.html](outputs/dashboard/index.html) |
-| Informe de resultados | [outputs/RESULTADOS.md](outputs/RESULTADOS.md) |
-| Auditoría de datos | [outputs/auditoria/AUDITORIA_DATOS.md](outputs/auditoria/AUDITORIA_DATOS.md) |
-| Pronóstico septiembre 2026 (todos los modelos) | `outputs/pronostico/predicciones.csv` |
-| Pronóstico oficial en formato del reporte | `outputs/pronostico/pronostico_oficial.csv` |
-| Métricas walk-forward e hiperparámetros | `outputs/modelado/` |
+Cada semestre la SBS publica las clasificaciones de riesgo que las clasificadoras (Apoyo, Moody's, PCR, JCR, MicroRate) le dan a bancos, cajas, financieras y aseguradoras. Este proyecto proyecta el reporte de **septiembre 2026** usando solo los reportes y boletines anteriores que están en `Data/`, y compara cuatro modelos para ver cuál anticipa mejor los cambios.
 
-Pestañas del dashboard:
+- **Proyección por calificación**: para cada entidad y clasificadora dice si su nota sube, baja o se mantiene, con sus probabilidades.
+- **Dashboard sin internet**: un solo archivo HTML con la proyección, la historia de los reportes, los boletines, el comparativo de modelos y qué variables pesan en cada predicción.
+- **Examen contra el reporte real**: cuando se importa el reporte publicado, el dashboard muestra en qué acertó y en qué no.
 
-1. **Proyección septiembre 2026**: réplica funcional de la página "Clasificaciones e Informes Semestrales" de la SBS.
-   Tiene selector de periodo (proyección o periodos publicados), tipo de entidad, Consultar / Exportar / Búsqueda
-   avanzada y bancos primero. Al hacer clic en una letra se abre el detalle: probabilidades, los 4 modelos, factores
-   SHAP, historial y, para las entidades que figuran en el boletín, sus indicadores como apoyo a la calificación.
-   Solo muestra entidades del reporte semestral.
-2. **Reportes semestrales**: estadísticas históricas (por defecto, bancos).
-3. **Boletines mensuales** (adicional): gráficos de evolución y, debajo, réplica de la hoja 3 "Indicadores Financieros"
-   del Excel del mes elegido (mismas filas, columnas y formato; celda de origen al pasar el cursor).
-4. **Comparativo de modelos**: incluye el desempeño en bancos.
-5. **Interpretabilidad**: SHAP de XGBoost.
+<p align="center">
+  <img src="docs/dashboard.png" width="760" alt="Pestaña de proyección del dashboard: filtros de periodo, tipo de entidad y entidad; resumen de bancos con 50 calificaciones, 2 que suben y 0 que bajan; y la tabla de septiembre 2026 con la nota de cada clasificadora por entidad">
+</p>
 
-Diseño propio de informe financiero editorial: tema *papel* por defecto (y *nocturno*), titulares serif, cifras en Bahnschrift
-y acento latón. De la referencia SBS solo se conserva la estructura de la tabla de clasificaciones, para comparar con facilidad.
-Cada calificación va en un recuadro: marco verde ▲ si sube y rojo ▼ si baja respecto del periodo anterior.
-Interacción: indicador de pestaña deslizante y entrada en cascada, cifras que cuentan hasta su valor, filas y recuadros
-que aparecen escalonados (los cambios laten en verde/rojo), mira de fila y columna con ficha flotante, botones que se hunden
-con onda, ficha con apertura/cierre animados, avisos al consultar o exportar, gráficos que se transforman al filtrar, cambio
-de tema con barrido circular y atajos de teclado (1–5, ←/→). Los gráficos se construyen al aparecer: barras que crecen
-escalonadas, líneas que se trazan y mapas de calor que se descubren; tablas, títulos de sección, franjas de cifras, filtros y
-el cajón de búsqueda avanzada también tienen animación de despliegue. Todo se desactiva si el sistema pide reducir el movimiento
-(`sbs_clasificaciones/dashboard/interaccion.js`).
-Enlaces directos: `index.html#modelos`, `?tema=claro|oscuro`, `?periodo=AAAA-MM` (pestaña 1), `?abrir=ENTIDAD|CLASIFICADORA`,
-`?hasta=AAAA-MM#boletines`.
+## Resultado principal
 
-## Uso
+- **Las notas casi nunca cambian.** Entre un reporte y el siguiente solo cambia el 6 % de las calificaciones. Por eso no sirve medir cuántas notas "acierta" el modelo (repetir la anterior ya acierta el 94 %): se mide el **F1 de cambios**, que solo premia anticipar subidas y bajadas en la dirección correcta.
+- **XGBoost es el modelo elegido.** En 17 reportes de prueba (2018–2026), cada uno proyectado solo con lo que se sabía antes, obtiene un F1 de cambios de 0,189. Los otros tres modelos quedan entre 0,166 y 0,181, una diferencia que no es significativa.
+- **Septiembre 2026: acertó 3 de los 6 cambios reales.** Marcó 5 subidas y 4 bajadas; acertaron las subidas de Banco Falabella (Moody's), CMAC Tacna (JCR) y CMCP Lima (JCR).
+- **Hay un techo.** Con la información de `Data/` es difícil pasar de 1 o 2 aciertos por semestre en promedio: casi todos los cambios ocurren en cajas y financieras, que no tienen boletín mensual. Las pruebas para superarlo están documentadas en el dashboard.
+
+| Modelo | F1 de cambios (2018–2026) | Septiembre 2026 |
+|---|---|---|
+| **XGBoost** (elegido) | **0,189** | **3 de 6** |
+| Random Forest | 0,181 | 1 de 6 |
+| Regresión logística ordinal | 0,174 | 0 de 6 |
+| HistGradientBoosting | 0,166 | 2 de 6 |
+| Repetir la nota anterior | 0,000 | 0 de 6 |
+
+El informe completo está en [outputs/RESULTADOS.md](outputs/RESULTADOS.md).
+
+## Ver el dashboard
+
+Descarga [outputs/dashboard/index.html](outputs/dashboard/index.html) y ábrelo con doble clic: funciona en cualquier navegador y sin internet.
+
+1. **Proyección Septiembre 2026**: la tabla del reporte con la nota proyectada. Haz clic en una nota para ver sus probabilidades, los cuatro modelos y qué variables la empujan.
+2. **Reportes semestrales**: la historia de las clasificaciones desde 2012.
+3. **Boletines mensuales**: los indicadores financieros de los bancos.
+4. **Comparativo de modelos**: las métricas, la regla de decisión y las pruebas de mejora.
+5. **Interpretabilidad**: qué variables pesan más en XGBoost.
+
+> [!TIP]
+> Para compararlo con el resultado real, pulsa **Importar** y elige `septiembre2026.xls`. Aparece la opción **Proyección vs real**, con cada acierto y falsa alarma marcados, y el examen en **Comparativo de modelos**.
+
+## Datos
+
+| Fuente | Qué contiene | Periodo |
+| --- | --- | --- |
+| Reportes semestrales de clasificaciones (`Data/reportes_semestrales/`) | La nota de cada clasificadora para cada entidad | 29 reportes, marzo 2012 a marzo 2026 |
+| Boletín Informativo Mensual BM-00101 (`Data/BM-00101_Boletin_Informativo_Mensual/`) | Balance, resultados e indicadores de la banca múltiple | 129 boletines, septiembre 2015 a mayo 2026 |
+| Reporte real de septiembre 2026 (`septiembre2026.xls`) | Solo para calificar la proyección, nunca para entrenar | Septiembre 2026 |
+
+> [!NOTE]
+> El boletín solo cubre bancos: 42 de las 150 calificaciones a proyectar tienen datos financieros, el resto solo tiene su historial de notas. En septiembre 2026 la SBS dejó de incluir las cooperativas en el reporte, así que esas calificaciones no se pueden comparar.
+
+## Cómo se hizo
+
+1. **Unidad.** Cada par entidad y clasificadora vigente en el reporte anterior. El modelo predice si su nota baja, se mantiene o sube un escalón.
+2. **Sin mirar el futuro.** Para proyectar un reporte solo se usa el semestral de seis meses antes y el boletín de cuatro meses antes (para septiembre 2026: marzo y mayo 2026). Una prueba automática verifica que cambiar datos posteriores no altera nada.
+3. **Validación como en la vida real.** Los modelos se ajustan con 2015–2017 y se evalúan en los 17 reportes de 2018 a 2026, cada uno entrenado solo con lo anterior.
+4. **Cuatro modelos.** XGBoost (principal), regresión logística ordinal, Random Forest y HistGradientBoosting. Se elige XGBoost salvo que otro sea claramente mejor.
+5. **Regla de decisión.** Cuántas subidas y bajadas marcar sale del ritmo de los últimos 8 reportes publicados; cuáles, de las que el modelo ve más claras. Sin esta regla los modelos casi solo marcaban bajadas.
+6. **Nada de copiar la nota anterior.** Las predicciones no se corrigen hacia la calificación previa.
+
+## Reproducirlo
+
+> [!TIP]
+> Pídeselo a Claude:
+>
+> ```text
+> Clona mark-quispe/sbs-clasificaciones de GitHub, instala lo que pide requirements.txt y corre el pipeline completo con python -m sbs_clasificaciones todo.
+> ```
+
+A mano (probado con Python 3.11):
 
 ```bash
 pip install -r requirements.txt
-
-python -m sbs_clasificaciones todo           # pipeline completo (~15 min)
-
-# o paso a paso
-python -m sbs_clasificaciones consolidar     # Data/ -> outputs/intermedios/
-python -m sbs_clasificaciones auditoria      # -> outputs/auditoria/
-python -m sbs_clasificaciones variables      # dataset de modelado con corte temporal
-python -m sbs_clasificaciones evaluar        # ajuste + walk-forward de los 4 modelos -> outputs/modelado/
-python -m sbs_clasificaciones pronosticar    # septiembre 2026 + SHAP -> outputs/pronostico/
-python -m sbs_clasificaciones informe        # -> outputs/RESULTADOS.md
-python -m sbs_clasificaciones dashboard      # -> outputs/dashboard/index.html
-
-python -m unittest discover -s tests -t .    # pruebas
+python -m sbs_clasificaciones todo        # todo el proceso, unos 15 minutos
 ```
 
-## Metodología
+O paso a paso:
 
-- **Unidad**: cada par (entidad, clasificadora) vigente en el reporte previo.
-- **Objetivo**: dirección del movimiento entre el reporte previo y el objetivo (baja / mantiene / sube). La categoría
-  proyectada es la previa desplazada un escalón en esa dirección. Con un 94% de persistencia, este planteamiento
-  obliga a los modelos a aprender cuándo cambia una calificación, en vez de copiar la anterior.
-- **Corte de información**: para el periodo P se usan el reporte semestral P − 6 meses y el boletín P − 4 meses.
-  Para septiembre 2026 son marzo 2026 y mayo 2026. La misma regla se aplica a cada periodo histórico
-  (`periodos.ventana_informacion`), y una prueba verifica que alterar datos futuros no cambia las variables.
-- **Validación walk-forward**: hiperparámetros elegidos en 2015-03…2017-09 y evaluación en 2018-03…2026-03
-  (17 reportes) con hiperparámetros fijos. Los preprocesadores se ajustan dentro de cada partición.
-- **Criterio**: F1 macro del movimiento, con IC 95% por bootstrap de reportes. También se reportan la detección de
-  cambios, las falsas alarmas, la exactitud de categoría y los baselines de persistencia y momentum.
-- **Modelos**:
-  - XGBoost multiclase (principal).
-  - Regresión logística ordinal con L2, implementación propia en `modelos/ordinal.py`.
-  - Random Forest.
-  - HistGradientBoosting.
+```bash
+python -m sbs_clasificaciones consolidar   # lee Data/ y arma las tablas
+python -m sbs_clasificaciones auditoria    # revisa los datos -> outputs/auditoria/
+python -m sbs_clasificaciones variables    # arma el dataset de modelado
+python -m sbs_clasificaciones evaluar      # entrena y valida los 4 modelos -> outputs/modelado/
+python -m sbs_clasificaciones pronosticar  # proyecta septiembre 2026 -> outputs/pronostico/
+python -m sbs_clasificaciones examen       # califica contra septiembre2026.xls -> outputs/examen/
+python -m sbs_clasificaciones informe      # -> outputs/RESULTADOS.md
+python -m sbs_clasificaciones dashboard    # -> outputs/dashboard/index.html
 
-  La justificación de cada uno está en `modelos/catalogo.py` y en la pestaña 5.
-
-## Arquitectura
-
-```
-config/
-  proyecto.yaml            rutas, periodo objetivo, regla de corte, escala, hojas a extraer
-  alias_entidades.csv      grafías de los boletines -> nombre canónico del reporte semestral
-sbs_clasificaciones/
-  __main__.py              CLI
-  config.py · periodos.py · texto.py · entidades.py
-  fuentes/                 formato real por bytes, parser HTML semestral, parser de boletines por título de hoja
-  consolidacion.py         ETL: Data/ -> tablas largas (parquet)
-  auditoria/               inventario, perfiles semestral/boletín, relaciones, informe
-  variables/               historial de calificaciones, variables financieras, ensamblado del dataset
-  modelos/                 catálogo de los 4 modelos y regresión ordinal propia
-  evaluacion/              walk-forward, búsqueda de hiperparámetros, métricas, experimento y selección
-  pronostico.py            reentrenamiento final y pronóstico del periodo objetivo
-  interpretabilidad.py     SHAP exacto de XGBoost (global, dependencias, explicaciones locales)
-  informe_resultados.py    outputs/RESULTADOS.md
-  dashboard/               datos.py (payload), nucleo.js + una pestaña por archivo, estilos.css, plantilla.html
-tests/                     parsers, periodos, ausencia de fuga temporal, modelo ordinal, métricas
+python -m unittest discover -s tests -t .  # pruebas
 ```
 
-### Principios
+Se comprueba que funcionó cuando se abre `outputs/dashboard/index.html` y la pestaña 1 muestra la proyección.
 
-- **`Data/` es de solo lectura**: todo lo derivado se escribe en `outputs/`.
-- **No se confía en extensiones ni en números de hoja**: el formato se detecta por bytes y las hojas del boletín se
-  ubican por su título interno.
-- **Identidad de entidades explícita**: la auditoría falla de forma visible ante nombres sin mapear o colisiones.
-- **Las predicciones no se corrigen** hacia la calificación previa.
+## Estructura
 
-## Hallazgos de la auditoría que condicionan el diseño
+```
+Data/                    datos originales de la SBS (solo lectura)
+config/proyecto.yaml     periodo objetivo, rutas, regla de decisión
+sbs_clasificaciones/     el código: lectura de datos, variables, modelos, evaluación, pronóstico y dashboard
+experimentos/            pruebas de mejora que no forman parte del proceso principal
+docs/                    resumen de las pruebas de mejora, logo y capturas
+outputs/                 todo lo que genera el proceso: auditoría, métricas, pronóstico, informe y dashboard
+tests/                   pruebas automáticas
+```
 
-- Los reportes semestrales de 2012-03 a 2026-03 (29) son HTML; los boletines BM-00101 de 2015-09 a 2026-05 (129)
-  son xlsx y BIFF.
-- La SBS exporta la historia con el **nombre y tipo vigentes** de cada entidad (p.ej. ALFIN BANCO desde 2012).
-- **Class y Asociados** deja de calificar tras 2022-09, y Moody's Local absorbe 30 de sus entidades en 2023-03.
-- El boletín cubre **solo la banca múltiple**: 42 de los 150 pares a pronosticar tienen variables financieras.
-- El Ratio de Capital Global se publica con 1 o 2 meses de rezago; la fecha real se guarda como `periodo_dato`.
+## Tecnologías
+
+- <a href="https://www.python.org/"><img src="docs/stack/python.svg" width="14" height="14"/> Python</a>, con <a href="https://pandas.pydata.org/"><img src="docs/stack/pandas.svg" width="14" height="14"/> pandas</a> y <a href="https://numpy.org/"><img src="docs/stack/numpy.svg" width="14" height="14"/> NumPy</a>
+- <a href="https://xgboost.ai/">XGBoost</a> y <a href="https://scikit-learn.org/"><img src="docs/stack/scikitlearn.svg" width="14" height="14"/> scikit-learn</a> para los modelos, con <a href="https://scipy.org/"><img src="docs/stack/scipy.svg" width="14" height="14"/> SciPy</a> para la regresión ordinal
+- <a href="https://plotly.com/python/"><img src="docs/stack/plotly.svg" width="14" height="14"/> Plotly</a> y <a href="https://jinja.palletsprojects.com/"><img src="docs/stack/jinja.svg" width="14" height="14"/> Jinja</a> para el dashboard
+
+## Autores
+
+Mark Quispe, Yoshiro Vilchez y Junior Yanac.
