@@ -2,8 +2,9 @@
 
 Cada modelo se reentrena con todas las filas con objetivo observado (hasta el
 reporte previo al objetivo) usando los hiperparámetros elegidos en el periodo
-de ajuste, y predice los pares vigentes en el reporte previo. Las predicciones
-no se corrigen ni se fuerzan hacia la calificación anterior.
+de ajuste, y predice los pares vigentes en el reporte previo. El movimiento sale de la regla de decisión
+configurada (evaluacion/regla.py: cuota de subidas y bajadas según los últimos reportes publicados). Las
+predicciones no se corrigen ni se fuerzan hacia la calificación anterior.
 
 Salidas en outputs/pronostico/:
   predicciones.csv               una fila por (modelo, entidad, clasificadora)
@@ -24,6 +25,7 @@ import pandas as pd
 
 from . import interpretabilidad
 from .config import Configuracion, cargar_config
+from .evaluacion import regla
 from .evaluacion.experimento import cargar_resultados
 from .evaluacion.metricas import nivel_predicho
 from .modelos.catalogo import MODELOS
@@ -64,6 +66,14 @@ def ejecutar(cfg: Configuracion | None = None) -> pd.DataFrame:
     print(f"Pronóstico {meta['objetivo_final']}: entrenamiento {len(train)} filas "
           f"({train['periodo'].min()} → {train['periodo'].max()}), a pronosticar {len(futuro)} pares")
 
+    cuenta = regla.conteos(df)
+    objetivo = pd.Period(meta["objetivo_final"], freq="M")
+    tasa_s, tasa_b = regla.tasas(cuenta, objetivo, cfg.ventana_cuota)
+    nivel_max = len(categorias) - 1
+    if cfg.regla_decision == "cuota_direccion":
+        print(f"Regla de decisión: cuota por dirección (ventana {cfg.ventana_cuota}): "
+              f"~{tasa_s * len(futuro):.1f} subidas y ~{tasa_b * len(futuro):.1f} bajadas de {len(futuro)} pares")
+
     modelos, filas = {}, []
     for clave, defn in MODELOS.items():
         params = resultados["modelos"][clave]["hiperparametros"]
@@ -74,7 +84,11 @@ def ejecutar(cfg: Configuracion | None = None) -> pd.DataFrame:
             proba = modelo.predict_proba(_x(futuro, meta))
         joblib.dump(modelo, salida / "modelos" / f"{clave}.joblib")
         modelos[clave] = modelo
-        pred = np.argmax(proba, axis=1)
+        proba = limitar_probabilidades(proba, futuro["nivel_previo"].to_numpy(), nivel_max)
+        if cfg.regla_decision == "argmax":
+            pred = np.argmax(proba, axis=1)
+        else:
+            pred = regla.marcar(proba[:, BAJA], proba[:, SUBE], futuro["nivel_previo"], tasa_s, tasa_b, nivel_max)
         nivel = nivel_predicho(futuro["nivel_previo"].to_numpy(), pred)
         bloque = futuro[["entidad", "clasificadora", "tipo_entidad", "segmento", "tiene_boletin",
                          "nivel_previo"]].copy()
@@ -130,21 +144,36 @@ def ejecutar(cfg: Configuracion | None = None) -> pd.DataFrame:
     return pred
 
 
+def limitar_probabilidades(proba: np.ndarray, nivel_previo: np.ndarray, nivel_max: int) -> np.ndarray:
+    """Una A+ no puede subir y una E no puede bajar: esa probabilidad pasa a «mantiene» (misma categoría)."""
+    proba = np.array(proba, dtype=float)
+    tope, piso = nivel_previo == NIVEL_TOPE, nivel_previo == nivel_max
+    proba[tope, MANTIENE] += proba[tope, SUBE]
+    proba[tope, SUBE] = 0.0
+    proba[piso, MANTIENE] += proba[piso, BAJA]
+    proba[piso, BAJA] = 0.0
+    return proba
+
+
 def acotar_escala(pred: pd.DataFrame, categorias: list[str]) -> pd.DataFrame:
     """Límites de la escala: una A+ no puede subir y una E no puede bajar.
 
     Los modelos no conocen el tope y a veces asignan probabilidad a ese movimiento imposible (p. ej. el logit
     ordinal daba «sube» a INTERBANK en A+). Como la categoría resultante sería la misma, esa probabilidad se suma a
-    «mantiene» y el movimiento se recalcula; también el consenso entre modelos. No acerca ninguna predicción
-    factible a la calificación anterior. Es idempotente (se aplica al generar y al cargar).
+    «mantiene»; también se recalcula el consenso entre modelos. El movimiento guardado (decidido por la regla de
+    decisión al generar) se conserva; solo un movimiento imposible pasa a «mantiene». Sin movimiento guardado se usa
+    el más probable. Es idempotente (se aplica al generar y al cargar).
     """
     pred = pred.drop(columns=["modelos_que_predicen_cambio"], errors="ignore").copy()
-    tope, piso = pred["nivel_previo"] == NIVEL_TOPE, pred["nivel_previo"] == len(categorias) - 1
-    pred.loc[tope, "p_mantiene"] += pred.loc[tope, "p_sube"]
-    pred.loc[tope, "p_sube"] = 0.0
-    pred.loc[piso, "p_mantiene"] += pred.loc[piso, "p_baja"]
-    pred.loc[piso, "p_baja"] = 0.0
-    mov = pred[["p_baja", "p_mantiene", "p_sube"]].to_numpy().argmax(axis=1)   # mismo orden que CLASES
+    cols = ["p_baja", "p_mantiene", "p_sube"]
+    nivel_max = len(categorias) - 1
+    pred[cols] = limitar_probabilidades(pred[cols].to_numpy(), pred["nivel_previo"].to_numpy(), nivel_max)
+    if "movimiento_predicho" in pred:
+        mov = pred["movimiento_predicho"].map({v: k for k, v in CLASES.items()}).to_numpy()
+    else:
+        mov = pred[cols].to_numpy().argmax(axis=1)   # mismo orden que CLASES
+    imposible = ((mov == SUBE) & (pred["nivel_previo"] == NIVEL_TOPE)) | ((mov == BAJA) & (pred["nivel_previo"] == nivel_max))
+    mov = np.where(imposible, MANTIENE, mov)
     pred["movimiento_predicho"] = [CLASES[int(c)] for c in mov]
     paso = np.where(mov == SUBE, -1, np.where(mov == BAJA, 1, 0))
     pred["nivel_pronosticado"] = np.clip(pred["nivel_previo"].to_numpy() + paso, 0, len(categorias) - 1)

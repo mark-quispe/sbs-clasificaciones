@@ -82,18 +82,18 @@ def baselines(df: pd.DataFrame, periodos: list[pd.Period]) -> dict[str, pd.DataF
 
 def buscar_hiperparametros(defn: DefinicionModelo, df: pd.DataFrame, meta: dict,
                            periodos: list[pd.Period] = PERIODOS_AJUSTE) -> tuple[dict, pd.DataFrame]:
-    """Búsqueda aleatoria; criterio: F1 macro agregado en los periodos de ajuste (desempate: log-loss)."""
+    """Búsqueda aleatoria; criterio: F1 de cambios agregado en los periodos de ajuste (desempate: log-loss)."""
     candidatos = [{k: (v.item() if hasattr(v, "item") else v) for k, v in c.items()}
                   for c in ParameterSampler(defn.espacio, n_iter=defn.n_busqueda, random_state=SEMILLA)]
 
     def evaluar(i: int, params: dict) -> dict:
         t0 = time.time()
         m = metricas.calcular_df(predecir_walk_forward(defn, params, df, meta, periodos))
-        return {"candidato": i, **params, "f1_macro": m["f1_macro"], "log_loss": m["log_loss"],
+        return {"candidato": i, **params, "f1_cambios": m["f1_cambios"], "f1_macro": m["f1_macro"], "log_loss": m["log_loss"],
                 "exactitud_balanceada": m["exactitud_balanceada"], "segundos": round(time.time() - t0, 1)}
 
     filas = Parallel(n_jobs=N_TRABAJOS)(delayed(evaluar)(i, c) for i, c in enumerate(candidatos))
-    tabla = pd.DataFrame(filas).sort_values(["f1_macro", "log_loss"], ascending=[False, True], ignore_index=True)
+    tabla = pd.DataFrame(filas).sort_values([metricas.CRITERIO, "log_loss"], ascending=[False, True], ignore_index=True)
     mejor = tabla.iloc[0]
     params = {k: mejor[k] for k in candidatos[0]}
     params = {k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in params.items()}

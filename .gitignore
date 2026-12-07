@@ -7,3 +7,7 @@ __pycache__/
 outputs/intermedios/
 outputs/pronostico/modelos/
 outputs/*.log
+
+# Restos locales (no se versionan)
+.taste-skill/
+Data/*.zip

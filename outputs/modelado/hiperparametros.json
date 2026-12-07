@@ -1,19 +1,19 @@
 {
   "xgboost": {
-    "alfa_peso": 0.5,
-    "colsample_bytree": 0.6510359097816094,
-    "gamma": 0.7061795740478944,
-    "learning_rate": 0.14518474717322222,
-    "max_depth": 5,
-    "min_child_weight": 17.52235523214036,
-    "n_estimators": 260,
-    "reg_alpha": 0.004794215823651338,
-    "reg_lambda": 4.387851729333383,
-    "subsample": 0.6200267891965728
+    "alfa_peso": 1.0,
+    "colsample_bytree": 0.7386590084020315,
+    "gamma": 1.3864599774994728,
+    "learning_rate": 0.10159679063460006,
+    "max_depth": 3,
+    "min_child_weight": 4.230871205670588,
+    "n_estimators": 431,
+    "reg_alpha": 0.07959555285292827,
+    "reg_lambda": 3.387516020378639,
+    "subsample": 0.7021709839284891
   },
   "logit_ordinal": {
-    "C": 0.0030592977997449876,
-    "alfa_peso": 0.75
+    "C": 2.9146202024030186,
+    "alfa_peso": 0.5
   },
   "random_forest": {
     "min_samples_leaf": 5,
@@ -23,11 +23,11 @@
   },
   "hist_gradient_boosting": {
     "alfa_peso": 1.0,
-    "l2_regularization": 2.9146202024030186,
-    "learning_rate": 0.07981911828226798,
-    "max_features": 0.7363858661224745,
-    "max_iter": 129,
-    "max_leaf_nodes": 23,
-    "min_samples_leaf": 45
+    "l2_regularization": 3.6533469708715476,
+    "learning_rate": 0.019849173062514793,
+    "max_features": 0.730424224671654,
+    "max_iter": 472,
+    "max_leaf_nodes": 20,
+    "min_samples_leaf": 69
   }
 }

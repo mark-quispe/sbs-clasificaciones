@@ -1,0 +1,395 @@
+{
+  "reporte": "septiembre2026.xls",
+  "pares_proyectados": 150,
+  "comparables": 130,
+  "retiradas": 1,
+  "no_figuran": 19,
+  "pares_nuevos": 3,
+  "cambios_reales": 6,
+  "metricas": [
+    {
+      "modelo": "xgboost",
+      "n": 130,
+      "cambios_reales": 6,
+      "cambios_predichos": 8,
+      "f1_cambios": 0.42857142857142855,
+      "f1_macro": 0.5043114067504312,
+      "exactitud_balanceada": 0.7298387096774194,
+      "exactitud_movimiento": 0.9384615384615385,
+      "f1_baja": 0.0,
+      "f1_mantiene": 0.967479674796748,
+      "f1_sube": 0.5454545454545454,
+      "precision_baja": 0.0,
+      "recall_baja": 0.0,
+      "precision_sube": 0.6,
+      "recall_sube": 0.5,
+      "deteccion_cambios": 0.5,
+      "precision_cambios": 0.375,
+      "falsas_alarmas": 0.04032258064516129,
+      "exactitud_categoria": 0.9384615384615385,
+      "exactitud_categoria_en_cambios": 0.5,
+      "mae_escalones": 0.06153846153846154,
+      "cambios_acertados": 3
+    },
+    {
+      "modelo": "logit_ordinal",
+      "n": 130,
+      "cambios_reales": 6,
+      "cambios_predichos": 8,
+      "f1_cambios": 0.0,
+      "f1_macro": 0.3143631436314363,
+      "exactitud_balanceada": 0.46774193548387094,
+      "exactitud_movimiento": 0.8923076923076924,
+      "f1_baja": 0.0,
+      "f1_mantiene": 0.943089430894309,
+      "f1_sube": 0.0,
+      "precision_baja": 0.0,
+      "recall_baja": 0.0,
+      "precision_sube": 0.0,
+      "recall_sube": 0.0,
+      "deteccion_cambios": 0.0,
+      "precision_cambios": 0.0,
+      "falsas_alarmas": 0.06451612903225806,
+      "exactitud_categoria": 0.8923076923076924,
+      "exactitud_categoria_en_cambios": 0.0,
+      "mae_escalones": 0.1076923076923077,
+      "cambios_acertados": 0
+    },
+    {
+      "modelo": "random_forest",
+      "n": 130,
+      "cambios_reales": 6,
+      "cambios_predichos": 7,
+      "f1_cambios": 0.15384615384615385,
+      "f1_macro": 0.3851551956815115,
+      "exactitud_balanceada": 0.5591397849462366,
+      "exactitud_movimiento": 0.9153846153846154,
+      "f1_baja": 0.0,
+      "f1_mantiene": 0.9554655870445344,
+      "f1_sube": 0.2,
+      "precision_baja": 0.0,
+      "recall_baja": 0.0,
+      "precision_sube": 0.25,
+      "recall_sube": 0.16666666666666666,
+      "deteccion_cambios": 0.16666666666666666,
+      "precision_cambios": 0.14285714285714285,
+      "falsas_alarmas": 0.04838709677419355,
+      "exactitud_categoria": 0.9153846153846154,
+      "exactitud_categoria_en_cambios": 0.16666666666666666,
+      "mae_escalones": 0.08461538461538462,
+      "cambios_acertados": 1
+    },
+    {
+      "modelo": "hist_gradient_boosting",
+      "n": 130,
+      "cambios_reales": 6,
+      "cambios_predichos": 7,
+      "f1_cambios": 0.3076923076923077,
+      "f1_macro": 0.44239970555760033,
+      "exactitud_balanceada": 0.646505376344086,
+      "exactitud_movimiento": 0.9307692307692308,
+      "f1_baja": 0.0,
+      "f1_mantiene": 0.9635627530364372,
+      "f1_sube": 0.36363636363636365,
+      "precision_baja": 0.0,
+      "recall_baja": 0.0,
+      "precision_sube": 0.4,
+      "recall_sube": 0.3333333333333333,
+      "deteccion_cambios": 0.3333333333333333,
+      "precision_cambios": 0.2857142857142857,
+      "falsas_alarmas": 0.04032258064516129,
+      "exactitud_categoria": 0.9307692307692308,
+      "exactitud_categoria_en_cambios": 0.3333333333333333,
+      "mae_escalones": 0.06923076923076923,
+      "cambios_acertados": 2
+    },
+    {
+      "modelo": "persistencia",
+      "n": 130,
+      "cambios_reales": 6,
+      "cambios_predichos": 0,
+      "f1_cambios": 0.0,
+      "f1_macro": 0.32545931758530183,
+      "exactitud_balanceada": 0.5,
+      "exactitud_movimiento": 0.9538461538461539,
+      "f1_baja": 0.0,
+      "f1_mantiene": 0.9763779527559056,
+      "f1_sube": 0.0,
+      "precision_baja": 0.0,
+      "recall_baja": 0.0,
+      "precision_sube": 0.0,
+      "recall_sube": 0.0,
+      "deteccion_cambios": 0.0,
+      "precision_cambios": null,
+      "falsas_alarmas": 0.0,
+      "exactitud_categoria": 0.9538461538461539,
+      "exactitud_categoria_en_cambios": 0.0,
+      "mae_escalones": 0.046153846153846156,
+      "cambios_acertados": 0
+    }
+  ],
+  "detalle_cambios": [
+    {
+      "entidad": "BANCO FALABELLA",
+      "clasificadora": "Moodys Local PE Clasificadora de Riesgo",
+      "tipo_entidad": "Banco",
+      "categoria_previa": "A-",
+      "categoria_real": "A",
+      "movimiento_real": "sube",
+      "prediccion": {
+        "xgboost": "A",
+        "logit_ordinal": "A-",
+        "random_forest": "A",
+        "hist_gradient_boosting": "A"
+      },
+      "p_cambio": {
+        "xgboost": 0.24513423442840576,
+        "logit_ordinal": 0.6605113869820386,
+        "random_forest": 0.526371080116668,
+        "hist_gradient_boosting": 0.3927996698885202
+      }
+    },
+    {
+      "entidad": "CMAC PIURA",
+      "clasificadora": "Microrate",
+      "tipo_entidad": "Caja Municipal de Ahorro y Crédito",
+      "categoria_previa": "B",
+      "categoria_real": "B+",
+      "movimiento_real": "sube",
+      "prediccion": {
+        "xgboost": "B",
+        "logit_ordinal": "B",
+        "random_forest": "B",
+        "hist_gradient_boosting": "B"
+      },
+      "p_cambio": {
+        "xgboost": 0.14349085092544556,
+        "logit_ordinal": 0.18279212158020963,
+        "random_forest": 0.5812755283850446,
+        "hist_gradient_boosting": 0.11660458535901619
+      }
+    },
+    {
+      "entidad": "CMAC TACNA",
+      "clasificadora": "JCR Latino America",
+      "tipo_entidad": "Caja Municipal de Ahorro y Crédito",
+      "categoria_previa": "C",
+      "categoria_real": "C+",
+      "movimiento_real": "sube",
+      "prediccion": {
+        "xgboost": "C+",
+        "logit_ordinal": "C",
+        "random_forest": "C",
+        "hist_gradient_boosting": "C"
+      },
+      "p_cambio": {
+        "xgboost": 0.23000329732894897,
+        "logit_ordinal": 0.23262601684714235,
+        "random_forest": 0.593331003880346,
+        "hist_gradient_boosting": 0.22175719828570473
+      }
+    },
+    {
+      "entidad": "CMAC TACNA",
+      "clasificadora": "Moodys Local PE Clasificadora de Riesgo",
+      "tipo_entidad": "Caja Municipal de Ahorro y Crédito",
+      "categoria_previa": "C",
+      "categoria_real": "C+",
+      "movimiento_real": "sube",
+      "prediccion": {
+        "xgboost": "C",
+        "logit_ordinal": "C",
+        "random_forest": "C",
+        "hist_gradient_boosting": "C"
+      },
+      "p_cambio": {
+        "xgboost": 0.09689617156982422,
+        "logit_ordinal": 0.18756267974427943,
+        "random_forest": 0.6063091983826088,
+        "hist_gradient_boosting": 0.13251616443273484
+      }
+    },
+    {
+      "entidad": "CMCP LIMA",
+      "clasificadora": "JCR Latino America",
+      "tipo_entidad": "Caja Municipal de Ahorro y Crédito",
+      "categoria_previa": "C+",
+      "categoria_real": "B-",
+      "movimiento_real": "sube",
+      "prediccion": {
+        "xgboost": "B-",
+        "logit_ordinal": "C+",
+        "random_forest": "C+",
+        "hist_gradient_boosting": "B-"
+      },
+      "p_cambio": {
+        "xgboost": 0.3625374436378479,
+        "logit_ordinal": 0.20354294696764164,
+        "random_forest": 0.5968167457688085,
+        "hist_gradient_boosting": 0.27973076031046595
+      }
+    },
+    {
+      "entidad": "CMCP LIMA",
+      "clasificadora": "Microrate",
+      "tipo_entidad": "Caja Municipal de Ahorro y Crédito",
+      "categoria_previa": "C+",
+      "categoria_real": "B-",
+      "movimiento_real": "sube",
+      "prediccion": {
+        "xgboost": "C+",
+        "logit_ordinal": "C+",
+        "random_forest": "C+",
+        "hist_gradient_boosting": "C+"
+      },
+      "p_cambio": {
+        "xgboost": 0.2836351990699768,
+        "logit_ordinal": 0.19795894820383797,
+        "random_forest": 0.6016878158254737,
+        "hist_gradient_boosting": 0.18112753457697794
+      }
+    }
+  ],
+  "retiradas_o_salidas": [
+    {
+      "entidad": "BANCOM",
+      "clasificadora": "PCR (Pacific Credit Rating)",
+      "categoria_previa": "B+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "BANK OF CHINA (PERU)",
+      "clasificadora": "PCR (Pacific Credit Rating)",
+      "categoria_previa": "A",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "CENTRAL  SOLIDEZ",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "C-",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "CENTRAL CIDERURAL",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "C",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "CMAC HUANCAYO",
+      "clasificadora": "Moodys Local PE Clasificadora de Riesgo",
+      "categoria_previa": "B+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "CRAC DEL CENTRO",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "D+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "CRAC DEL CENTRO",
+      "clasificadora": "PCR (Pacific Credit Rating)",
+      "categoria_previa": "D",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "EFIDE",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "B",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "FINANCIERA QAPAQ",
+      "clasificadora": "Moodys Local PE Clasificadora de Riesgo",
+      "categoria_previa": "C",
+      "estado": "retirada"
+    },
+    {
+      "entidad": "ICBC PERU BANK S.A.",
+      "clasificadora": "Moodys Local PE Clasificadora de Riesgo",
+      "categoria_previa": "A",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "KORI",
+      "clasificadora": "Microrate",
+      "categoria_previa": "C+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "LOS ANDES COTARUSI",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "B-",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "SAN CRISTOBAL HUAM",
+      "clasificadora": "PCR (Pacific Credit Rating)",
+      "categoria_previa": "C+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "SAN ISIDRO",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "C+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "SAN MARTIN DE PORRES",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "B",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "SAN MIGUEL LTDA",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "C",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "SN CRISTO DE BAGAZÁN",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "B",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "STA ISABEL PERUNORTE",
+      "clasificadora": "Microrate",
+      "categoria_previa": "C",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "STA MA MAGDALENA",
+      "clasificadora": "JCR Latino America",
+      "categoria_previa": "C+",
+      "estado": "no_figura"
+    },
+    {
+      "entidad": "TOTAL SERVICIOS",
+      "clasificadora": "PCR (Pacific Credit Rating)",
+      "categoria_previa": "A-",
+      "estado": "no_figura"
+    }
+  ],
+  "nuevos": [
+    {
+      "tipo_entidad": "Banco",
+      "entidad": "BANCOM",
+      "clasificadora": "Apoyo y Asociados Internacionales",
+      "categoria": "B+"
+    },
+    {
+      "tipo_entidad": "Seguros",
+      "entidad": "Nacional de Seguros",
+      "clasificadora": "JCR Latino America",
+      "categoria": "A-"
+    },
+    {
+      "tipo_entidad": "Seguros",
+      "entidad": "Nacional de Seguros",
+      "clasificadora": "PCR (Pacific Credit Rating)",
+      "categoria": "B"
+    }
+  ]
+}

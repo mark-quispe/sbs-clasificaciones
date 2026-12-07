@@ -13,7 +13,7 @@ from .config import Configuracion, cargar_config
 from .evaluacion.experimento import cargar_resultados
 from .variables import dataset
 
-METRICAS = [("f1_macro", "F1 macro"), ("exactitud_balanceada", "Exactitud balanceada"),
+METRICAS = [("f1_cambios", "F1 de cambios"), ("f1_macro", "F1 macro"), ("exactitud_balanceada", "Exactitud balanceada"),
             ("deteccion_cambios", "Detección de cambios"), ("precision_cambios", "Precisión en cambios"),
             ("falsas_alarmas", "Falsas alarmas"), ("exactitud_categoria", "Exactitud de categoría"),
             ("mae_escalones", "MAE (escalones)"), ("log_loss", "Log-loss")]
@@ -21,6 +21,37 @@ METRICAS = [("f1_macro", "F1 macro"), ("exactitud_balanceada", "Exactitud balanc
 
 def _f(v, d=3):
     return "—" if v is None or pd.isna(v) else f"{v:.{d}f}"
+
+
+def _reglas(res: dict, nombres: dict) -> list[str]:
+    """Regla vigente frente a la anterior, por modelo."""
+    rd = res.get("regla_decision")
+    if not rd:
+        return []
+    filas = []
+    for x in rd["por_modelo"]:
+        for etq, v in (("Cuota por dirección", x["vigente"]), ("Anterior (supera a mantener)", x["argmax"])):
+            filas.append({"Modelo": nombres[x["modelo"]], "Regla": etq, "F1 de cambios": _f(v["f1_cambios"]),
+                          "Aciertos / marcados": f"{v['aciertos']} / {v['cambios_predichos']}",
+                          "F1 2018–2021": _f(v["f1_cambios_2018_2021"]), "F1 2022–2026": _f(v["f1_cambios_2022_2026"]),
+                          "Exactitud de categoría": _f(v["exactitud_categoria"])})
+    return ["\nRegla de decisión vigente frente a la anterior:\n", tabla_md(pd.DataFrame(filas))]
+
+
+def _examen(cfg: Configuracion, nombres: dict) -> list[str]:
+    """Sección del examen final (proyección vs reporte real), si ya se corrió `examen`."""
+    from .evaluacion import examen
+    ex = examen.cargar(cfg)
+    if not ex:
+        return []
+    tabla = pd.DataFrame([{"Modelo": nombres.get(m["modelo"], m["modelo"]), "F1 de cambios": _f(m["f1_cambios"]),
+                           "Cambios marcados": m["cambios_predichos"], "Acertados": f"{m['cambios_acertados']} de {m['cambios_reales']}",
+                           "Exactitud de categoría": _f(m["exactitud_categoria"])} for m in ex["metricas"]])
+    return [f"\n### Examen frente al reporte real ({ex['reporte']})\n",
+            f"El reporte real se publicó después de la proyección y no se usó para entrenar ni elegir. Cuentan "
+            f"{ex['comparables']} pares comparables con {ex['cambios_reales']} cambios reales; no cuentan {ex['retiradas']} "
+            f"retiros y {ex['no_figuran']} pares que ya no figuran.\n", tabla_md(tabla),
+            "\nLímite de acierto y variantes probadas: `docs/pruebas_mejora.json` (scripts en `experimentos/`)."]
 
 
 def ejecutar(cfg: Configuracion | None = None) -> Path:
@@ -35,9 +66,9 @@ def ejecutar(cfg: Configuracion | None = None) -> Path:
 
     tabla = pd.DataFrame([{"Modelo": nombres[m] + (" ★" if m == sel else ""),
                            **{t: _f(resumen.loc[m, k]) for k, t in METRICAS},
-                           "IC 95% F1 macro": f"{_f(resumen.loc[m, 'f1_macro_ic_inf'])} – {_f(resumen.loc[m, 'f1_macro_ic_sup'])}"}
+                           "IC 95% F1 de cambios": f"{_f(resumen.loc[m, 'f1_cambios_ic_inf'])} – {_f(resumen.loc[m, 'f1_cambios_ic_sup'])}"}
                           for m in resumen.index])
-    dif = pd.DataFrame([{"Comparación": f"XGBoost − {nombres[k]}", "Diferencia F1 macro": _f(d["diferencia"]),
+    dif = pd.DataFrame([{"Comparación": f"XGBoost − {nombres[k]}", "Diferencia F1 de cambios": _f(d["diferencia"]),
                          "IC 95%": f"{_f(d['ic_inf'])} a {_f(d['ic_sup'])}", "P(XGBoost mejor)": f"{d['prob_a_mejor']:.0%}"}
                         for k, d in res["seleccion"]["diferencias_vs_xgboost"].items()])
     hiper = pd.DataFrame([{"Modelo": nombres[k], "Hiperparámetros": ", ".join(
@@ -76,8 +107,14 @@ def ejecutar(cfg: Configuracion | None = None) -> Path:
         f"({len(res['periodos_evaluacion'])} reportes, {res['filas_evaluadas']:,} pares). Para cada reporte P se entrena con "
         "objetivos ≤ P − 6 meses.",
         "- Preprocesamiento (one-hot, recorte de colas, imputación, escalado) ajustado dentro de cada partición.",
-        "- Criterio de selección: **F1 macro** del movimiento. IC 95% por bootstrap de reportes completos.",
-        "- La ventana de evaluación no se usó para modificar variables, modelos ni hiperparámetros.",
+        "- Criterio de selección: **F1 de cambios** = 2 × aciertos / (cambios marcados + cambios reales); un acierto es un "
+        "cambio marcado en la dirección correcta, y repetir la calificación previa obtiene 0. XGBoost es el modelo principal "
+        "salvo que otro sea claramente mejor (IC 95% de la diferencia pareada sin el 0). IC por bootstrap de reportes completos.",
+        "- Regla de decisión: **cuota por dirección**. Para cada reporte se marcan tantas subidas y bajadas como la tasa "
+        f"de los últimos {res.get('regla_decision', {}).get('ventana', 8)} reportes publicados indica, eligiendo los pares con la dirección más clara "
+        "(p_sube − p_baja). Reemplaza a marcar un cambio solo si su probabilidad supera la de mantener, que casi solo marcaba bajadas.",
+        "- La ventana de evaluación no se usó para modificar variables, modelos ni hiperparámetros; la ventana de la cuota se eligió con ella "
+        "(meseta entre 6 y 10 reportes), después de ver la falla de septiembre 2026.",
         "\n## 3. Modelos\n",
     ]
     for k, v in res["modelos"].items():
@@ -85,9 +122,11 @@ def ejecutar(cfg: Configuracion | None = None) -> Path:
     md += ["\nHiperparámetros elegidos:\n", tabla_md(hiper),
            "\n## 4. Resultados fuera de muestra\n", tabla_md(tabla),
            "\nDiferencias pareadas (bootstrap por reportes):\n", tabla_md(dif),
-           f"\n**Modelo seleccionado: {nombres[sel]}** (F1 macro {_f(res['seleccion']['f1_macro_seleccionado'])} frente a "
-           f"{_f(res['seleccion']['f1_macro_persistencia'])} de la persistencia). Los cuatro modelos superan a los baselines; "
+           *_reglas(res, nombres),
+           f"\n**Modelo seleccionado: {nombres[sel]}** (F1 de cambios {_f(res['seleccion']['f1_cambios_seleccionado'])} frente a "
+           f"{_f(res['seleccion']['f1_cambios_persistencia'])} de la persistencia). Los cuatro modelos superan a los baselines; "
            "las diferencias entre modelos son pequeñas frente a su incertidumbre.",
+           *_examen(cfg, nombres),
            f"\n## 5. Pronóstico {meta['objetivo_final']}\n",
            "Movimientos predichos por modelo:\n", tabla_md(conteo),
            f"\nCambios proyectados por el modelo seleccionado ({nombres[sel]}):\n", tabla_md(cambios),

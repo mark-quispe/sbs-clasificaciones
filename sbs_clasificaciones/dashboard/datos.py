@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import warnings
 from datetime import datetime
 
@@ -9,9 +10,9 @@ import numpy as np
 import pandas as pd
 
 from .. import consolidacion, pronostico
-from ..config import Configuracion, cargar_config
+from ..config import RAIZ, Configuracion, cargar_config
 from ..entidades import SISTEMA_BANCA_MULTIPLE
-from ..evaluacion import experimento, metricas
+from ..evaluacion import examen, experimento, metricas
 from ..variables import dataset, financieras
 
 SISTEMA_ETIQUETA = "Total banca múltiple"
@@ -202,6 +203,12 @@ def _boletin(ind: pd.DataFrame, bal: pd.DataFrame) -> dict:
     }
 
 
+def _pruebas_mejora() -> dict | None:
+    """Resumen curado de las pruebas de mejora (docs/pruebas_mejora.json; scripts en experimentos/)."""
+    ruta = RAIZ / "docs" / "pruebas_mejora.json"
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else None
+
+
 def construir(cfg: Configuracion | None = None) -> dict:
     cfg = cfg or cargar_config()
     cal = consolidacion.cargar("calificaciones", cfg)
@@ -234,8 +241,9 @@ def construir(cfg: Configuracion | None = None) -> dict:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")      # reportes sin alguna clase en el bootstrap
             m = metricas.calcular_df(sub)
-            ic = metricas.bootstrap_periodos(sub, ["f1_macro"], n=300)
-        metricas_bancos.append({"modelo": modelo, **m, "f1_macro_ic_inf": ic.loc["f1_macro", "ic_inf"],
+            ic = metricas.bootstrap_periodos(sub, ["f1_cambios", "f1_macro"], n=300)
+        metricas_bancos.append({"modelo": modelo, **m, "f1_cambios_ic_inf": ic.loc["f1_cambios", "ic_inf"],
+                                "f1_cambios_ic_sup": ic.loc["f1_cambios", "ic_sup"], "f1_macro_ic_inf": ic.loc["f1_macro", "ic_inf"],
                                 "f1_macro_ic_sup": ic.loc["f1_macro", "ic_sup"]})
 
     # Apoyo del boletín para la pestaña 1: indicadores en el mes de corte de cada periodo, solo para las
@@ -279,6 +287,8 @@ def construir(cfg: Configuracion | None = None) -> dict:
             "por_periodo": _registros(por_periodo),
             "backtest": _registros(backtest),
             "metricas_bancos": _registros(pd.DataFrame(metricas_bancos)),
+            "examen": examen.cargar(cfg),
+            "pruebas_mejora": _pruebas_mejora(),
             "backtest_xgb": {"columnas": ["periodo", "entidad", "clasificadora", "pred", "p_baja", "p_mantiene", "p_sube"],
                              "filas": backtest_xgb},
         },

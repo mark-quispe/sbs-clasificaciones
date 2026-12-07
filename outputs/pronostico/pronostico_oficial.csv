@@ -1,12 +1,12 @@
 ﻿tipo_entidad,entidad,Apoyo y Asociados Internacionales,JCR Latino America,Microrate,Moodys Local PE Clasificadora de Riesgo,PCR (Pacific Credit Rating)
 Afianzadora y de Garantías,FOGAPI,,,,,A
 Banco,AGROBANCO,B+,,,,
-Banco,ALFIN BANCO,,A-,,,B+
+Banco,ALFIN BANCO,,A-,,,A-
 Banco,BANBIF,,,,A,A+
 Banco,BANCO BCI,A,,,A,
 Banco,BANCO DE CREDITO,A+,,,A+,A+
 Banco,BANCO EFECTIVA,,A,,A-,A-
-Banco,BANCO FALABELLA,A,,,A-,
+Banco,BANCO FALABELLA,A,,,A,
 Banco,BANCO GNB,,,,A,A
 Banco,BANCO PICHINCHA,A-,,,A-,
 Banco,BANCO RIPLEY,,,,B+,B+
@@ -31,13 +31,13 @@ Caja Municipal de Ahorro y Crédito,CMAC ICA,,B+,,,B+
 Caja Municipal de Ahorro y Crédito,CMAC MAYNAS,B-,,,B-,
 Caja Municipal de Ahorro y Crédito,CMAC PAITA,C,,C,,
 Caja Municipal de Ahorro y Crédito,CMAC PIURA,,,B,B,
-Caja Municipal de Ahorro y Crédito,CMAC TACNA,,C,,C,
+Caja Municipal de Ahorro y Crédito,CMAC TACNA,,C+,,C,
 Caja Municipal de Ahorro y Crédito,CMAC TRUJILLO,B+,,,B+,
-Caja Municipal de Ahorro y Crédito,CMCP LIMA,,C+,C+,,
+Caja Municipal de Ahorro y Crédito,CMCP LIMA,,B-,C+,,
 Caja Rural de Ahorro y Crédito,CRAC CENCOSUD SCOTIA,A-,,,A-,
 Caja Rural de Ahorro y Crédito,CRAC DEL CENTRO,,D,,,D
 Caja Rural de Ahorro y Crédito,CRAC INCASUR,C-,,,C-,
-Caja Rural de Ahorro y Crédito,CRAC LOS ANDES,,C+,C,,
+Caja Rural de Ahorro y Crédito,CRAC LOS ANDES,,C+,C+,,
 Caja Rural de Ahorro y Crédito,CRAC PRYMERA,C,C,,,
 Cooperativa de Ahorro y Crédito - Nivel 2 A,SAN MIGUEL LTDA,,C,,,
 Cooperativa de Ahorro y Crédito - Nivel 2 A,STA ISABEL PERUNORTE,,,C,,
@@ -54,7 +54,7 @@ Cooperativa de Ahorro y Crédito - Nivel 3,STA MA MAGDALENA,,C+,,,
 Empresa de Créditos,EMP.CRED.SANTANDER,A,,,A-,
 Empresa de Créditos,EMP.CRED.VIVELA,,,,,B+
 Empresa de Créditos,TOTAL SERVICIOS,,,,,A-
-Financiera,FINANC. PROEMPRESA,C,,,C,
+Financiera,FINANC. PROEMPRESA,C,,,C-,
 Financiera,FINANCIERA CONFIANZA,A-,,,A-,
 Financiera,FINANCIERA QAPAQ,C+,,,C,C-
 Financiera,FINANCIERA SURGIR,A-,,,A-,
@@ -66,7 +66,7 @@ Seguros,AuguStar Seguros,A-,,,,A-
 Seguros,BNP Paribas Cardif,,,,A,A+
 Seguros,Cesce,,,,A,A
 Seguros,Chubb Perú,,,,A,A
-Seguros,Crecer Seguros,,,,A-,A
+Seguros,Crecer Seguros,,,,A,A
 Seguros,Insur,,,,A,A
 Seguros,Interseguro,,,,A+,A+
 Seguros,La Positiva,A,,,A,

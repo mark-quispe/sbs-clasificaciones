@@ -1,0 +1,201 @@
+{
+  "nota": "Resumen de las pruebas de mejora (scripts en experimentos/). Validación walk-forward por semestre: 17 reportes evaluados (2018-03 a 2026-03), 2228 pares, 131 cambios reales. La columna de septiembre 2026 se calculó después, solo para mostrar: 130 pares comparables y 6 cambios reales (todos subidas); retiros y pares que ya no figuran no cuentan. La regla de decisión por dirección se diseñó después de ver la falla de septiembre, así que septiembre ya no es una prueba a ciegas: la ventana, el modelo y la regla se eligieron solo por la validación histórica.",
+  "limite": {
+    "techo_historico": [
+      0.15,
+      0.25
+    ],
+    "ruido": 0.05,
+    "hechos": [
+      {
+        "titulo": "Los cambios son raros",
+        "texto": "Solo 131 de 2228 pares (5,9 %) cambian de categoría entre un reporte y el siguiente. Repetir la calificación acierta el 94 % de las veces sin anticipar nada, y por eso el criterio es el F1 de cambios y no la exactitud."
+      },
+      {
+        "titulo": "Casi todo el movimiento está fuera de la banca",
+        "texto": "Cambian el 10,1 % de los pares de cajas municipales, el 12,5 % de las cajas rurales y el 10,6 % de las financieras, frente al 3,9 % de los bancos y el 2,3 % de las aseguradoras. Justo donde hay más cambios no hay boletín: esas entidades solo tienen su historial de calificaciones."
+      },
+      {
+        "titulo": "Los modelos ordenan mejor de lo que deciden",
+        "texto": "En septiembre 2026, 3 de las 6 subidas reales estaban entre los 6 pares con mayor probabilidad de subir según XGBoost, pero la regla anterior solo marcaba un cambio si su probabilidad superaba la de mantener, y las subidas nunca lo lograban. En la historia esa regla proyectó 203 bajadas frente a 70 reales: no seguía el ciclo. Por eso la regla vigente fija cuántas subidas y bajadas marcar según los últimos 8 reportes publicados."
+      },
+      {
+        "titulo": "El cuándo es lo difícil, no el hacia dónde",
+        "texto": "Cuando el modelo acierta que habrá un cambio, la dirección es correcta en el 69–79 % de los casos. Lo que no se puede anticipar bien es en qué semestre ocurre."
+      },
+      {
+        "titulo": "Las clasificadoras se mueven juntas",
+        "texto": "Si otra clasificadora de la misma entidad cambia en el mismo semestre, la probabilidad de cambio sube de 6 % a 34 %. Pero ese movimiento se publica en el mismo reporte que se quiere proyectar: no está disponible al momento de proyectar."
+      },
+      {
+        "titulo": "Los umbrales no se trasladan",
+        "texto": "Un umbral de decisión ajustado en el pasado marca demasiados o muy pocos cambios en el semestre siguiente: la tasa de cambios varía mucho de un reporte a otro (entre 2 y 14 cambios por reporte evaluado)."
+      },
+      {
+        "titulo": "El ruido es del mismo tamaño que las mejoras",
+        "texto": "Con unos 8 cambios por semestre, el F1 de cambios de un periodo varía ±0,05 solo por azar. Diferencias menores que eso entre variantes no son evidencia de mejora."
+      }
+    ]
+  },
+  "pruebas": [
+    {
+      "nombre": "Regla anterior del pipeline: marcar si supera a «mantiene»",
+      "idea": "XGBoost; un cambio se marca solo si su probabilidad es la mayor de las tres.",
+      "f1_hist": 0.163,
+      "marca_hist": 359,
+      "acierta_hist": 40,
+      "f1_sep": 0.0,
+      "acierta_sep": 0,
+      "marca_sep": 6,
+      "decision": "Reemplazada: casi solo marcaba bajadas, también en ciclos de mejora."
+    },
+    {
+      "nombre": "Cuota por dirección (regla vigente)",
+      "idea": "Cuántas subidas y bajadas marcar según la tasa de los últimos 8 reportes publicados; se marcan los pares con la dirección más clara (p_sube − p_baja).",
+      "f1_hist": 0.189,
+      "marca_hist": 134,
+      "acierta_hist": 25,
+      "f1_sep": 0.429,
+      "acierta_sep": 3,
+      "marca_sep": 8,
+      "decision": "Adoptada. Mejora estable en 2018–2021 (0,190) y 2022–2026 (0,187) y sube la exactitud de categoría de 81,7 % a 90,2 %; la mejora (+0,025) no es concluyente (IC 95 % −0,03 a +0,08)."
+    },
+    {
+      "nombre": "Ensamble de los 4 modelos",
+      "idea": "Promediar las probabilidades de XGBoost, logit ordinal, random forest y HGB.",
+      "f1_hist": 0.188,
+      "marca_hist": 198,
+      "acierta_hist": 31,
+      "f1_sep": 0.167,
+      "acierta_sep": 1,
+      "marca_sep": 6,
+      "decision": "Mejora dentro del ruido (+0,03); no justifica perder la lectura de un solo modelo."
+    },
+    {
+      "nombre": "Cuota de cambios por semestre",
+      "idea": "En vez de un umbral fijo, marcar los pares con más probabilidad de cambio hasta la tasa histórica reciente.",
+      "f1_hist": 0.188,
+      "marca_hist": 220,
+      "acierta_hist": 33,
+      "f1_sep": 0.111,
+      "acierta_sep": 1,
+      "marca_sep": 12,
+      "decision": "Similar al umbral; marca más cambios sin acertar más."
+    },
+    {
+      "nombre": "Dos etapas: ¿cambia? y luego ¿hacia dónde?",
+      "idea": "Un modelo binario de cambio y otro de dirección, entrenado solo con los cambios.",
+      "f1_hist": 0.162,
+      "marca_hist": 314,
+      "acierta_hist": 36,
+      "f1_sep": 0.0,
+      "acierta_sep": 0,
+      "marca_sep": 6,
+      "decision": "Acierta más cambios pero marca casi el doble: el F1 no mejora."
+    },
+    {
+      "nombre": "Nivel entidad y reparto entre clasificadoras",
+      "idea": "Predecir si la entidad se mueve y luego qué clasificadoras la mueven (aprovecha el co-movimiento).",
+      "f1_hist": 0.174,
+      "marca_hist": 179,
+      "acierta_hist": 27,
+      "f1_sep": 0.0,
+      "acierta_sep": 0,
+      "marca_sep": 0,
+      "decision": "Leve mejora histórica dentro del ruido; en septiembre no marcó ningún cambio."
+    },
+    {
+      "nombre": "Etapas + entidad + línea base combinadas",
+      "idea": "Promedio de las tres variantes anteriores.",
+      "f1_hist": 0.166,
+      "marca_hist": 207,
+      "acierta_hist": 28,
+      "f1_sep": 0.0,
+      "acierta_sep": 0,
+      "marca_sep": 8,
+      "decision": "Sin mejora."
+    },
+    {
+      "nombre": "Elección automática de modelo, esquema y regla",
+      "idea": "Elegir cada semestre la mejor combinación según los 4 reportes anteriores.",
+      "f1_hist": 0.172,
+      "marca_hist": 136,
+      "acierta_hist": 23,
+      "f1_sep": 0.167,
+      "acierta_sep": 1,
+      "marca_sep": 6,
+      "decision": "La combinación elegida cambia de un semestre a otro: es inestable y no supera a la base de forma clara."
+    },
+    {
+      "nombre": "HGB con ventana larga (la que más acertó en septiembre)",
+      "idea": "Gradient boosting con 16 reportes de entrenamiento y cuota.",
+      "f1_hist": 0.145,
+      "marca_hist": 144,
+      "acierta_hist": 20,
+      "f1_sep": 0.429,
+      "acierta_sep": 3,
+      "marca_sep": 8,
+      "decision": "No adoptada: es la peor variante en la historia; elegirla por septiembre sería ajustarse a la respuesta."
+    },
+    {
+      "nombre": "Cuota por dirección + propagar a la entidad",
+      "idea": "Al marcar un par, marcar también las otras clasificadoras de la misma entidad con igual o peor calificación.",
+      "f1_hist": 0.142,
+      "marca_hist": 207,
+      "acierta_hist": 24,
+      "f1_sep": 0.625,
+      "acierta_sep": 5,
+      "marca_sep": 10,
+      "decision": "Descartada: 5 de 6 en septiembre pero peor en la historia; solo funciona en septiembre."
+    },
+    {
+      "nombre": "Cuota por dirección + variables de recuperación y ciclo",
+      "idea": "Distancia a la mejor calificación de 3 años, semestres desde la última baja o subida, ritmo de la entidad y del segmento en 2 años.",
+      "f1_hist": 0.174,
+      "marca_hist": 134,
+      "acierta_hist": 23,
+      "f1_sep": 0.286,
+      "acierta_sep": 2,
+      "marca_sep": 8,
+      "decision": "Descartada: entre 0,143 y 0,174 según el grupo de variables, peor que sin ellas."
+    },
+    {
+      "nombre": "Cuota por dirección con el ensamble de los 4 modelos",
+      "idea": "Misma regla sobre el promedio de probabilidades de los cuatro modelos (ventana 6).",
+      "f1_hist": 0.188,
+      "marca_hist": 135,
+      "acierta_hist": 25,
+      "f1_sep": 0.167,
+      "acierta_sep": 1,
+      "marca_sep": 6,
+      "decision": "Sin ventaja sobre XGBoost solo; se mantiene un único modelo."
+    }
+  ],
+  "separacion": {
+    "titulo": "Separar bancos (con boletín) del resto (sin boletín)",
+    "texto": "Un modelo para bancos y otro para el resto, para que las entidades sin boletín no «ensucien» a los bancos. Los bancos mejoran apenas, sobre muy pocos cambios, y el resto empeora porque pierde a los bancos como ejemplos de entrenamiento. Se mantiene un solo modelo con la variable «tiene boletín».",
+    "filas": [
+      {
+        "modelo": "logit_ordinal",
+        "conjunto": 0.213,
+        "separado": 0.205
+      },
+      {
+        "modelo": "xgboost",
+        "conjunto": 0.163,
+        "separado": 0.135
+      },
+      {
+        "modelo": "random_forest",
+        "conjunto": 0.185,
+        "separado": 0.158
+      },
+      {
+        "modelo": "hist_gradient_boosting",
+        "conjunto": 0.17,
+        "separado": 0.141
+      }
+    ]
+  },
+  "conclusion": "El límite viene de la información disponible, no del modelo: variables nuevas, ensambles y separar bancos no mejoran la historia. Lo que sí mejora es la regla de decisión: con la cuota por dirección XGBoost pasa de 0,163 a 0,189 de F1 de cambios histórico y de 0 a 3 de 6 cambios en septiembre 2026. Ese 3 de 6 tiene algo de suerte: con ventanas vecinas salen 2 o 3, y en un semestre típico la regla acierta 1 o 2 cambios. Superar el techo exigiría información que hoy no está en Data/: perspectivas (outlooks) de las clasificadoras, fechas de comité o estados financieros de las entidades no bancarias."
+}

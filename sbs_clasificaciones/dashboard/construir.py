@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -77,6 +78,25 @@ def _vista_estatica(datos: dict) -> dict:
             "baja": sum(f["movimiento_predicho"] == "baja" for f in filas)}
 
 
+def _importados(cfg: Configuracion) -> list[dict]:
+    """El reporte real del periodo proyectado (examen.reporte_real), incrustado como un periodo importado.
+
+    Se incrusta con el mismo formato que produce el botón «Importar» del dashboard, así la pestaña 1 abre la
+    comparación proyección vs real. No entra a los datos de modelado: solo se muestra.
+    """
+    if cfg.reporte_real is None or not cfg.reporte_real.exists():
+        return []
+    from ..fuentes.semestral import FLECHAS, leer_reporte
+    real, cabecera = leer_reporte(cfg.reporte_real)
+    flecha = {v: k for k, v in FLECHAS.items()}
+    con_cat = real.dropna(subset=["clasificadora"])
+    filas = [[r.tipo_entidad, r.entidad, r.clasificadora, r.categoria, flecha.get(r.cambio, "")]
+             for r in con_cat.itertuples()]
+    return [{"periodo": str(real["periodo"].iloc[0]), "archivo": cfg.reporte_real.name,
+             "importado": datetime.fromtimestamp(cfg.reporte_real.stat().st_mtime).strftime("%Y-%m-%d %H:%M"),
+             "columnas": cabecera, "entidades": int(real["entidad"].nunique()), "filas": filas}]
+
+
 def ejecutar(cfg: Configuracion | None = None) -> Path:
     cfg = cfg or cargar_config()
     salida = cfg.rutas.salidas / "dashboard"
@@ -96,6 +116,7 @@ def ejecutar(cfg: Configuracion | None = None) -> Path:
         estilos=Markup(estilos),
         plotly=Markup(_incrustable(get_plotlyjs())),
         datos=Markup(datos_json),
+        importados=Markup(json.dumps(_importados(cfg), ensure_ascii=False, separators=(",", ":")).replace("</", "<\/")),
         app=Markup(_incrustable(app)),
     )
     destino = salida / "index.html"

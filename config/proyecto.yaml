@@ -15,6 +15,18 @@ objetivo:
   anio: 2026
   mes: 9                                  # Reporte Semestral de septiembre
 
+# Reporte real del periodo objetivo, publicado DESPUÉS del pronóstico. Vive fuera de Data/ a propósito:
+# solo se usa para calificar la proyección (examen final); nunca entra al entrenamiento ni a la selección.
+examen:
+  reporte_real: septiembre2026.xls
+
+# Regla de decisión (sbs_clasificaciones/evaluacion/regla.py): cuántas subidas y bajadas marcar sale de la tasa de
+# los últimos `ventana` reportes publicados; se marcan los pares con la dirección más clara.
+# «argmax» vuelve a la regla anterior (marcar un cambio solo si su probabilidad supera la de mantener).
+decision:
+  regla: cuota_direccion
+  ventana: 8
+
 # Regla de disponibilidad de información (control de fuga temporal).
 # Para un reporte semestral publicado en el mes P, solo se usan:
 #   - el reporte semestral inmediatamente anterior (P - 6 meses);

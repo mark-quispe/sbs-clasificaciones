@@ -32,6 +32,9 @@ class Configuracion:
     categorias: tuple[str, ...]
     especiales: dict[str, str]
     hojas_boletin: dict[str, str]
+    reporte_real: Path | None = None   # examen final: reporte publicado del periodo objetivo
+    regla_decision: str = "cuota_direccion"   # ver evaluacion/regla.py
+    ventana_cuota: int = 8
 
     @property
     def nivel_categoria(self) -> dict[str, int]:
@@ -52,4 +55,7 @@ def cargar_config(archivo: Path = ARCHIVO_CONFIG) -> Configuracion:
         categorias=tuple(crudo["escala"]["categorias"]),
         especiales=dict(crudo["escala"]["especiales"]),
         hojas_boletin=dict(crudo["boletin"]["hojas_extraer"]),
+        reporte_real=(RAIZ / crudo["examen"]["reporte_real"]) if crudo.get("examen", {}).get("reporte_real") else None,
+        regla_decision=crudo.get("decision", {}).get("regla", "cuota_direccion"),
+        ventana_cuota=int(crudo.get("decision", {}).get("ventana", 8)),
     )

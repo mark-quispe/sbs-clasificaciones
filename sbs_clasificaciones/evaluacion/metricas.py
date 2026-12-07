@@ -1,10 +1,12 @@
 """Métricas de evaluación.
 
 El 94% de los pares mantiene su calificación, así que la exactitud global
-premia repetir la anterior. Por eso el criterio principal es el **F1 macro
-del movimiento** (promedia baja, mantiene y sube con igual peso: castiga tanto
-no detectar cambios como inventarlos) y se reportan aparte las métricas sobre
-los pares que realmente cambian.
+premia repetir la anterior (la persistencia acierta ~94% sin predecir nada).
+Por eso el criterio principal es el **F1 de cambios**: considera solo los
+cambios (sube/baja), con precisión = cambios predichos que ocurren en la
+dirección predicha / cambios predichos, y exhaustividad = cambios reales
+acertados / cambios reales. Repetir la calificación anterior obtiene 0. El
+F1 macro del movimiento se conserva como métrica complementaria.
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ from sklearn.metrics import balanced_accuracy_score, f1_score, log_loss, precisi
 from ..variables.historial import BAJA, MANTIENE, SUBE
 
 CLASES = [BAJA, MANTIENE, SUBE]
-CRITERIO = "f1_macro"
+CRITERIO = "f1_cambios"
 NIVEL_MAX = 12
 
 
@@ -24,6 +26,15 @@ def nivel_predicho(nivel_previo: np.ndarray, movimiento: np.ndarray) -> np.ndarr
     """Categoría reconstruida: un escalón en la dirección predicha (sube = nivel menor)."""
     paso = np.where(movimiento == SUBE, -1, np.where(movimiento == BAJA, 1, 0))
     return np.clip(np.asarray(nivel_previo) + paso, 0, NIVEL_MAX)
+
+
+def f1_cambios(y: np.ndarray, pred: np.ndarray) -> float:
+    """F1 sobre los cambios: un acierto es un cambio predicho que ocurre en la misma dirección."""
+    y, pred = np.asarray(y), np.asarray(pred)
+    aciertos = int(((pred != MANTIENE) & (pred == y)).sum())
+    if aciertos == 0:
+        return 0.0
+    return 2 * aciertos / (int((pred != MANTIENE).sum()) + int((y != MANTIENE).sum()))
 
 
 def calcular(y: np.ndarray, pred: np.ndarray, proba: np.ndarray | None,
@@ -38,6 +49,7 @@ def calcular(y: np.ndarray, pred: np.ndarray, proba: np.ndarray | None,
         "n": int(len(y)),
         "cambios_reales": int(cambia.sum()),
         "cambios_predichos": int(pred_cambia.sum()),
+        "f1_cambios": f1_cambios(y, pred),
         "f1_macro": float(f1_score(y, pred, labels=CLASES, average="macro", zero_division=0)),
         "exactitud_balanceada": float(balanced_accuracy_score(y, pred)),
         "exactitud_movimiento": float((y == pred).mean()),

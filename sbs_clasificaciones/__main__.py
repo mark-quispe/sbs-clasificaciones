@@ -5,6 +5,7 @@
     python -m sbs_clasificaciones variables    # dataset de modelado con corte temporal
     python -m sbs_clasificaciones evaluar      # ajuste + walk-forward de los 4 modelos -> outputs/modelado
     python -m sbs_clasificaciones pronosticar  # pronóstico septiembre 2026 + interpretabilidad -> outputs/pronostico
+    python -m sbs_clasificaciones examen       # proyección vs reporte real (examen.reporte_real) -> outputs/examen
     python -m sbs_clasificaciones dashboard    # HTML con pestañas -> outputs/dashboard
     python -m sbs_clasificaciones todo         # todo lo anterior, en orden
 """
@@ -26,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("variables", help="construye el dataset de modelado")
     sub.add_parser("evaluar", help="ajusta y evalúa los cuatro modelos (walk-forward)")
     sub.add_parser("pronosticar", help="entrena con toda la historia y pronostica el periodo objetivo")
+    sub.add_parser("examen", help="compara la proyección con el reporte real ya publicado")
     sub.add_parser("informe", help="escribe outputs/RESULTADOS.md")
     sub.add_parser("dashboard", help="genera el dashboard HTML")
     sub.add_parser("todo", help="ejecuta el pipeline completo")
@@ -34,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8")
 
-    pasos = ["consolidar", "auditoria", "variables", "evaluar", "pronosticar", "informe", "dashboard"] \
+    pasos = ["consolidar", "auditoria", "variables", "evaluar", "pronosticar", "examen", "informe", "dashboard"] \
         if args.comando == "todo" else [args.comando]
     for paso in pasos:
         if paso == "consolidar":
@@ -51,6 +53,9 @@ def main(argv: list[str] | None = None) -> int:
             ejecutar()
         elif paso == "pronosticar":
             from .pronostico import ejecutar
+            ejecutar()
+        elif paso == "examen":
+            from .evaluacion.examen import ejecutar
             ejecutar()
         elif paso == "informe":
             from .informe_resultados import ejecutar
