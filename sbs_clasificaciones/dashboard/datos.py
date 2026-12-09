@@ -90,6 +90,10 @@ ETIQUETAS_MODELO = {
 }
 for _v in financieras.CON_VARIACION:
     ETIQUETAS_MODELO[f"var6m_{_v}"] = f"Δ 6m {ETIQUETAS_MODELO[_v]}"
+for _v in financieras.CON_VOLATILIDAD:
+    ETIQUETAS_MODELO[f"vol12m_{_v}"] = f"Volatilidad 12m {ETIQUETAS_MODELO[_v]}"
+ETIQUETAS_MODELO.setdefault("volatilidad_nivel_6", "Volatilidad del nivel (3 años)")
+ETIQUETAS_MODELO.setdefault("tendencia_nivel_6", "Tendencia del nivel (3 años)")
 for _v in financieras.RELATIVAS_AL_SISTEMA:
     ETIQUETAS_MODELO[f"rel_{_v}"] = f"{ETIQUETAS_MODELO[_v]} vs. sistema"
 

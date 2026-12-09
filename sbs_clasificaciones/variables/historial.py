@@ -99,6 +99,16 @@ def construir(cal: pd.DataFrame, objetivos: list[pd.Period]) -> pd.DataFrame:
         f["cambios_ultimos_3"] = cambios.reindex(idx)
         f["semestres_sin_cambio"] = _semestres_sin_cambio(niveles[hasta_b], hasta_b).reindex(idx)
         f["antiguedad_par"] = niveles[hasta_b].notna().sum(axis=1).reindex(idx)
+        # Volatilidad y tendencia del nivel en los últimos 6 semestres (3 años) hasta B.
+        ult6 = niveles[[c for c in hasta_b if c >= b - 30]].reindex(idx).to_numpy(dtype=float)
+        n_obs = np.isfinite(ult6).sum(axis=1)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            f["volatilidad_nivel_6"] = np.where(n_obs >= 2, np.nanstd(ult6, axis=1), np.nan)
+            t_idx = np.broadcast_to(np.arange(ult6.shape[1], dtype=float), ult6.shape)
+            t_c = np.where(np.isfinite(ult6), t_idx - np.nanmean(np.where(np.isfinite(ult6), t_idx, np.nan), axis=1, keepdims=True), np.nan)
+            y_c = ult6 - np.nanmean(ult6, axis=1, keepdims=True)
+            pend = np.nansum(t_c * y_c, axis=1) / np.nansum(t_c ** 2, axis=1)
+        f["tendencia_nivel_6"] = np.where(n_obs >= 3, pend, np.nan)   # escalones por semestre (+ = empeora)
 
         # Contexto de la entidad en B (otras clasificadoras).
         en_b = base.rename("nivel").reset_index()

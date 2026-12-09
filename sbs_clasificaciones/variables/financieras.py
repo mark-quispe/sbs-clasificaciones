@@ -30,6 +30,8 @@ INDICADORES = {
 }
 # Variación en 6 meses (C vs C-6)
 CON_VARIACION = ["rcg", "morosidad", "refinanciados", "cobertura_provisiones", "roe", "eficiencia_operativa"]
+# Volatilidad: desviación estándar de los 12 boletines hasta C (C-11 … C)
+CON_VOLATILIDAD = ["rcg", "morosidad", "roe", "liquidez_mn"]
 # Diferencia contra el total de la banca múltiple en C
 RELATIVAS_AL_SISTEMA = ["rcg", "morosidad", "roe", "eficiencia_operativa"]
 
@@ -82,6 +84,11 @@ def construir(indicadores: pd.DataFrame, balance: pd.DataFrame, cortes: list[pd.
             f[col] = np.nan
         for v in CON_VARIACION:
             f[f"var6m_{v}"] = actual[v] - previo[v]
+        meses = [ind.xs(m, level="periodo") for m in pd.period_range(c - 11, c, freq="M")
+                 if m in ind.index.get_level_values("periodo")]
+        for v in CON_VOLATILIDAD:
+            serie = pd.concat([x[v] for x in meses], axis=1) if meses else pd.DataFrame(index=actual.index)
+            f[f"vol12m_{v}"] = serie.reindex(actual.index).std(axis=1, ddof=0).where(serie.reindex(actual.index).notna().sum(axis=1) >= 6)
         if SISTEMA_BANCA_MULTIPLE in actual.index:
             sistema = actual.loc[SISTEMA_BANCA_MULTIPLE]
             for v in RELATIVAS_AL_SISTEMA:

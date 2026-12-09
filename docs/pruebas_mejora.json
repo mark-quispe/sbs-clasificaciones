@@ -213,6 +213,17 @@
       "acierta_sep": 3,
       "marca_sep": 7,
       "decision": "Descartada: menos falsas alarmas en septiembre, pero peor en la historia (0,151 a 0,167)."
+    },
+    {
+      "nombre": "Variables de volatilidad y tendencia",
+      "idea": "Desviación estándar y pendiente del nivel en los últimos 6 semestres (todas las entidades) y volatilidad en 12 meses de capital, morosidad, ROE y liquidez (bancos). Los 4 modelos reentrenados con búsqueda de hiperparámetros.",
+      "f1_hist": 0.151,
+      "marca_hist": 134,
+      "acierta_hist": 20,
+      "f1_sep": 0.286,
+      "acierta_sep": 2,
+      "marca_sep": 8,
+      "decision": "Construidas pero no usadas en los modelos: XGBoost baja de 0,189 a 0,151 y la regresión ordinal sube de 0,174 a 0,181, ambos dentro del ruido. Se activan con variables.volatilidad en config/proyecto.yaml."
     }
   ],
   "separacion": {
@@ -235,7 +246,7 @@
         "separado": 0.158
       },
       {
-        "modelo": "hist_gradient_boosting",
+        "modelo": "HistGradientBoosting (reemplazado por la MLP)",
         "conjunto": 0.17,
         "separado": 0.141
       }

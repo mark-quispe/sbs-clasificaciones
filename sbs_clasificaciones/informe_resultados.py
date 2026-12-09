@@ -16,7 +16,9 @@ from .variables import dataset
 METRICAS = [("f1_cambios", "F1 de cambios"), ("f1_macro", "F1 macro"), ("exactitud_balanceada", "Exactitud balanceada"),
             ("deteccion_cambios", "Detección de cambios"), ("precision_cambios", "Precisión en cambios"),
             ("falsas_alarmas", "Falsas alarmas"), ("exactitud_categoria", "Exactitud de categoría"),
-            ("mae_escalones", "MAE (escalones)"), ("log_loss", "Log-loss")]
+            ("mae_escalones", "MAE (escalones)"), ("log_loss", "Log-loss"),
+            ("roc_auc_macro", "ROC-AUC macro"), ("pr_auc_macro", "PR-AUC macro"),
+            ("roc_auc_cambio", "ROC-AUC del cambio"), ("pr_auc_cambio", "PR-AUC del cambio")]
 
 
 def _f(v, d=3):
@@ -36,6 +38,16 @@ def _reglas(res: dict, nombres: dict) -> list[str]:
                           "F1 2018–2021": _f(v["f1_cambios_2018_2021"]), "F1 2022–2026": _f(v["f1_cambios_2022_2026"]),
                           "Exactitud de categoría": _f(v["exactitud_categoria"])})
     return ["\nRegla de decisión vigente frente a la anterior:\n", tabla_md(pd.DataFrame(filas))]
+
+
+def _por_tipo(res: dict, nombres: dict) -> list[str]:
+    """Desempeño por tipo de entidad (los cuatro que pide el curso y el resto)."""
+    filas = [{"Modelo": nombres.get(s["modelo"], s["modelo"]), "Grupo": s["grupo"], "Pares": s["n"],
+              "Cambios reales": s["cambios_reales"], "F1 de cambios": _f(s["f1_cambios"]),
+              "F1 macro": _f(s["f1_macro"]), "Exactitud balanceada": _f(s["exactitud_balanceada"]),
+              "ROC-AUC del cambio": _f(s.get("roc_auc_cambio"))}
+             for s in res.get("por_segmento", []) if s["modelo"] in nombres]
+    return ["\nDesempeño por tipo de entidad (walk-forward):\n", tabla_md(pd.DataFrame(filas))] if filas else []
 
 
 def _examen(cfg: Configuracion, nombres: dict) -> list[str]:
@@ -123,6 +135,7 @@ def ejecutar(cfg: Configuracion | None = None) -> Path:
            "\n## 4. Resultados fuera de muestra\n", tabla_md(tabla),
            "\nDiferencias pareadas (bootstrap por reportes):\n", tabla_md(dif),
            *_reglas(res, nombres),
+           *_por_tipo(res, nombres),
            f"\n**Modelo seleccionado: {nombres[sel]}** (F1 de cambios {_f(res['seleccion']['f1_cambios_seleccionado'])} frente a "
            f"{_f(res['seleccion']['f1_cambios_persistencia'])} de la persistencia). Los cuatro modelos superan a los baselines; "
            "las diferencias entre modelos son pequeñas frente a su incertidumbre.",

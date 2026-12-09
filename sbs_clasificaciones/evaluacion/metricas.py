@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import balanced_accuracy_score, f1_score, log_loss, precision_recall_fscore_support
+from sklearn.metrics import (average_precision_score, balanced_accuracy_score, f1_score, log_loss,
+                             precision_recall_fscore_support, roc_auc_score)
 
 from ..variables.historial import BAJA, MANTIENE, SUBE
 
@@ -69,6 +70,15 @@ def calcular(y: np.ndarray, pred: np.ndarray, proba: np.ndarray | None,
         onehot = np.eye(len(CLASES))[y]
         m["log_loss"] = float(log_loss(y, proba, labels=CLASES))
         m["brier"] = float(np.mean(np.sum((proba - onehot) ** 2, axis=1)))
+        # Capacidad de ordenar, independiente de la regla de decisión: uno contra el resto, promedio macro de las
+        # clases presentes, y la de detectar que habrá un cambio (P(cambio) = 1 - P(mantiene)).
+        presentes = [c for c in CLASES if 0 < (y == c).sum() < len(y)]
+        if presentes:
+            m["roc_auc_macro"] = float(np.mean([roc_auc_score(y == c, proba[:, c]) for c in presentes]))
+            m["pr_auc_macro"] = float(np.mean([average_precision_score(y == c, proba[:, c]) for c in presentes]))
+        if 0 < cambia.sum() < len(y):
+            m["roc_auc_cambio"] = float(roc_auc_score(cambia, 1 - proba[:, MANTIENE]))
+            m["pr_auc_cambio"] = float(average_precision_score(cambia, 1 - proba[:, MANTIENE]))
     return m
 
 

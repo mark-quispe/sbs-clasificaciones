@@ -27,6 +27,12 @@ decision:
   regla: cuota_direccion
   ventana: 8
 
+# Volatilidad y tendencia: volatilidad y tendencia del nivel en 3 años (todas las entidades) y volatilidad en
+# 12 meses de capital, morosidad, ROE y liquidez (bancos). Se construyen siempre; con false los modelos no las
+# usan, porque en la validación empeoraron el F1 de cambios de XGBoost de 0,189 a 0,151 (septiembre: 2 de 6).
+variables:
+  volatilidad: false
+
 # Regla de disponibilidad de información (control de fuga temporal).
 # Para un reporte semestral publicado en el mes P, solo se usan:
 #   - el reporte semestral inmediatamente anterior (P - 6 meses);

@@ -16,7 +16,8 @@ import pandas as pd
 from scipy.stats import loguniform, randint, uniform
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -143,20 +144,22 @@ MODELOS: dict[str, DefinicionModelo] = {
                      max_features=["sqrt", 0.3, 0.5, 0.8], alfa_peso=ALFA),
         n_busqueda=25,
     ),
-    "hist_gradient_boosting": DefinicionModelo(
-        clave="hist_gradient_boosting",
-        nombre="HistGradientBoosting",
+    "mlp": DefinicionModelo(
+        clave="mlp",
+        nombre="Red neuronal (MLP)",
         justificacion=(
-            "Boosting por histogramas con crecimiento por hojas (estilo LightGBM), regularización L2 y manejo "
-            "nativo de faltantes. Es una implementación de boosting distinta de XGBoost (crecimiento por niveles): "
-            "permite verificar que el resultado del modelo principal no dependa de una implementación particular."),
-        lineal=False,
-        estimador=lambda p: HistGradientBoostingClassifier(**p),
-        fijos=dict(early_stopping=False, random_state=SEMILLA),
-        espacio=dict(learning_rate=loguniform(0.01, 0.2), max_iter=randint(80, 500),
-                     max_leaf_nodes=randint(4, 32), min_samples_leaf=randint(10, 80),
-                     l2_regularization=loguniform(1e-3, 10), max_features=uniform(0.4, 0.6),
-                     alfa_peso=ALFA),
-        n_busqueda=30,
+            "Perceptrón multicapa: el enfoque neuronal que pide el curso. Aprende combinaciones no lineales de las "
+            "variables sin suponer árboles ni linealidad, con regularización L2 (alpha) y parada temprana para no "
+            "sobreajustar los ~230 cambios. Usa el mismo preprocesamiento que el modelo lineal (imputación, recorte "
+            "de colas y escalado), porque una red es sensible a la escala. Se prefirió a una LSTM porque cada par "
+            "tiene a lo más 29 semestres y la historia ya entra como variables rezagadas."),
+        lineal=True,
+        estimador=lambda p: MLPClassifier(**p),
+        fijos=dict(max_iter=400, early_stopping=True, validation_fraction=0.15, n_iter_no_change=15,
+                   random_state=SEMILLA),
+        espacio=dict(hidden_layer_sizes=[(16,), (32,), (64,), (32, 16), (64, 32)],
+                     alpha=loguniform(1e-4, 3), learning_rate_init=loguniform(3e-4, 1e-2),
+                     batch_size=[64, 128, 256], alfa_peso=ALFA),
+        n_busqueda=25,
     ),
 }

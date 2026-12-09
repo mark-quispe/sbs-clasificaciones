@@ -48,12 +48,21 @@ def _resumen(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+TIPOS_CURSO = [("Banco", "Bancos"), ("Financiera", "Financieras"), ("CMAC", "Cajas municipales"),
+               ("CRAC", "Cajas rurales")]
+
+
 def _por_segmento(preds: dict[str, pd.DataFrame]) -> pd.DataFrame:
     filas = []
     for modelo, p in preds.items():
-        for nombre, sub in [("Bancos con boletín", p[p["tiene_boletin"] == 1]),
-                            ("Entidades sin boletín", p[p["tiene_boletin"] == 0])]:
-            filas.append({"modelo": modelo, "grupo": nombre, **metricas.calcular_df(sub)})
+        grupos = [("Bancos con boletín", p[p["tiene_boletin"] == 1]),
+                  ("Entidades sin boletín", p[p["tiene_boletin"] == 0])]
+        # Los cuatro tipos que pide el curso, y el resto por separado.
+        grupos += [(nombre, p[p["segmento"] == seg]) for seg, nombre in TIPOS_CURSO]
+        grupos.append(("Otros (seguros y demás)", p[~p["segmento"].isin([s for s, _ in TIPOS_CURSO])]))
+        for nombre, sub in grupos:
+            if len(sub):
+                filas.append({"modelo": modelo, "grupo": nombre, **metricas.calcular_df(sub)})
     return pd.DataFrame(filas)
 
 

@@ -227,7 +227,7 @@ function colorClasif(t, c) { return t.serie(CLASIFICADORAS.indexOf(c) + 1); }
 const TRAZOS = ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"];
 function trazoClasif(c) { return TRAZOS[Math.max(0, CLASIFICADORAS.indexOf(c)) % TRAZOS.length]; }
 const MODELOS = Object.keys(G.modelos);
-const SLOT_MODELO = { xgboost: 1, logit_ordinal: 2, random_forest: 3, hist_gradient_boosting: 4 };
+const SLOT_MODELO = { xgboost: 1, logit_ordinal: 2, random_forest: 3, mlp: 4 };
 function nombreModelo(k) { return G.modelos[k] || G.baselines[k] || k; }
 function colorModelo(t, k) { return SLOT_MODELO[k] ? t.serie(SLOT_MODELO[k]) : t.muted; }
 function trazoModelo(k) { return SLOT_MODELO[k] ? TRAZOS[SLOT_MODELO[k] - 1] : "dot"; }

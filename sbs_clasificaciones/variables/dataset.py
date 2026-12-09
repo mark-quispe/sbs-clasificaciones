@@ -26,7 +26,11 @@ VARIABLES_HISTORIAL = [
     "semestres_sin_cambio", "antiguedad_par", "n_clasificadoras", "nivel_otras", "dif_vs_otras",
     "rango_entidad", "delta_otras_1", "tasa_cambio_clasificadora", "pct_bajas_sistema",
     "pct_subidas_sistema", "pct_bajas_segmento", "pct_subidas_segmento", "es_septiembre",
+    "volatilidad_nivel_6", "tendencia_nivel_6",
 ]
+
+VARIABLES_VOLATILIDAD = ["volatilidad_nivel_6", "tendencia_nivel_6"] + [
+    f"vol12m_{v}" for v in financieras.CON_VOLATILIDAD]
 
 DESCRIPCION = {
     "nivel_previo": "Nivel de la calificación en el reporte previo (0 = A+ … 12 = E)",
@@ -72,6 +76,10 @@ DESCRIPCION = {
 }
 for _v in financieras.CON_VARIACION:
     DESCRIPCION[f"var6m_{_v}"] = f"Variación en 6 meses de: {DESCRIPCION[_v]}"
+for _v in financieras.CON_VOLATILIDAD:
+    DESCRIPCION[f"vol12m_{_v}"] = f"Volatilidad en 12 meses (desviación estándar) de: {DESCRIPCION[_v]}"
+DESCRIPCION["volatilidad_nivel_6"] = "Desviación estándar del nivel del par en los últimos 6 semestres"
+DESCRIPCION["tendencia_nivel_6"] = "Tendencia del nivel en los últimos 6 semestres (escalones por semestre, + = empeora)"
 for _v in financieras.RELATIVAS_AL_SISTEMA:
     DESCRIPCION[f"rel_{_v}"] = f"Diferencia contra la banca múltiple de: {DESCRIPCION[_v]}"
 
@@ -103,6 +111,10 @@ def construir(cfg: Configuracion | None = None) -> tuple[pd.DataFrame, dict]:
     df.loc[no_obj & ~df["calificada_en_objetivo"], "motivo_exclusion"] = "la clasificadora deja de calificar al par"
 
     numericas = VARIABLES_HISTORIAL + ["tiene_boletin"] + cols_fin
+    if not cfg.usar_volatilidad:
+        # Las columnas quedan en el dataset (para consultarlas), pero los modelos no las usan:
+        # en la validación walk-forward empeoraron el F1 de cambios de XGBoost (0,189 -> 0,151).
+        numericas = [c for c in numericas if c not in VARIABLES_VOLATILIDAD]
     meta = {
         "objetivo_final": str(objetivo_final),
         "rezago_boletin_meses": cfg.rezago_boletin_meses,

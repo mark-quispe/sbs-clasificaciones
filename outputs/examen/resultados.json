@@ -80,28 +80,28 @@
       "cambios_acertados": 1
     },
     {
-      "modelo": "hist_gradient_boosting",
+      "modelo": "mlp",
       "n": 130,
       "cambios_reales": 6,
       "cambios_predichos": 7,
-      "f1_cambios": 0.3076923076923077,
-      "f1_macro": 0.44239970555760033,
-      "exactitud_balanceada": 0.646505376344086,
-      "exactitud_movimiento": 0.9307692307692308,
+      "f1_cambios": 0.15384615384615385,
+      "f1_macro": 0.3790945896209054,
+      "exactitud_balanceada": 0.5591397849462366,
+      "exactitud_movimiento": 0.9153846153846154,
       "f1_baja": 0.0,
-      "f1_mantiene": 0.9635627530364372,
-      "f1_sube": 0.36363636363636365,
+      "f1_mantiene": 0.9554655870445344,
+      "f1_sube": 0.18181818181818182,
       "precision_baja": 0.0,
       "recall_baja": 0.0,
-      "precision_sube": 0.4,
-      "recall_sube": 0.3333333333333333,
-      "deteccion_cambios": 0.3333333333333333,
-      "precision_cambios": 0.2857142857142857,
-      "falsas_alarmas": 0.04032258064516129,
-      "exactitud_categoria": 0.9307692307692308,
-      "exactitud_categoria_en_cambios": 0.3333333333333333,
-      "mae_escalones": 0.06923076923076923,
-      "cambios_acertados": 2
+      "precision_sube": 0.2,
+      "recall_sube": 0.16666666666666666,
+      "deteccion_cambios": 0.16666666666666666,
+      "precision_cambios": 0.14285714285714285,
+      "falsas_alarmas": 0.04838709677419355,
+      "exactitud_categoria": 0.9153846153846154,
+      "exactitud_categoria_en_cambios": 0.16666666666666666,
+      "mae_escalones": 0.08461538461538462,
+      "cambios_acertados": 1
     },
     {
       "modelo": "persistencia",
@@ -140,13 +140,13 @@
         "xgboost": "A",
         "logit_ordinal": "A-",
         "random_forest": "A",
-        "hist_gradient_boosting": "A"
+        "mlp": "A"
       },
       "p_cambio": {
         "xgboost": 0.24513423442840576,
         "logit_ordinal": 0.6605113869820386,
-        "random_forest": 0.526371080116668,
-        "hist_gradient_boosting": 0.3927996698885202
+        "random_forest": 0.5263710801166681,
+        "mlp": 0.9019879918739736
       }
     },
     {
@@ -160,13 +160,13 @@
         "xgboost": "B",
         "logit_ordinal": "B",
         "random_forest": "B",
-        "hist_gradient_boosting": "B"
+        "mlp": "B"
       },
       "p_cambio": {
         "xgboost": 0.14349085092544556,
         "logit_ordinal": 0.18279212158020963,
-        "random_forest": 0.5812755283850446,
-        "hist_gradient_boosting": 0.11660458535901619
+        "random_forest": 0.5812755283850447,
+        "mlp": 0.4219128429208633
       }
     },
     {
@@ -180,13 +180,13 @@
         "xgboost": "C+",
         "logit_ordinal": "C",
         "random_forest": "C",
-        "hist_gradient_boosting": "C"
+        "mlp": "C"
       },
       "p_cambio": {
         "xgboost": 0.23000329732894897,
         "logit_ordinal": 0.23262601684714235,
-        "random_forest": 0.593331003880346,
-        "hist_gradient_boosting": 0.22175719828570473
+        "random_forest": 0.5933310038803459,
+        "mlp": 0.377371824286171
       }
     },
     {
@@ -200,13 +200,13 @@
         "xgboost": "C",
         "logit_ordinal": "C",
         "random_forest": "C",
-        "hist_gradient_boosting": "C"
+        "mlp": "C"
       },
       "p_cambio": {
         "xgboost": 0.09689617156982422,
         "logit_ordinal": 0.18756267974427943,
         "random_forest": 0.6063091983826088,
-        "hist_gradient_boosting": 0.13251616443273484
+        "mlp": 0.5191400933866352
       }
     },
     {
@@ -220,13 +220,13 @@
         "xgboost": "B-",
         "logit_ordinal": "C+",
         "random_forest": "C+",
-        "hist_gradient_boosting": "B-"
+        "mlp": "C+"
       },
       "p_cambio": {
         "xgboost": 0.3625374436378479,
         "logit_ordinal": 0.20354294696764164,
         "random_forest": 0.5968167457688085,
-        "hist_gradient_boosting": 0.27973076031046595
+        "mlp": 0.2414804276008916
       }
     },
     {
@@ -240,13 +240,13 @@
         "xgboost": "C+",
         "logit_ordinal": "C+",
         "random_forest": "C+",
-        "hist_gradient_boosting": "C+"
+        "mlp": "C+"
       },
       "p_cambio": {
         "xgboost": 0.2836351990699768,
         "logit_ordinal": 0.19795894820383797,
         "random_forest": 0.6016878158254737,
-        "hist_gradient_boosting": 0.18112753457697794
+        "mlp": 0.27401961639907235
       }
     }
   ],

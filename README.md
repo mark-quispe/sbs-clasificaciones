@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#resultado-principal">Resultados</a> | <a href="outputs/dashboard/index.html">Dashboard</a> | <a href="#reproducirlo">Reproducirlo</a>
+  <a href="docs/INFORME_TECNICO.md">Informe técnico</a> (<a href="docs/INFORME_TECNICO.pdf">PDF</a>) | <a href="#resultado-principal">Resultados</a> | <a href="outputs/dashboard/index.html">Dashboard</a> | <a href="#reproducirlo">Reproducirlo</a>
 </p>
 
 <div align="center">
@@ -52,10 +52,10 @@ Cada semestre la SBS publica las clasificaciones de riesgo que las clasificadora
 | **XGBoost** (elegido) | **0,189** | **3 de 6** |
 | Random Forest | 0,181 | 1 de 6 |
 | Regresión logística ordinal | 0,174 | 0 de 6 |
-| HistGradientBoosting | 0,166 | 2 de 6 |
+| Red neuronal (MLP) | 0,166 | 1 de 6 |
 | Repetir la nota anterior | 0,000 | 0 de 6 |
 
-El informe completo está en [outputs/RESULTADOS.md](outputs/RESULTADOS.md).
+Random Forest es el que mejor ordena las probabilidades (ROC-AUC del cambio 0,80 frente a 0,71 de XGBoost), pero al marcar los cambios rinde parecido. El informe completo, con la matriz de confusión, ROC-AUC, PR-AUC y el desempeño por tipo de entidad (bancos, financieras, cajas municipales y cajas rurales), está en [outputs/RESULTADOS.md](outputs/RESULTADOS.md).
 
 ## Ver el dashboard
 
@@ -86,7 +86,7 @@ Descarga [outputs/dashboard/index.html](outputs/dashboard/index.html) y ábrelo 
 1. **Unidad.** Cada par entidad y clasificadora vigente en el reporte anterior. El modelo predice si su nota baja, se mantiene o sube un escalón.
 2. **Sin mirar el futuro.** Para proyectar un reporte solo se usa el semestral de seis meses antes y el boletín de cuatro meses antes (para septiembre 2026: marzo y mayo 2026). Una prueba automática verifica que cambiar datos posteriores no altera nada.
 3. **Validación como en la vida real.** Los modelos se ajustan con 2015–2017 y se evalúan en los 17 reportes de 2018 a 2026, cada uno entrenado solo con lo anterior.
-4. **Cuatro modelos.** XGBoost (principal), regresión logística ordinal, Random Forest y HistGradientBoosting. Se elige XGBoost salvo que otro sea claramente mejor.
+4. **Cuatro modelos.** Uno de cada enfoque: regresión logística ordinal (lineal), Random Forest (ensamble de árboles), XGBoost (boosting, el principal) y una red neuronal MLP. Se elige XGBoost salvo que otro sea claramente mejor.
 5. **Regla de decisión.** Cuántas subidas y bajadas marcar sale del ritmo de los últimos 8 reportes publicados; cuáles, de las que el modelo ve más claras. Sin esta regla los modelos casi solo marcaban bajadas.
 6. **Nada de copiar la nota anterior.** Las predicciones no se corrigen hacia la calificación previa.
 

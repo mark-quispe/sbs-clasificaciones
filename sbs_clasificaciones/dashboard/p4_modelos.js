@@ -4,8 +4,8 @@ pestana("modelos", "Comparativo de modelos", (panel) => {
   const M = D.modelos;
   const colorComparativa = (t,k) => {
     const oscuro = document.documentElement.dataset.theme === "dark";
-    const colores = oscuro ? {xgboost:"#4bbcab",logit_ordinal:"#e5b84b",random_forest:"#dc869c",hist_gradient_boosting:"#e59857"}
-      : {xgboost:"#197e72",logit_ordinal:"#947015",random_forest:"#ac4565",hist_gradient_boosting:"#b85e22"};
+    const colores = oscuro ? {xgboost:"#4bbcab",logit_ordinal:"#e5b84b",random_forest:"#dc869c",mlp:"#e59857"}
+      : {xgboost:"#197e72",logit_ordinal:"#947015",random_forest:"#ac4565",mlp:"#b85e22"};
     return colores[k] || t.muted;
   };
   const TODOS = [...MODELOS, ...Object.keys(G.baselines)];
@@ -224,12 +224,13 @@ pestana("modelos", "Comparativo de modelos", (panel) => {
 
   // Tabla completa de métricas
   tMetricas.append(el("header", {}, el("div", {}, el("h3", { text: "Tabla de métricas (walk-forward)" }),
-    el("p", { class: "nota", text: "Todas las métricas sobre los mismos pares; log-loss menor es mejor" }))),
+    el("p", { class: "nota", text: "Todas las métricas sobre los mismos pares; log-loss menor es mejor. ROC-AUC y PR-AUC miden cómo ordenan las probabilidades (macro: uno contra el resto; cambio: P(cambio) = 1 − P(mantiene)), sin depender de la regla de decisión. Las de persistencia y momentum no tienen probabilidades." }))),
     el("div", { class: "vista-tabla fija" }, tablaDatos(
       [{ t: "Modelo" }, { t: "F1 de cambios", num: true }, { t: "F1 macro", num: true }, { t: "Exact. bal.", num: true }, { t: "F1 baja", num: true }, { t: "F1 sube", num: true },
-        { t: "Precisión cambios", num: true }, { t: "Falsas alarmas", num: true }, { t: "Exact. categoría", num: true }, { t: "MAE escalones", num: true }, { t: "Log-loss", num: true }],
+        { t: "Precisión cambios", num: true }, { t: "Falsas alarmas", num: true }, { t: "Exact. categoría", num: true }, { t: "MAE escalones", num: true }, { t: "Log-loss", num: true },
+        { t: "ROC-AUC macro", num: true }, { t: "PR-AUC macro", num: true }, { t: "ROC-AUC cambio", num: true }, { t: "PR-AUC cambio", num: true }],
       TODOS.map((k) => { const x = RES[k]; return [nombreModelo(k) + (k === sel ? " ★" : ""), fmt(x.f1_cambios, 3), fmt(x.f1_macro, 3), fmt(x.exactitud_balanceada, 3), fmt(x.f1_baja, 3), fmt(x.f1_sube, 3),
-        x.precision_cambios === null ? "—" : pct(x.precision_cambios), pct(x.falsas_alarmas), pct(x.exactitud_categoria), fmt(x.mae_escalones, 3), x.log_loss === null || x.log_loss === undefined ? "—" : fmt(x.log_loss, 3)]; }))));
+        x.precision_cambios === null ? "—" : pct(x.precision_cambios), pct(x.falsas_alarmas), pct(x.exactitud_categoria), fmt(x.mae_escalones, 3), ...["log_loss", "roc_auc_macro", "pr_auc_macro", "roc_auc_cambio", "pr_auc_cambio"].map((c) => (x[c] === null || x[c] === undefined ? "—" : fmt(x[c], 3)))]; }))));
 
   // Pares con algún cambio predicho
   const pares = new Map();
