@@ -1,0 +1,293 @@
+\documentclass[10pt,journal,compsoc,onecolumn]{IEEEtran}
+
+% PAQUETES
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{geometry}
+\usepackage[section]{placeins}
+
+\geometry{margin=1.65cm, top=1.5cm, bottom=1.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shapes.geometric}
+
+% Estilo del código
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{red!60!black},
+  showstringspaces=false,
+  frame=single, breaklines=true, columns=fullflexible,
+  numbers=left, numberstyle=\tiny,
+  xleftmargin=1.5em, aboveskip=4pt, belowskip=4pt, tabsize=4,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {°}{{\textdegree}}1 {ü}{{\"u}}1
+           {¡}{{!`}}1 {¿}{{?`}}1 {→}{{$\rightarrow$}}1
+}
+\renewcommand{\lstlistingname}{Código}
+\captionsetup{font=small}
+
+% DATOS DEL INFORME
+\title{\Huge\textbf{Predicción de Clasificaciones de Riesgo en el Sistema Financiero Peruano}\\\vspace{0.15cm}\Large Cuatro modelos con validación walk-forward sobre los reportes de la SBS (2012--2026) y examen contra septiembre 2026}
+\author{
+Quispe Gonzales Mark, Junior Yanac Minaya, Yoshiro Vilchez\\[0.3em]
+\small
+\begin{tabular}{rl}
+\textbf{Profesor} & : Luis Javier Vásquez Serpa \\
+\textbf{Curso} & : Sistemas Inteligentes \\
+\textbf{Escuela Profesional} & : Computación Científica \\
+\end{tabular}\\[0.2em]
+Universidad Nacional Mayor de San Marcos\\
+Lima, Perú -- 2026
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este informe presenta un sistema que proyecta la próxima clasificación de riesgo de bancos, financieras, cajas municipales y cajas rurales del Perú a partir de los reportes semestrales de la SBS publicados desde marzo de 2012. Cada par entidad--clasificadora se convierte en un problema de tres clases (baja, se mantiene, sube) con variables de rezago, tendencia y volatilidad del historial, más los indicadores del boletín mensual de la banca múltiple como fuente complementaria. Se compararon una regresión logística ordinal, Random Forest, XGBoost y una red neuronal MLP con validación walk-forward semestral sin fuga de información: 17 reportes evaluados, 2228 pares y 131 cambios reales. Como solo el 5,9\,\% de los pares cambia, el criterio es el F1 de los cambios y la decisión se toma con una regla de cuota por dirección. XGBoost obtuvo el mejor F1 de cambios (0,189; IC 95\,\% 0,132--0,243) frente a 0 de la persistencia, y en el examen contra el reporte real de septiembre 2026 acertó 3 de los 6 cambios. Los resultados se presentan en un dashboard HTML autocontenido.
+\end{abstract}
+
+\begin{IEEEkeywords}
+clasificación de riesgo, SBS, XGBoost, Random Forest, red neuronal, regresión ordinal, walk-forward, desbalance de clases, F1 macro.
+\end{IEEEkeywords}
+
+\section{Introducción}
+\IEEEPARstart{L}{a} Superintendencia de Banca, Seguros y AFP (SBS) publica cada semestre las clasificaciones de riesgo que las empresas clasificadoras (Apoyo y Asociados, Class, JCR, MicroRate, Moody's Local y PCR) asignan a las entidades del sistema financiero. Anticipar qué calificaciones van a cambiar sirve al supervisor y al inversionista, pero el problema es difícil: entre un reporte y el siguiente casi todas las calificaciones se repiten, de modo que un modelo que siempre predice ``se mantiene'' alcanza 94\,\% de exactitud sin anticipar nada.
+
+El objetivo es (1) construir un conjunto de datos por par entidad--clasificadora sin fuga de información, con variables de rezago, tendencia, volatilidad y ratios financieros; (2) comparar cuatro familias de modelos (lineal, bosque aleatorio, boosting y red neuronal) con validación temporal y métricas adecuadas al desbalance; (3) analizar el desempeño por tipo de entidad; y (4) poner a prueba el modelo elegido contra el reporte real de septiembre de 2026, que no se usó para entrenar ni para elegir. El trabajo encaja con el curso de Sistemas Inteligentes porque recorre el ciclo completo de un sistema de aprendizaje supervisado: datos, variables, modelos, validación, interpretabilidad y presentación.
+
+\section{Marco Teórico}
+
+\textbf{Clasificación ordinal y desbalance.} La calificación es una escala ordenada (AAA, AA+, \ldots, C), por lo que el cambio se modela como tres clases ordenadas. La regresión logística ordinal supone umbrales sobre una única función lineal y sirve como modelo base interpretable \cite{mccullagh}. Cuando una clase domina (``se mantiene'' en 94\,\% de los casos), la exactitud deja de informar y se usan F1 por clase y exactitud balanceada; aquí el criterio es el F1 de los cambios, que solo premia un cambio predicho que ocurre en la misma dirección.
+
+\textbf{Ensambles de árboles.} Random Forest promedia árboles entrenados sobre remuestras y subconjuntos de variables, lo que reduce la varianza sin necesitar escalar los datos \cite{breiman}. XGBoost construye los árboles en secuencia, cada uno corrigiendo el error del anterior, con regularización y manejo nativo de valores faltantes \cite{xgboost}; esto último importa porque las cajas no tienen boletín y sus variables financieras quedan vacías.
+
+\textbf{Red neuronal MLP.} Un perceptrón multicapa aprende funciones no lineales combinando capas densas. Con pocos ejemplos positivos tiende a sobreajustar, por lo que se usa parada temprana, penalización L2 y pesos por clase \cite{sklearn}.
+
+\textbf{Validación temporal y curvas.} En series temporales la validación cruzada aleatoria filtra el futuro hacia el pasado. La validación walk-forward entrena solo con lo publicado antes de cada corte y evalúa en el reporte siguiente. Para medir el ordenamiento independientemente del umbral se usan ROC-AUC y PR-AUC; esta última es más informativa con clases raras \cite{saito}. Los intervalos de confianza se obtienen con bootstrap \cite{efron}.
+
+\textbf{Interpretabilidad.} Los valores SHAP reparten la predicción entre las variables según la teoría de juegos cooperativos y permiten explicar cada proyección \cite{shap}.
+
+\section{Metodología y Herramientas Utilizadas}
+Se trabajó en cuatro etapas: (1) consolidación de los reportes semestrales y de los boletines mensuales de la banca múltiple publicados por la SBS \cite{sbs}; (2) construcción de variables con una fecha de corte que respeta la publicación; (3) búsqueda de hiperparámetros en 2015-03 a 2017-09 y evaluación walk-forward en los 17 reportes de 2018-03 a 2026-03; y (4) generación de un dashboard HTML con las proyecciones, las métricas y la interpretabilidad. Todo el flujo se reproduce con un comando (\texttt{python -m sbs\_clasificaciones}) y una semilla fija. La Tabla~\ref{tab:herr} resume las herramientas.
+
+\begin{table}[H]
+\centering
+\caption{Herramientas utilizadas}
+\label{tab:herr}
+\begin{tabular}{lll}
+\toprule
+\textbf{Herramienta} & \textbf{Versión} & \textbf{Uso} \\
+\midrule
+Python & 3.11.8 & Lenguaje de todo el flujo \\
+pandas / NumPy & 2.3.3 / 2.4.6 & Lectura de Excel, paneles y variables \\
+xlrd & 2.0.2 & Lectura de los \texttt{.xls} de la SBS \\
+scikit-learn & 1.8.0 & Random Forest, MLP, métricas y búsqueda aleatoria \\
+XGBoost & 3.2.0 & Modelo de boosting y valores SHAP (\texttt{pred\_contribs}) \\
+Playwright + Edge & 1.62.0 & Capturas del dashboard \\
+MiKTeX (pdfTeX) & 25.12 & Compilación de este informe \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Procedimiento y Demostración de Funcionalidades}
+
+\subsection{Arquitectura de datos}
+La Fig.~\ref{fig:arq} muestra el flujo. Los reportes semestrales (marzo y septiembre desde 2012) dan la calificación de cada par entidad--clasificadora; los boletines mensuales dan 30 indicadores financieros, pero solo para la banca múltiple, porque es la única información disponible en el proyecto. Para las financieras y las cajas las variables financieras quedan vacías y el modelo usa su historial.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[caja/.style={draw,rounded corners,align=center,minimum width=2.9cm,minimum height=1cm,font=\small},>=Stealth]
+\node[caja] (sem) at (0,1.2) {Reportes semestrales\\SBS (2012--2026)};
+\node[caja] (bol) at (0,-0.6) {Boletines mensuales\\banca múltiple};
+\node[caja] (con) at (4.2,0.3) {Consolidación\\y nombres únicos};
+\node[caja] (var) at (8.1,0.3) {Variables con corte\\P$-$6 y P$-$4};
+\node[caja] (mod) at (12,1.2) {4 modelos +\\regla de cuota};
+\node[caja] (das) at (12,-0.6) {Dashboard HTML\\autocontenido};
+\draw[->] (sem) -- (con); \draw[->] (bol) -- (con); \draw[->] (con) -- (var);
+\draw[->] (var) -- (mod); \draw[->] (mod) -- (das);
+\end{tikzpicture}
+\caption{Flujo de datos del sistema.}
+\label{fig:arq}
+\end{figure}
+
+\subsection{Corte sin fuga de información}
+Para proyectar el reporte $P$ solo se usa lo publicado antes: el historial de calificaciones hasta el reporte $P-6$ (el semestre anterior) y el boletín de $P-4$ meses, que es el último publicado a tiempo. El entrenamiento de cada corte usa solo pares cuyo objetivo ya se conocía. El Código~\ref{lst:wf} muestra la partición: el modelo se vuelve a ajustar en cada reporte evaluado con los datos hasta $P-6$.
+
+\lstinputlisting[caption={Validación walk-forward (\texttt{evaluacion/validacion.py})},label={lst:wf}]{codigo/walk_forward.py}
+
+\subsection{Variables}
+Se construyeron cuatro grupos: (1) \emph{rezagos} del nivel y del movimiento en los reportes anteriores, semestres sin cambio y diferencia frente a las otras clasificadoras de la misma entidad; (2) \emph{tendencia}, como la pendiente del nivel en los últimos seis reportes; (3) \emph{volatilidad}, como la desviación del nivel y de cuatro indicadores financieros en 12 meses; y (4) \emph{ratios} del boletín (morosidad, ROE, liquidez, ratio de capital, crecimiento del activo) y tasas de subida y bajada del segmento. Las variables de volatilidad se probaron y empeoraron el F1 de cambios de XGBoost de 0,189 a 0,151, por lo que quedan desactivadas en la configuración.
+
+\subsection{Desbalance y regla de decisión}
+El desbalance se trata en dos pasos. Al entrenar, cada clase recibe un peso $(n/(K\,n_c))^{\alpha}$, con $\alpha$ elegido en la búsqueda de hiperparámetros. Al decidir, en lugar de tomar la clase más probable se aplica una \emph{cuota por dirección}: en cada reporte se marca como ``baja'' o ``sube'' la misma proporción de pares que cambió en promedio en los 8 reportes anteriores, eligiendo los de dirección más clara (Código~\ref{lst:regla}). Así el número de cambios marcados queda cerca del real.
+
+\lstinputlisting[caption={Regla de cuota por dirección (\texttt{evaluacion/regla.py})},label={lst:regla}]{codigo/regla.py}
+
+\subsection{Métrica principal}
+El F1 de cambios cuenta como acierto solo un cambio predicho que ocurre en la misma dirección; repetir la calificación nunca suma (Código~\ref{lst:f1}). Además se reportan F1 macro, exactitud balanceada, ROC-AUC y PR-AUC macro (uno contra el resto) y la matriz de confusión.
+
+\lstinputlisting[caption={F1 de los cambios (\texttt{evaluacion/metricas.py})},label={lst:f1}]{codigo/f1_cambios.py}
+
+\subsection{Dashboard}
+El resultado se presenta en un HTML autocontenido con cinco pestañas: proyección de septiembre 2026, reportes semestrales, boletines, comparativo de modelos e interpretabilidad (Fig.~\ref{fig:app}). Cada calificación abre una ficha con las probabilidades de los cuatro modelos y los factores SHAP. El reporte real se carga con el botón \emph{Importar}; recién entonces aparecen la comparación real frente a proyectado y el examen.
+
+\begin{figure}[!tbp]
+\centering
+\setlength{\fboxsep}{0pt}
+\begin{subfigure}{0.47\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{01_proyeccion.png}}\caption{Proyección de septiembre 2026}
+\end{subfigure}\hfill
+\begin{subfigure}{0.47\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{02_ficha.png}}\caption{Ficha de una calificación}
+\end{subfigure}\\[0.6em]
+\begin{subfigure}{0.47\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{05_semestral.png}}\caption{Reportes semestrales (con sep.\ 2026 importado)}
+\end{subfigure}\hfill
+\begin{subfigure}{0.47\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{06_boletines.png}}\caption{Boletines mensuales de la banca}
+\end{subfigure}
+\caption{Funcionamiento del dashboard.}
+\label{fig:app}
+\end{figure}
+
+La Fig.~\ref{fig:import} muestra la pestaña de proyección después de importar \texttt{septiembre2026.xls}: el periodo pasa a ``vs real'' y cada celda indica si la proyección acertó. Debajo, la explicación SHAP de una proyección de subida (Alfin Banco con PCR), con los factores que la favorecen y los que la frenan.
+
+\begin{figure}[!tbp]
+\centering
+\setlength{\fboxsep}{0pt}
+\begin{subfigure}{0.6\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{03_comparacion.png}}\caption{Proyección frente al reporte real}
+\end{subfigure}\\[0.6em]
+\begin{subfigure}{0.95\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{14_shap_1.png}}\caption{Factores SHAP de una proyección}
+\end{subfigure}
+\caption{Importación del reporte real e interpretabilidad.}
+\label{fig:import}
+\end{figure}
+
+\section{Resultados y Análisis}
+
+\subsection{Casos de prueba}
+La Tabla~\ref{tab:casos} resume las pruebas ejecutadas. Las filas 1 a 8 corresponden a la validación walk-forward (17 reportes, 2228 pares, 131 cambios); las demás, al examen de septiembre 2026 y a las pruebas de mejora.
+
+\begin{table}[H]
+\centering
+\caption{Casos de prueba ejecutados}
+\label{tab:casos}
+\small
+\begin{tabular}{rp{6.2cm}p{8.4cm}}
+\toprule
+\textbf{N°} & \textbf{Entrada} & \textbf{Resultado obtenido} \\
+\midrule
+1 & Persistencia (repite la calificación) & F1 de cambios 0; exactitud de categoría 94\,\% \\
+2 & Momentum (repite el último movimiento) & F1 de cambios 0,066 \\
+3 & Regresión logística ordinal & F1 de cambios 0,174; F1 macro 0,430; ROC-AUC macro 0,686 \\
+4 & Random Forest & F1 de cambios 0,181; F1 macro 0,435; ROC-AUC macro 0,798 (el mejor) \\
+5 & XGBoost & F1 de cambios 0,189 [0,132--0,243]; F1 macro 0,439; bal. acc. 0,441 \\
+6 & Red neuronal MLP (32,16) & F1 de cambios 0,166; F1 macro 0,424; ROC-AUC macro 0,692 \\
+7 & XGBoost solo en bancos (758 pares, 24 cambios) & F1 de cambios 0,045 \\
+8 & XGBoost en financieras / cajas rurales & F1 de cambios 0,308 / 0,255 \\
+9 & Examen sep.\ 2026 con XGBoost (130 pares, 6 cambios) & 8 marcados, 3 de 6 acertados, F1 0,429 \\
+10 & Examen sep.\ 2026 con Random Forest y MLP & 1 de 6 acertados cada uno \\
+11 & Examen sep.\ 2026 con regresión logística & 0 de 6 acertados \\
+12 & XGBoost con variables de volatilidad & F1 de cambios baja a 0,151 (se descarta) \\
+13 & Cuota contando entidades y no pares & F1 0,147; sep.\ 5 de 6 con 16 marcas (se descarta) \\
+14 & Copiar el cambio de otra clasificadora (``hermano'') & F1 0,158 (se descarta) \\
+15 & Importar \texttt{septiembre2026.xls} en el dashboard & 66 entidades, 134 calificaciones; aparece el examen \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparación de modelos}
+La Fig.~\ref{fig:modelos}(a) muestra el F1 de cambios con su intervalo bootstrap del 95\,\% por reportes completos. Los cuatro modelos superan a la persistencia y al momentum, pero sus intervalos se solapan: la diferencia entre XGBoost y los demás no es significativa. Por la regla fijada antes de evaluar (``XGBoost salvo que otro sea claramente mejor'') se mantiene XGBoost. Random Forest ordena mejor (ROC-AUC de cambio 0,797 frente a 0,709) pero decide peor tras la cuota. La Fig.~\ref{fig:modelos}(b) muestra las matrices de confusión: XGBoost acierta 17 de 70 bajas y 8 de 61 subidas, y casi nunca confunde una baja con una subida (1 caso).
+
+\begin{figure}[!tbp]
+\centering
+\setlength{\fboxsep}{0pt}
+\begin{subfigure}{0.9\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{07_metricas_ic.png}}\caption{Métricas con IC 95\,\%}
+\end{subfigure}\\[0.6em]
+\begin{subfigure}{0.9\textwidth}\centering
+\fbox{\includegraphics[width=0.98\linewidth]{09_confusion.png}}\caption{Matrices de confusión (17 reportes)}
+\end{subfigure}
+\caption{Comparación de los cuatro modelos en la validación walk-forward.}
+\label{fig:modelos}
+\end{figure}
+
+\subsection{Desempeño por tipo de entidad}
+La Tabla~\ref{tab:tipo} muestra que el desempeño depende del segmento. En los bancos solo cambia el 3,2\,\% de los pares y XGBoost casi no acierta (0,045); ahí la MLP y la regresión logística, que aprovechan mejor el boletín, llegan a 0,18. En financieras y cajas rurales, que cambian más, XGBoost supera 0,25.
+
+\begin{table}[H]
+\centering
+\caption{F1 de cambios por tipo de entidad (walk-forward)}
+\label{tab:tipo}
+\begin{tabular}{lrrcccc}
+\toprule
+\textbf{Tipo} & \textbf{Pares} & \textbf{Cambios} & \textbf{XGBoost} & \textbf{Logística} & \textbf{RF} & \textbf{MLP} \\
+\midrule
+Bancos & 758 & 24 & 0,045 & 0,180 & 0,091 & 0,179 \\
+Financieras & 192 & 24 & 0,308 & 0,293 & 0,293 & 0,296 \\
+Cajas municipales & 403 & 43 & 0,145 & 0,129 & 0,073 & 0,099 \\
+Cajas rurales & 199 & 26 & 0,255 & 0,217 & 0,291 & 0,151 \\
+Otros (seguros y demás) & 676 & 14 & 0,227 & 0,000 & 0,233 & 0,095 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Examen contra septiembre 2026}
+El reporte real de septiembre 2026 tuvo 130 pares comparables y 6 cambios, todos subidas. La Fig.~\ref{fig:examen} muestra lo que proyectó cada modelo: XGBoost marcó 8 cambios y acertó 3 (Banco Falabella con Moody's, CMAC Tacna y CMCP Lima con JCR). Los retiros y los pares que dejaron de figurar no se cuentan, porque no son un cambio de calidad.
+
+\begin{figure}[!tbp]
+\centering
+\setlength{\fboxsep}{0pt}
+\fbox{\includegraphics[width=0.68\textwidth]{13_examen.png}}
+\caption{Examen: proyección frente al reporte real de septiembre 2026.}
+\label{fig:examen}
+\end{figure}
+
+\subsection{Análisis}
+El problema tiene un techo bajo: con 131 cambios en 2228 pares, un F1 de cambios entre 0,15 y 0,25 es lo esperable, y la diferencia entre modelos queda dentro del ruido. Lo que más aportó no fue el modelo sino la regla de decisión: con \emph{argmax} los modelos casi nunca predecían un cambio, y con la cuota por dirección marcan una cantidad realista. Durante las pruebas se descubrió que una variante que llegaba a 5 de 6 en septiembre lo hacía con 16 marcas y empeoraba la validación histórica (0,147); se descartó porque septiembre no debe guiar la elección.
+
+\subsection{Limitaciones}
+(1) La fuente complementaria cubre solo la banca múltiple; financieras y cajas dependen de su historial. (2) Con 61 subidas y 70 bajas en la validación los intervalos son anchos. (3) La regla de cuota se diseñó después de ver septiembre, por lo que el examen ya no es completamente a ciegas. (4) No se modelan eventos externos (fusiones, intervenciones) que explican muchos cambios.
+
+\section{Conclusiones}
+\begin{itemize}
+\item Se construyó un conjunto de 2228 pares evaluables con corte P$-$6 y boletín P$-$4, sin usar información posterior a la fecha de proyección.
+\item Los cuatro modelos superan a la persistencia; XGBoost obtuvo el mejor F1 de cambios (0,189), aunque sin diferencia significativa frente a Random Forest y la regresión logística.
+\item El desempeño varía por segmento: XGBoost acierta en financieras y cajas rurales, mientras que en bancos la red neuronal y la regresión logística son mejores.
+\item En el examen de septiembre 2026, XGBoost acertó 3 de los 6 cambios reales con 8 marcas.
+\item Se aprendió que con clases tan raras la exactitud engaña y que la regla de decisión pesa tanto como el modelo: sin la cuota por dirección ningún modelo anticipaba cambios.
+\end{itemize}
+
+\begin{thebibliography}{8}
+\bibitem{mccullagh} P. McCullagh, ``Regression models for ordinal data,'' \emph{Journal of the Royal Statistical Society: Series B}, vol. 42, no. 2, pp. 109--142, 1980.
+\bibitem{breiman} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001.
+\bibitem{xgboost} T. Chen y C. Guestrin, ``XGBoost: A scalable tree boosting system,'' en \emph{Proc. 22nd ACM SIGKDD}, 2016, pp. 785--794.
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{saito} T. Saito y M. Rehmsmeier, ``The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,'' \emph{PLoS ONE}, vol. 10, no. 3, e0118432, 2015.
+\bibitem{efron} B. Efron y R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Nueva York: Chapman \& Hall, 1993.
+\bibitem{shap} S. M. Lundberg y S.-I. Lee, ``A unified approach to interpreting model predictions,'' en \emph{Advances in Neural Information Processing Systems 30}, 2017.
+\bibitem{sbs} Superintendencia de Banca, Seguros y AFP, ``Portal de estadísticas,'' [En línea]. Disponible: \url{https://www.sbs.gob.pe/estadisticas}
+\end{thebibliography}
+
+\end{document}

@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/INFORME_TECNICO.md">Informe técnico</a> (<a href="docs/INFORME_TECNICO.pdf">PDF</a>) | <a href="#resultado-principal">Resultados</a> | <a href="outputs/dashboard/index.html">Dashboard</a> | <a href="#reproducirlo">Reproducirlo</a>
+  <a href="informe.pdf">Informe técnico</a> (<a href="informe-sin-codigo.pdf">sin código</a>) | <a href="#resultado-principal">Resultados</a> | <a href="outputs/dashboard/index.html">Dashboard</a> | <a href="#reproducirlo">Reproducirlo</a>
 </p>
 
 <div align="center">

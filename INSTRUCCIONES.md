@@ -3,11 +3,10 @@
 ## Autores
 
 - Mark Quispe
-  
+
 - Yoshiro Vilchez
-  
+
 - Junior Yanac
-  
 
 ---
 
@@ -18,11 +17,10 @@ Desarrollar un proyecto completo para predecir las clasificaciones de riesgo cre
 La información recopilada abarca aproximadamente desde **2015 hasta 2026** e incluye principalmente:
 
 - Reportes semestrales de clasificaciones.
-  
+
 - Boletines informativos mensuales.
-  
+
 - Otros archivos Excel de la SBS que se encuentren dentro de `data/` y que sean útiles para construir variables predictoras.
-  
 
 El modelo principal del proyecto será **XGBoost Multiclase**, pero deberá compararse rigurosamente contra **otros tres modelos , los mejores que encuentres para esta tarea** , obteniendo un total de **4 modelos evaluados**.
 
@@ -71,50 +69,48 @@ Antes del modelado, realiza un inventario automático de `data/`.
 Determina:
 
 - archivos encontrados;
-  
+
 - tipo de archivo;
-  
+
 - hojas disponibles;
-  
+
 - número de registros;
-  
+
 - columnas;
-  
+
 - tipos de datos;
-  
+
 - rango temporal;
-  
+
 - valores nulos;
-  
+
 - duplicados;
-  
+
 - instituciones presentes;
-  
+
 - empresas clasificadoras;
-  
+
 - categorías de clasificación;
-  
+
 - posibles identificadores;
-  
+
 - variables comunes entre archivos;
-  
+
 - diferencias de nomenclatura entre años;
-  
+
 - cambios históricos en formatos;
-  
+
 - inconsistencias en nombres de instituciones;
-  
+
 - posibles variables útiles para predicción.
-  
 
 Debes distinguir claramente qué información corresponde a:
 
 1. Reportes semestrales.
-  
+
 2. Boletines mensuales.
-  
+
 3. Otros archivos auxiliares.
-  
 
 No destruyas ni modifiques los archivos originales.
 
@@ -129,15 +125,14 @@ Por lo tanto, una observación histórica utilizada para simular una predicción
 No utilizar accidentalmente:
 
 - clasificaciones futuras;
-  
+
 - boletines publicados posteriormente al período objetivo;
-  
+
 - columnas derivadas de información futura;
-  
+
 - estadísticas calculadas utilizando todo el dataset;
-  
+
 - transformaciones ajustadas antes de realizar la separación temporal.
-  
 
 Los encoders, imputadores, escaladores , etc, demás transformaciones que aprendan parámetros deben ajustarse exclusivamente con los datos de entrenamiento correspondientes.
 
@@ -166,13 +161,12 @@ Todos deben utilizar exactamente la misma definición del objetivo y una estrate
 Al final tendremos:
 
 1. XGBoost Multiclase.
-  
+
 2. Modelo alternativo 1.
-  
+
 3. Modelo alternativo 2.
-  
+
 4. Modelo alternativo 3.
-  
 
 ---
 
@@ -241,17 +235,16 @@ Trabaja progresivamente sobre la arquitectura creada.
 Puedes:
 
 - crear módulos;
-  
+
 - modificar módulos existentes;
-  
+
 - fusionar módulos;
-  
+
 - eliminar módulos innecesarios;
-  
+
 - crear nuevas funciones;
-  
+
 - reorganizar la arquitectura;
-  
 
 siempre que mejore técnicamente el proyecto.
 
@@ -262,9 +255,8 @@ siempre que mejore técnicamente el proyecto.
 Empieza AHORA por:
 
 1. Inspeccionar la carpeta `data/`.
-  
+
 2. Crear la arquitectura inicial de carpetas y módulos.
-  
 
 **No empieces entrenando XGBoost.**
 
