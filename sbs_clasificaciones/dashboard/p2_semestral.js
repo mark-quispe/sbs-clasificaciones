@@ -201,7 +201,9 @@ pestana("semestral", "Reportes semestrales", (panel) => {
     tarjetaAlerta,
     tarjetaCat,
     tarjetaInc,
-    tarjeta({ id: "s-movimientos", titulo: "Cambios por Semestre", nota: "Subidas, bajadas y retiros publicados por semestre. Un retiro no implica una baja de calificación.", clase: "c6", altura: 360 }),
+    tarjeta({ id: "s-movimientos", titulo: "Cambios por Semestre", nota: "Subidas hacia arriba; bajadas y retiros hacia abajo. Un retiro no implica una baja de calificación.", clase: "c6", altura: 360 }),
+
+    tarjeta({ id: "s-aporte", titulo: "Quién aporta los cambios", nota: "Subidas, bajadas y retiros de cada reporte, apilados por tipo de entidad. Cada capa vale lo que mide su grosor, no la altura a la que llega.", clase: "c12", altura: 360 }),
   );
   panel.append(kpis, rej);
   document.getElementById("s-movimientos").closest(".tarjeta").classList.add("estadistica-pareja");
@@ -229,6 +231,31 @@ pestana("semestral", "Reportes semestrales", (panel) => {
     return R.filter((r) => (!estado.tipo || r.tipo === estado.tipo) && coincide(r));
   }
 
+  // Franja inferior de las cifras: qué parte de los pares cambia en cada grupo (bancos y el resto), con los mismos filtros.
+  // Las retiradas se cuentan sobre los mismos pares para que los tres segmentos compartan escala.
+  function franjaCambio(F) {
+    const grupos = estado.elegida || estado.tipo ? [[estado.elegida || estado.tipo, F]]
+      : [["Bancos", F.filter((r) => r.tipo === "Banco")], ["Otras entidades", F.filter((r) => r.tipo !== "Banco")]];
+    const filas = grupos.map(([nombre, lista]) => {
+      const t = lista.filter((r) => r.delta !== null);
+      const n = t.length;
+      return { nombre, n, sube: t.filter((r) => r.delta < 0).length, baja: t.filter((r) => r.delta > 0).length,
+        ret: lista.filter((r) => r.cat === "RET").length };
+    }).filter((f) => f.n);
+    if (!filas.length) return el("div", { class: "kpi-franja oculto" });
+    const tasa = (f) => (f.sube + f.baja + f.ret) / f.n;
+    const tope = Math.max(0.04, Math.ceil(Math.max(...filas.map(tasa)) * 100 / 4) * 4 / 100);
+    const seg = (clase, k, f, nombre) => (k ? el("span", { class: `seg ${clase}`, style: `width:${(100 * k / f.n / tope).toFixed(2)}%`,
+      title: `${f.nombre}: ${k} ${nombre} de ${fmt(f.n, 0)} pares (${pct(k / f.n)})` }) : null);
+    return el("div", { class: "kpi-franja" },
+      el("div", { class: "franja-titulo" }, "Cuánto cambia, por grupo", el("small", { text: `escala 0–${Math.round(tope * 100)} % de los pares` })),
+      el("div", { class: "franja-filas" }, ...filas.map((f) => el("div", { class: "franja-fila" },
+        el("span", { class: "franja-nombre", text: f.nombre, title: f.nombre }),
+        el("div", { class: "franja-barra", role: "img", "aria-label": `${f.nombre}: ${f.sube} suben, ${f.baja} bajan, ${f.ret} retiradas de ${f.n} pares` },
+          ...[seg("sube", f.sube, f, "suben"), seg("baja", f.baja, f, "bajan"), seg("ret", f.ret, f, "retiradas")].filter(Boolean)),
+        el("span", { class: "franja-valor", text: `${pct(tasa(f))} cambia` })))));
+  }
+
   function actualizar() {
     const F = filtradas();
     const periodos = S.periodos;
@@ -247,18 +274,20 @@ pestana("semestral", "Reportes semestrales", (panel) => {
     const suben = trans.filter((r) => r.delta < 0).length, bajan = trans.filter((r) => r.delta > 0).length;
     const RETF = F.filter((r) => r.cat === "RET");
     const RETtot = R.filter((r) => r.cat === "RET" && coincide(r));
+    const kpiRet = kpi("Retiradas", `⚠ ${fmt(RETF.length, 0)}`, `${new Set(RETF.map((r) => r.ent)).size} entidades` +
+        (RETtot.length > RETF.length ? ` · ${RETtot.length} en todos los tipos` : "") + (RETF.length ? " · pulse ⚠ para verlas" : ""));
     kpis.replaceChildren(
       kpi("Calificaciones", fmt(F.length, 0), `${periodos.length} reportes`),
       kpi("Entidades", fmt(new Set(F.map((r) => r.ent)).size, 0), `${new Set(F.map((r) => r.cla)).size} clasificadoras`),
       kpi("Persistencia", trans.length ? pct(1 - (suben + bajan) / trans.length) : "—", "repiten la calificación anterior"),
       kpi("Subidas", fmt(suben, 0), trans.length ? pct(suben / trans.length) + " de los pares" : ""),
       kpi("Bajadas", fmt(bajan, 0), trans.length ? pct(bajan / trans.length) + " de los pares" : ""),
-      kpi("Retiradas", `⚠ ${fmt(RETF.length, 0)}`, `${new Set(RETF.map((r) => r.ent)).size} entidades` +
-        (RETtot.length > RETF.length ? ` · ${RETtot.length} en todos los tipos` : "") + (RETF.length ? " · pulse ⚠ para verlas" : "")),
+      kpiRet,
+      franjaCambio(F),
     );
     // «⚠ n» pulsable (se agranda al pasar el mouse): abre la lista de esas calificaciones retiradas.
     cerrarPopRet();
-    const kpiRet = kpis.lastElementChild, vRet = kpiRet.querySelector(".valor");
+    const vRet = kpiRet.querySelector(".valor");
     vRet.classList.add("ret");
     if (RETF.length) {
       const lista = RETF.slice();
@@ -324,18 +353,47 @@ pestana("semestral", "Reportes semestrales", (panel) => {
 
     // Subidas y bajadas
     const sub = conteo(trans.filter((r) => r.delta < 0), (r) => r.p), baj = conteo(trans.filter((r) => r.delta > 0), (r) => r.p);
+    // Columnas divergentes: subidas hacia arriba; bajadas y retiradas hacia abajo, apiladas. El eje muestra valores absolutos.
+    const arriba = Math.max(1, ...periodos.map((p) => sub.get(p) || 0));
+    const abajo = Math.max(1, ...periodos.map((p) => (baj.get(p) || 0) + (retP.get(p) || 0)));
+    const paso = Math.max(arriba, abajo) > 12 ? 5 : 2;
+    const marcas = [];
+    for (let v = -Math.ceil(abajo / paso) * paso; v <= Math.ceil(arriba / paso) * paso; v += paso) marcas.push(v);
     registrar("s-movimientos", (t) => ({
       data: [
         { type: "bar", name: "Suben", x: xs, y: periodos.map((p) => sub.get(p) || 0), marker: { color: t.pos }, hovertemplate: "%{x}<br><b>%{y}</b> suben<extra></extra>" },
-        { type: "bar", name: "Bajan", x: xs, y: periodos.map((p) => baj.get(p) || 0), customdata: periodos.map((p) => baj.get(p) || 0),
+        { type: "bar", name: "Bajan", x: xs, y: periodos.map((p) => -(baj.get(p) || 0)), customdata: periodos.map((p) => baj.get(p) || 0),
           marker: { color: t.neg }, hovertemplate: "%{x}<br><b>%{customdata}</b> bajan<extra></extra>" },
-        { type: "bar", name: "RET · retiradas", x: xs, y: periodos.map((p) => retP.get(p) || 0), customdata: periodos.map((p) => retP.get(p) || 0),
-          text: periodos.map((p) => (retP.get(p) ? `RET ${retP.get(p)}` : "")), textposition: "outside", textfont: { color: t.ret, size: 13 }, cliponaxis: false,
+        { type: "bar", name: "RET · retiradas", x: xs, y: periodos.map((p) => -(retP.get(p) || 0)), customdata: periodos.map((p) => retP.get(p) || 0),
           marker: { color: document.documentElement.dataset.theme === "dark" ? "#e5b84b" : "#947015" }, hovertemplate: "%{x}<br><b>%{customdata}</b> calificaciones retiradas<extra></extra>" },
       ],
-      layout: { barmode: "group", bargap: 0.25, margin: { l: 55, r: 20, t: 45, b: 65 }, yaxis: { title: { text: "Calificaciones" }, rangemode: "tozero" }, xaxis: { type: "category", nticks: 10, tickangle: 0 } },
+      layout: { barmode: "relative", bargap: 0.35, margin: { l: 55, r: 20, t: 45, b: 65 },
+        yaxis: { title: { text: "▼ bajan · suben ▲" }, tickvals: marcas, ticktext: marcas.map((v) => String(Math.abs(v))),
+          range: [marcas[0] - paso * 0.2, marcas[marcas.length - 1] + paso * 0.2], zeroline: true, zerolinewidth: 1.5 },
+        xaxis: { type: "category", tickangle: 0, tickvals: xs.filter((_, i) => i % 6 === 0), automargin: true } },
     }), () => ({ columnas: [{ t: "Reporte" }, { t: "Suben", num: true }, { t: "Bajan", num: true }, { t: "RET · retiradas", num: true }],
       filas: periodos.map((p) => [etiquetaPeriodo(p), sub.get(p) || 0, baj.get(p) || 0, retP.get(p) || 0]) }));
+
+    // Aporte por tipo de entidad: capas apiladas; la de más cambios abajo para que su grosor se lea contra el eje.
+    // Color fijo por tipo (no por rango, para que no cambie al filtrar); los tipos menores van juntos en «Otros».
+    const COLOR_TIPO = { "Banco": "#257de0", "Financiera": "#f47230", "Caja Municipal de Ahorro y Crédito": "#00b894",
+      "Caja Rural de Ahorro y Crédito": "#f2a600", "Seguros": "#ee7fac" };
+    const grupoTipo = (tp) => (COLOR_TIPO[tp] ? tp : "Otros");
+    const colorTipo = (tp) => COLOR_TIPO[tp] || "#888780";
+    const cambiaTipo = conteo(F.filter((r) => (r.delta !== null && r.delta !== 0) || r.cat === "RET"), (r) => `${r.p}|${grupoTipo(r.tipo)}`);
+    const tiposAp = [...new Set(F.map((r) => grupoTipo(r.tipo)))]
+      .map((tp) => [tp, periodos.reduce((a, p) => a + (cambiaTipo.get(`${p}|${tp}`) || 0), 0)])
+      .filter(([, n]) => n).sort((x, y) => (x[0] === "Otros") - (y[0] === "Otros") || y[1] - x[1]).map(([tp]) => tp);
+    registrar("s-aporte", () => ({
+      data: tiposAp.map((tp) => {
+        const y = periodos.map((p) => cambiaTipo.get(`${p}|${tp}`) || 0);
+        return { type: "scatter", mode: "lines", name: tp, x: xs, y, stackgroup: "uno", line: { color: colorTipo(tp), width: 1.5 },
+          fillcolor: conAlfa(colorTipo(tp), 0.35), hovertemplate: `${tp}: <b>%{y}</b><extra></extra>` };
+      }),
+      layout: { hovermode: "x unified", legend: { traceorder: "reversed" }, margin: { l: 55, r: 20, t: 45, b: 65 }, yaxis: { title: { text: "Calificaciones que cambian" }, rangemode: "tozero" },
+        xaxis: { type: "category", tickangle: 0, tickvals: xs.filter((_, i) => i % 4 === 0), automargin: true } },
+    }), () => ({ columnas: [{ t: "Reporte" }, ...tiposAp.map((tp) => ({ t: tp, num: true }))],
+      filas: periodos.map((p) => [etiquetaPeriodo(p), ...tiposAp.map((tp) => cambiaTipo.get(`${p}|${tp}`) || 0)]) }));
 
     // Por clasificadora
     const porPC = conteo(F, (r) => `${r.p}|${r.cla}`);

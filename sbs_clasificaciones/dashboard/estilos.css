@@ -218,7 +218,7 @@ main { padding-top: 8px; padding-bottom: 96px; }
 /* ---------- Franja de cifras ---------- */
 .kpis { display: flex; flex-wrap: wrap; margin: 0 0 32px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg); }
 .kpi { position: relative; flex: 1 1 170px; padding: 16px 20px; border-right: 1px solid var(--border); }
-.kpi:last-child { border-right: 0; }
+.kpi:last-child, .kpi:has(+ .kpi-franja) { border-right: 0; }
 .kpi .etiqueta { font: 500 13px/1.3 var(--font); color: var(--text-muted); }
 .kpi .valor { font: 500 28px/1.15 var(--font-datos); margin-top: 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .kpi .valor.texto-valor { font: 500 18px/1.3 var(--font); padding-top: 4px; letter-spacing: -0.01em; }
@@ -226,6 +226,20 @@ main { padding-top: 8px; padding-bottom: 96px; }
 .kpi .delta-bueno { color: var(--good-text); }
 .kpi .delta-malo { color: var(--critical-text); }
 .kpi .valor.ret { color: var(--ret); }
+/* Franja bajo las cifras: el porcentaje que cambia por grupo, alineado bajo Persistencia…Retiradas. */
+.kpi-franja { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 2fr; border-top: 1px dashed var(--border); }
+.kpi-franja.oculto { display: none; }
+.franja-titulo { padding: 12px 20px; font: 500 13px/1.3 var(--font); color: var(--text-muted); align-self: center; }
+.franja-titulo small { display: block; font-weight: 400; font-size: 12px; margin-top: 2px; }
+.franja-filas { padding: 10px 20px; border-left: 1px solid var(--border); display: grid; gap: 6px; }
+.franja-fila { display: grid; grid-template-columns: 120px minmax(0, 1fr) 96px; gap: 12px; align-items: center; font-size: 13px; }
+.franja-nombre { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.franja-valor { text-align: right; font-variant-numeric: tabular-nums; }
+.franja-barra { display: flex; height: 12px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--text-muted) 14%, transparent); }
+.franja-barra .seg { height: 100%; border-right: 2px solid var(--surface-1); }
+.franja-barra .seg:last-child { border-right: 0; }
+.franja-barra .sube { background: var(--sube); } .franja-barra .baja { background: var(--baja); } .franja-barra .ret { background: var(--ret); }
+@media (max-width: 720px) { .kpi-franja { grid-template-columns: 1fr; } .franja-filas { border-left: 0; } .franja-fila { grid-template-columns: 90px minmax(0,1fr) 80px; } }
 .kpi .valor.pulsable { display: inline-block; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .kpi .valor.pulsable:hover, .kpi .valor.pulsable[aria-expanded="true"] { text-decoration-color: currentColor; }
