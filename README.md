@@ -92,14 +92,7 @@ Descarga [outputs/dashboard/index.html](outputs/dashboard/index.html) y ábrelo 
 
 ## Reproducirlo
 
-> [!TIP]
-> Pídeselo a Claude:
->
-> ```text
-> Clona mark-quispe/sbs-clasificaciones de GitHub, instala lo que pide requirements.txt y corre el pipeline completo con python -m sbs_clasificaciones todo.
-> ```
-
-A mano (probado con Python 3.11):
+Probado con Python 3.11:
 
 ```bash
 pip install -r requirements.txt
@@ -122,6 +115,12 @@ python -m unittest discover -s tests -t .  # pruebas
 ```
 
 Se comprueba que funcionó cuando se abre `outputs/dashboard/index.html` y la pestaña 1 muestra la proyección.
+
+Otra opción es pedírselo a una IA:
+
+```text
+Clona mark-quispe/sbs-clasificaciones de GitHub, instala lo que pide requirements.txt y corre el pipeline completo con python -m sbs_clasificaciones todo.
+```
 
 ## Estructura
 
