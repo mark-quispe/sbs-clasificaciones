@@ -1209,6 +1209,12 @@ html.hover-en-pausa #tip {visibility:hidden!important;}
 
 
 .ficha-factores-contenedor {margin:8px 0 14px;}
+.lectura-indicador {margin-top:18px;}
+.lectura-indicador h4 {font:500 14px/1.3 var(--font);margin:0;}
+.lectura-indicador .ficha-factores-tabla {width:100%;font-size:13px;}
+.lectura-indicador .ficha-factores-tabla th:first-child {width:190px;}
+.lectura-indicador .ficha-factores-tabla td {vertical-align:top;}
+.lectura-nota {margin:6px 0 0;font-size:12px;color:var(--text-muted);line-height:1.45;}
 dialog.detalle table.datos.ficha-factores-tabla {width:100%;margin:0;font-size:12px;}
 dialog.detalle .ficha-factores-tabla th {font-size:11px;padding:7px 10px;}
 dialog.detalle .ficha-factores-tabla td {padding:9px 10px;vertical-align:top;}

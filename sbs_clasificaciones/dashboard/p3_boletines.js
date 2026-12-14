@@ -25,6 +25,106 @@ const KPI_SISTEMA = [
   { codigo: "ratio_de_liquidez_mn_promedio_de_saldos_del_mes", sube_es_bueno: true, unidad: "%" },
 ];
 
+/* Lectura de cada indicador: qué mide, si subir es bueno, y por qué puede tomar valores extremos.
+   sube: true = subir es bueno, false = subir es malo, null = depende. */
+const LECTURA = {
+  ratio_de_capital_global: ["Capital propio del banco frente a lo que arriesga en préstamos e inversiones (patrimonio efectivo / activos ponderados por riesgo).", true,
+    "Un banco nuevo o con poca cartera tiene mucho capital frente a lo poco que arriesga."],
+  pasivo_total_capital_social_y_reservas_n_de_veces: ["Cuántas veces sus deudas superan al capital aportado y sus reservas: cuánto se apalanca el banco.", false,
+    "Cambia mucho si el banco reclasifica su capital social, aunque su patrimonio no cambie."],
+  creditos_atrasados_criterio_sbs_creditos_directos: ["Morosidad: qué parte de los préstamos se paga tarde.", false,
+    "Un banco con muy pocos préstamos puede tener una morosidad alta con unos pocos créditos atrasados."],
+  creditos_atrasados_con_mas_de_90_dias_de_atraso_creditos_directos: ["Préstamos con más de 90 días de atraso, sobre el total: la mora más grave.", false,
+    "Un banco con muy pocos préstamos puede tener una mora alta con unos pocos créditos atrasados."],
+  creditos_refinanciados_y_reestructurados_creditos_directos: ["Préstamos a los que se cambiaron las condiciones porque el cliente no podía pagar.", false,
+    "Un banco con muy pocos préstamos puede tener un valor alto con unos pocos casos."],
+  creditos_atrasados_mn_criterio_sbs_creditos_directos_mn: ["Morosidad de los préstamos en soles.", false,
+    "Un banco que casi no presta en soles puede tener una morosidad alta con unos pocos créditos."],
+  creditos_atrasados_me_criterio_sbs_creditos_directos_me: ["Morosidad de los préstamos en dólares.", false,
+    "Un banco que casi no presta en dólares puede tener una morosidad alta con unos pocos créditos."],
+  provisiones_creditos_atrasados: ["Cuánto dinero reservó el banco para cubrir los préstamos atrasados (100 % = los cubre todos).", true,
+    "Si el banco casi no tiene préstamos atrasados, cualquier provisión da un porcentaje enorme."],
+  cartera_atrasada_ajustada: ["Morosidad que suma también los préstamos castigados (dados por perdidos).", false,
+    "Un banco con muy pocos préstamos puede tener un valor alto con unos pocos casos."],
+  cartera_de_alto_riesgo_ajustada: ["Préstamos atrasados, refinanciados y castigados: toda la cartera con problemas.", false,
+    "Un banco con muy pocos préstamos puede tener un valor alto con unos pocos casos."],
+  gastos_de_administracion_anualizados_activo_productivo_promedio: ["Cuánto gasta el banco en operar por cada sol que tiene trabajando: su eficiencia.", false,
+    "Un banco nuevo o pequeño gasta mucho en operar frente a lo poco que tiene trabajando."],
+  gastos_de_operacion_margen_financiero_total: ["Qué parte de lo que gana por intereses se va en gastos de operación.", false,
+    "Si el margen es casi cero o negativo, la división da valores enormes o negativos."],
+  ingresos_financieros_ingresos_totales: ["Qué parte de los ingresos viene del negocio financiero (intereses), y no de comisiones u otros.", null,
+    "Puede pasar de 100 % si el banco tiene otros resultados negativos."],
+  ingresos_financieros_anualizados_activo_productivo_promedio: ["Cuánto rinde en intereses cada sol que el banco tiene trabajando.", true,
+    "Un banco que recién empieza tiene poco activo y el cociente se dispara."],
+  creditos_directos_personal_s_miles: ["Préstamos por trabajador (miles de soles): productividad del personal.", true,
+    "Un banco con poco personal y préstamos grandes a empresas da valores muy altos."],
+  depositos_numero_de_oficinas_s_miles: ["Depósitos por oficina (miles de soles).", true,
+    "Un banco con una sola oficina y depósitos grandes da valores muy altos."],
+  utilidad_neta_anualizada_patrimonio_promedio: ["ROE: cuánto gana el banco por cada sol de capital de sus dueños.", true,
+    "Si el patrimonio es muy chico o el banco pierde mucho, da valores extremos o negativos."],
+  utilidad_neta_anualizada_activo_promedio: ["ROA: cuánto gana el banco por cada sol de activos.", true,
+    "Un banco nuevo o en pérdidas puede dar valores extremos o negativos."],
+  ratio_de_liquidez_mn_promedio_de_saldos_del_mes: ["Qué parte de sus deudas de corto plazo en soles puede pagar con dinero disponible.", true,
+    "Cuando un banco casi no tiene deudas de corto plazo en soles, la división entre un número muy chico da miles de por ciento."],
+  ratio_de_liquidez_me_promedio_de_saldos_del_mes: ["Qué parte de sus deudas de corto plazo en dólares puede pagar con dinero disponible.", true,
+    "Cuando un banco casi no tiene deudas de corto plazo en dólares, la división entre un número muy chico da miles de por ciento."],
+  caja_y_bancos_mn_obligaciones_a_la_vista_mn_n_de_veces: ["Efectivo en soles frente a los depósitos en soles que se pueden retirar en cualquier momento.", true,
+    "Si el banco casi no tiene depósitos a la vista en soles, el cociente se dispara."],
+  caja_y_bancos_en_me_obligaciones_a_la_vista_me_n_de_veces: ["Efectivo en dólares frente a los depósitos en dólares que se pueden retirar en cualquier momento.", true,
+    "Si el banco casi no tiene depósitos a la vista en dólares, el cociente se dispara."],
+  posicion_global_promedio_patrimonio_efectivo: ["Cuánto está expuesto el banco a que suba o baje el dólar, frente a su capital.", null,
+    "Un banco con poco capital puede mostrar una exposición grande."],
+};
+
+/* Casos que distorsionan el gráfico de evolución, detectados con reglas fijas sobre los datos del rango. */
+function casosEvolucion(variable, banco, i0, i1, entidades) {
+  const n = (x) => x !== null && x !== undefined;
+  const todos = entidades.flatMap((e) => serieB(variable, e).slice(i0, i1 + 1).filter((x) => n(x) && x !== 0).map(Math.abs)).sort((a, b) => a - b);
+  const mediana = todos.length ? todos[Math.floor(todos.length / 2)] : 0;
+  const extremos = [], saltos = [], ceros = [];
+  for (const e of entidades) {
+    const s = serieB(variable, e);
+    let max = null, iMax = -1;
+    for (let i = i0; i <= i1; i++) if (n(s[i]) && (max === null || Math.abs(s[i]) > Math.abs(max))) { max = s[i]; iMax = i; }
+    if (max !== null && mediana > 0 && Math.abs(max) > 10 * mediana) extremos.push({ e, v: max, p: B.periodos[iMax] });
+    // Salto que va y vuelve: el valor se multiplica o divide por 3 o más y regresa a su nivel en 12 meses o menos.
+    for (let i = Math.max(i0, 1); i <= i1; i++) {
+      const a = s[i - 1], b = s[i];
+      if (!n(a) || !n(b) || a <= 0 || b <= 0) continue;
+      const r = b / a;
+      if (r < 3 && r > 1 / 3) continue;
+      for (let j = i + 1; j <= Math.min(i1, i + 12); j++) {
+        if (n(s[j]) && s[j] > 0 && s[j] / a < 1.5 && s[j] / a > 2 / 3) { saltos.push({ e, desde: B.periodos[i], hasta: B.periodos[j - 1], a, b }); break; }
+      }
+    }
+    // Cero aislado entre dos meses con valor: casi siempre un mes que la SBS no publicó.
+    for (let i = Math.max(i0, 1); i < i1; i++) {
+      if (s[i] === 0 && n(s[i - 1]) && n(s[i + 1]) && s[i - 1] !== 0 && s[i + 1] !== 0) ceros.push({ e, p: B.periodos[i] });
+    }
+  }
+  extremos.sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+  // Un banco con valores extremos ya tiene su explicación; sus saltos son el mismo efecto del denominador casi cero.
+  const conExtremo = new Set(extremos.map((x) => x.e));
+  saltos.splice(0, saltos.length, ...saltos.filter((x) => !conExtremo.has(x.e)));
+  const primero = (lista) => lista.sort((a, b) => (b.e === banco) - (a.e === banco));
+  // Bancos que se alejan del total de la banca (3 veces o más, arriba o abajo) sin ser valores extremos:
+  // suelen ser reales (tipo de cliente, mala racha), no un problema de los datos. Se toma el mes más alejado.
+  const sistema = serieB(variable, B.sistema), distintos = [];
+  for (const e of entidades) {
+    if (e === B.sistema || conExtremo.has(e)) continue;
+    const s = serieB(variable, e);
+    let mejor = null;
+    for (let i = i0; i <= i1; i++) {
+      if (!n(s[i]) || !n(sistema[i]) || s[i] <= 0 || sistema[i] <= 0) continue;
+      const r = s[i] / sistema[i];
+      if ((r >= 3 || r <= 1 / 3) && (!mejor || Math.abs(Math.log(r)) > Math.abs(Math.log(mejor.r)))) mejor = { e, v: s[i], r, p: B.periodos[i] };
+    }
+    if (mejor) distintos.push(mejor);
+  }
+  distintos.sort((a, b) => (b.e === banco) - (a.e === banco) || Math.abs(Math.log(b.r)) - Math.abs(Math.log(a.r)));
+  return { extremos, saltos: primero(saltos), ceros: primero(ceros), distintos, mediana };
+}
+
 pestana("boletines", "Boletines mensuales", (panel) => {
   const estado = { variable: "creditos_atrasados_criterio_sbs_creditos_directos", banco: "BANCO DE CREDITO",
     desde: B.periodos[0], hasta: B.periodos[B.periodos.length - 1] };
@@ -60,6 +160,9 @@ pestana("boletines", "Boletines mensuales", (panel) => {
     tarjeta({ id: "b-activo", titulo: "Activo total del banco destacado", nota: "Millones de soles", clase: "c6", altura: 300 }),
     tarjeta({ id: "b-cuota-tiempo", titulo: "Cuota de mercado del banco destacado", nota: "% del activo de la banca múltiple", clase: "c6", altura: 300 }),
   );
+  // Debajo del gráfico 3.1: cómo leer el indicador elegido y qué casos raros hay en el rango.
+  const lectura = el("div", { class: "lectura-indicador" });
+  rej.firstElementChild.append(lectura);
   const tablaUltimo = el("section", { class: "tarjeta c12" });
   tablaUltimo.style.marginTop = "30px";
   panel.append(kpis, rej, tablaUltimo, el("section", { class: "tarjeta texto", style: "margin-top:16px" },
@@ -153,6 +256,39 @@ pestana("boletines", "Boletines mensuales", (panel) => {
     return i0 <= i1 ? [i0, i1] : [i1, i0];
   }
 
+  function pintarLectura(i0, i1, v) {
+    const def = LECTURA[estado.variable];
+    const c = casosEvolucion(estado.variable, estado.banco, i0, i1, [...BANCOS, B.sistema]);
+    const vacio = (t) => el("span", { class: "ficha-factor-vacio", text: t });
+    const lista = (items) => el("div", { class: "ficha-factores-lista" }, items.map(([a, b]) => el("div", { class: "ficha-factor" }, el("span", { text: a }), el("b", { text: b }))));
+    const conNota = (nodo, nota) => el("div", {}, nodo, el("p", { class: "lectura-nota", text: nota }));
+    const fila = (aspecto, contenido) => el("tr", {}, el("td", { class: "ficha-factor-direccion", text: aspecto }), el("td", {}, contenido));
+    const ext = c.extremos.slice(0, 3), sal = c.saltos.slice(0, 3), cer = c.ceros.slice(0, 4), dis = c.distintos.slice(0, 4);
+    const mas = (total, vistos) => (total > vistos ? ` Hay ${total - vistos} caso${total - vistos === 1 ? "" : "s"} más en el rango.` : "");
+    lectura.replaceChildren(el("h4", { text: `Interpretación del indicador · ${v.corta}` }),
+      el("div", { class: "ficha-factores-contenedor" }, el("table", { class: "datos ficha-factores-tabla" },
+        el("thead", {}, el("tr", {}, el("th", { text: "Aspecto" }), el("th", { text: "Explicación y valor observado" }))),
+        el("tbody", {},
+          fila("Qué mide", def ? def[0] : vacio("Sin descripción para este indicador")),
+          fila("Si sube", def ? (def[1] === true ? "Es buena señal para el banco." : def[1] === false ? "Es mala señal para el banco." : "Depende del banco: no hay un sentido bueno o malo.") : vacio("—")),
+          fila("Valores extremos", ext.length ? conNota(lista(ext.map((x) => [nombreEntidad(x.e), `${fmt(x.v, 2)} · ${etiquetaPeriodo(x.p)}`])),
+            `Más de 10 veces el valor típico de los bancos (${fmt(c.mediana, 2)}), por eso aplastan la escala del gráfico. ` +
+            (def ? def[2] : "Suele pasar cuando el denominador del indicador es casi cero.") + " No es un error de los datos." + mas(c.extremos.length, ext.length))
+            : vacio("Ninguno en este rango")),
+          fila("Muy distinto al sistema", dis.length ? conNota(lista(dis.map((x) => [nombreEntidad(x.e),
+            `${fmt(x.v, 2)} · ${fmt(x.r, x.r < 1 ? 2 : 1)} veces el sistema · ${etiquetaPeriodo(x.p)}`])),
+            "Bancos que en algún mes del rango estuvieron 3 veces o más por encima o por debajo del total de la banca (se muestra el mes más alejado). " +
+            "Este valor probablemente es real: refleja el tipo de cliente o una mala racha del banco, no un problema de los datos. Conviene revisarlo." + mas(c.distintos.length, dis.length))
+            : vacio("Ninguno en este rango")),
+          fila("Saltos que van y vuelven", sal.length ? conNota(lista(sal.map((x) => [nombreEntidad(x.e),
+            `${fmt(x.a, 2)} → ${fmt(x.b, 2)} · ${etiquetaPeriodo(x.desde)}${x.hasta !== x.desde ? ` a ${etiquetaPeriodo(x.hasta)}` : ""}`])),
+            "El valor se multiplica o divide por 3 o más y vuelve a su nivel en menos de un año. Suele ser un cambio en cómo se registró una cuenta en el boletín (por ejemplo, el capital social), no un cambio real del banco." + mas(c.saltos.length, sal.length))
+            : vacio("Ninguno en este rango")),
+          fila("Meses en cero", cer.length ? conNota(lista(cer.map((x) => [nombreEntidad(x.e), etiquetaPeriodo(x.p)])),
+            "Aparece 0 entre dos meses con valor. Casi siempre es un mes en que la SBS no publicó el dato; la línea cae a 0 aunque el banco no cambió." + mas(c.ceros.length, cer.length))
+            : vacio("Ninguno en este rango"))))));
+  }
+
   function actualizar() {
     restaurarFantasma();
     const [i0, i1] = indices();
@@ -187,6 +323,8 @@ pestana("boletines", "Boletines mensuales", (panel) => {
       };
     }, () => ({ columnas: [{ t: "Mes" }, { t: estado.banco, num: true }, { t: B.sistema_etiqueta, num: true }],
       filas: periodos.map((p, k) => [etiquetaPeriodo(p), fmt(serieB(estado.variable, estado.banco)[i0 + k], 2), fmt(serieB(estado.variable, B.sistema)[i0 + k], 2)]) }));
+
+    pintarLectura(i0, i1, v);
 
     // Ranking en el mes final
     const valores = BANCOS.map((e) => ({ e, val: serieB(estado.variable, e)[i1] })).filter((d) => d.val !== null).sort((a, b) => a.val - b.val);
