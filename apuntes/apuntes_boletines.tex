@@ -1,0 +1,103 @@
+\documentclass[9pt]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=0.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\setlist{leftmargin=1.1em,itemsep=0pt,topsep=1pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.6cm}
+\titleformat{\section}{\normalsize\bfseries\color{teal!60!black}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\newcommand{\cita}[1]{\begin{center}\vspace{-2pt}\colorbox{gray!12}{\parbox{0.95\linewidth}{\itshape #1}}\vspace{-2pt}\end{center}}
+\pagestyle{empty}
+
+\begin{document}
+{\large\bfseries Apuntes: boletines de la SBS en el dashboard (pestaña 3)}\hfill{\small SBS Clasificaciones}
+\vspace{-4pt}\par\noindent\rule{\linewidth}{0.4pt}
+
+\begin{multicols}{2}
+
+\section{Total banca múltiple (la línea amarilla y el «sistema»)}
+Es un \textbf{dato del Excel}: la SBS ya trae la columna «Total Banca Múltiple» en la hoja 3 de cada boletín. El proyecto no lo calcula, lo lee.
+
+No es un promedio simple: la SBS suma los montos de todos los bancos y recién ahí calcula el indicador. Por eso \textbf{los bancos grandes pesan más}. Es un promedio ponderado; el peso de cada banco es su tamaño en el denominador del indicador:
+\begin{itemize}
+\item \textbf{RCG:} el capital de todos los bancos dividido entre los activos con riesgo de todos.
+\item \textbf{Morosidad:} los créditos atrasados de todos dividido entre los créditos de todos.
+\item \textbf{ROE:} las utilidades de todos dividido entre el patrimonio de todos.
+\item \textbf{Liquidez MN:} los activos líquidos en soles de todos dividido entre sus deudas de corto plazo en soles.
+\end{itemize}
+Comprobado con la morosidad: may 2025 \textbf{3,60} (SBS) = 3,60 ponderado vs 3,34 simple; may 2026 \textbf{2,83} = 2,83 ponderado vs 2,65 simple.
+\cita{«Es un promedio ponderado por tamaño: cada banco pesa según el volumen que tiene en lo que mide el indicador, normalmente sus créditos o sus activos».}
+
+\section{Variación 6 meses}
+Cambio de su valor respecto a hace 6 meses; en los indicadores en \% es variación en puntos porcentuales.
+\begin{itemize}
+\item «Es cuánto cambió el indicador respecto a hace 6 meses: el valor de hoy menos el de hace 6 meses, en la misma unidad del indicador».
+\item «En los indicadores en porcentaje, como la morosidad, se lee en puntos porcentuales: $-$0,35 significa que pasó de 2,93\,\% a 2,58\,\%. En los que se miden en veces, como pasivo / capital, se lee en veces».
+\item El signo solo dice la dirección: si baja la morosidad es bueno; si baja el capital es malo.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.66\linewidth,trim=0 330 0 0,clip]{boletin.png}\\[-1pt]
+{\scriptsize Hoja 3 del boletín (BBVA vs Total banca múltiple, may 2026).}
+\end{center}
+
+\section{Tarjetas del sistema (arriba de la pestaña 3)}
+Las cuatro tarjetas muestran \textbf{toda la banca junta} («sistema») en mayo 2026, comparada con mayo 2025, calculado como Total banca múltiple, o sea promedio ponderado (pesan más los bancos más grandes). El color dice si el cambio es bueno (verde) o malo (rojo).
+\begin{itemize}
+\item \textbf{RCG (ratio de capital global), 16,72\,\%:} cuánto capital propio tiene la banca frente a lo que arriesga. Bajó 0,90 pp en un año, así que tiene \textbf{menos colchón}. Por eso está en rojo.
+\item \textbf{Morosidad, 2,83\,\%:} qué parte de los préstamos se está pagando tarde. Bajó 0,77 pp, así que \textbf{la gente paga mejor}. Por eso está en verde.
+\item \textbf{ROE (rentabilidad), 20,06\,\%:} cuánto gana la banca por cada sol de capital de sus dueños. Subió 2,18 pp, así que \textbf{gana más}. Por eso está en verde.
+\item \textbf{Liquidez MN, 28,28\,\%:} qué parte de lo que debe a corto plazo en soles puede pagar con dinero disponible. Bajó 0,46 pp, así que tiene \textbf{un poco menos de efectivo a mano}. Por eso está en rojo.
+\end{itemize}
+
+\columnbreak
+
+\begin{center}
+\includegraphics[width=\linewidth]{kpis.png}\\[-1pt]
+{\scriptsize Tarjetas del sistema, may 2026 frente a may 2025.}
+\end{center}
+
+\section{Gráficos 3.3, 3.4 y 3.5: qué tan grande es el banco}
+Los porcentajes dicen qué tan sano está el banco; estos gráficos dicen qué tan grande es. Las dos cosas pesan en la calificación, y el modelo usa la cuota de mercado.
+
+\smallskip
+{\small
+\begin{tabular}{@{}p{0.26\linewidth}p{0.32\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Gráfico} & \textbf{Qué muestra} & \textbf{Para qué sirve}\\
+\midrule
+\textbf{3.3 Cuota de mercado por activos} & Qué parte de los activos de toda la banca tiene cada banco, en el mes final & Ver quiénes son los grandes (BCP, BBVA, Scotiabank, Interbank) y quiénes los pequeños\\
+\midrule
+\textbf{3.4 Activo total del banco destacado} & Cuánto tiene el banco en millones de soles, mes a mes & Ver si el banco \textbf{crece o se achica} en cifras absolutas\\
+\midrule
+\textbf{3.5 Cuota de mercado del banco destacado} & Su parte del total, mes a mes & Ver si crece \textbf{más o menos que el resto}. Un banco puede aumentar sus activos y aun así perder cuota si los demás crecen más rápido\\
+\bottomrule
+\end{tabular}}
+
+\section{Base 100 (Gráfico 3.4, vista «Crecimiento»)}
+En millones, el BCP ($\approx$\,S/\,220\,000 millones) y un banco pequeño ($\approx$\,S/\,2\,000 millones) no caben en la misma escala. \textbf{En base 100 todos arrancan en el mismo punto}, así que se compara \textbf{qué tan rápido creció cada uno}, sin importar su tamaño:
+\begin{itemize}
+\item \textbf{Interbank} llegó a \textbf{187} en enero 2025, o sea, creció 87\,\% desde sep 2015.
+\item \textbf{El BCP}, en ese mismo mes, estaba alrededor de \textbf{163}, o sea, creció 63\,\%.
+\item \textbf{Conclusión:} Interbank creció \textbf{más rápido} que el BCP, aunque el BCP sigue siendo mucho más grande. En millones eso no se vería, porque Interbank siempre aparecería muy por debajo.
+\end{itemize}
+Vistas: «Soles» = cuánto tiene; «Crecimiento» = si crece más rápido o más lento que los demás.
+\cita{«Base 100 es poner a todos en la misma línea de partida: no importa si el banco es grande o pequeño, sino cuánto avanzó desde ahí».}
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{crecimiento.png}\\[-1pt]
+{\scriptsize Gráfico 3.4 en vista «Crecimiento» con «Explorar» (Interbank, ene 2025).}
+\end{center}
+
+\end{multicols}
+\end{document}

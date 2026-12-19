@@ -158,11 +158,24 @@ pestana("boletines", "Boletines mensuales", (panel) => {
     tarjeta({ id: "b-ranking", titulo: "Comparación entre bancos", nota: "Valor en el mes final del rango; la línea vertical es el total del sistema", clase: "c6", altura: 460 }),
     tarjeta({ id: "b-cuota", titulo: "Cuota de mercado por activos", nota: "Activo total del banco / activo total de la banca múltiple, mes final del rango", clase: "c6", altura: 460 }),
     tarjeta({ id: "b-activo", titulo: "Activo total del banco destacado", nota: "Millones de soles", clase: "c6", altura: 300 }),
-    tarjeta({ id: "b-cuota-tiempo", titulo: "Cuota de mercado del banco destacado", nota: "% del activo de la banca múltiple", clase: "c6", altura: 300 }),
+    tarjeta({ id: "b-cuota-tiempo", titulo: "Cuota de mercado del banco destacado", nota: "% del activo de la banca múltiple; el resto de bancos en gris como contexto", clase: "c6", altura: 300 }),
   );
   // Debajo del gráfico 3.1: cómo leer el indicador elegido y qué casos raros hay en el rango.
   const lectura = el("div", { class: "lectura-indicador" });
   rej.firstElementChild.append(lectura);
+  // Gráfico 3.4: conmutador «Soles | Crecimiento». La nota cambia con la vista (en un span para no borrar el «Clic en un valor…»).
+  estado.vistaActivo = "soles";
+  const tarjetaActivo = rej.querySelector("#b-activo").closest(".tarjeta");
+  const notaActivo = el("span", { text: "Millones de soles" });
+  tarjetaActivo.querySelector(".nota").replaceChildren(notaActivo);
+  const opcionesActivo = [["soles", "Soles"], ["crecimiento", "Crecimiento"]].map(([vista, texto]) => el("button", { type: "button", text: texto,
+    "aria-pressed": String(vista === estado.vistaActivo), onclick: () => {
+      estado.vistaActivo = vista;
+      for (const b of opcionesActivo) b.setAttribute("aria-pressed", String(b.textContent === texto));
+      actualizar();
+    } }));
+  const cabActivo = tarjetaActivo.querySelector("header");
+  cabActivo.append(el("div", { class: "acciones-tarjeta" }, el("div", { class: "conmutador", role: "group", "aria-label": "Vista del activo" }, opcionesActivo), cabActivo.lastElementChild));
   const tablaUltimo = el("section", { class: "tarjeta c12" });
   tablaUltimo.style.marginTop = "30px";
   panel.append(kpis, rej, tablaUltimo, el("section", { class: "tarjeta texto", style: "margin-top:16px" },
@@ -195,61 +208,65 @@ pestana("boletines", "Boletines mensuales", (panel) => {
     card.querySelector(".nota").append(" · Clic en un valor para localizarlo en la tabla completa.");
   }
 
-  // Prueba reversible: identificar una serie de contexto sin cambiar la selección.
-  let explorarOtrosBancos = false;
-  const graficoExplorable = document.getElementById("b-evolucion");
-  graficoExplorable.style.position = "relative";
-  const botonExplorar = el("button", { type: "button", class: "explorar-compacto", "aria-pressed": "false",
-    title: "Explorar otros bancos al pasar el mouse", "aria-label": "Explorar entidades", text: "Explorar" });
-  graficoExplorable.parentElement.style.position = "relative";
-  graficoExplorable.parentElement.append(botonExplorar);
-  const colocarExplorar = () => {
-    const leyenda = graficoExplorable.querySelector(".legend");
-    if (!leyenda) { botonExplorar.hidden = true; return; }
-    const caja = leyenda.getBoundingClientRect(), contenedor = graficoExplorable.parentElement.getBoundingClientRect();
-    const izquierda = caja.right - contenedor.left + 14;
-    const cabeTexto = izquierda + 80 < contenedor.width - 16;
-    botonExplorar.classList.toggle("solo-icono", !cabeTexto);
-    botonExplorar.style.left = `${Math.min(izquierda, contenedor.width - (cabeTexto ? 90 : 46))}px`;
-    botonExplorar.style.top = `${caja.top - contenedor.top + (caja.height - 26) / 2}px`;
-    botonExplorar.hidden = false;
-  };
-  botonExplorar.addEventListener("click", () => {
-    restaurarFantasma(); explorarOtrosBancos = !explorarOtrosBancos;
-    botonExplorar.setAttribute("aria-pressed", String(explorarOtrosBancos));
-    botonExplorar.title = explorarOtrosBancos ? "Desactivar exploración de entidades" : "Explorar otros bancos al pasar el mouse";
-    dibujar("b-evolucion");
-  });
-  let fantasmaActivo = null;
-  let esperaFantasma;
-  function restaurarFantasma() {
-    clearTimeout(esperaFantasma);
-    const nodo = document.getElementById("b-evolucion");
-    if (fantasmaActivo !== null && nodo && nodo.data && nodo.data[fantasmaActivo]) {
-      const anterior = fantasmaActivo; fantasmaActivo = null;
-      Plotly.restyle(nodo, { "line.color": tema().deemph, "line.width": 1 }, [anterior]);
+  // Botón «Explorar»: identificar una serie de contexto (gris) sin cambiar la selección. Se usa en 3.1 y en 3.4 (vista Crecimiento).
+  function hacerExplorable(id) {
+    let activo = false, fantasmaActivo = null, esperaFantasma;
+    const grafico = document.getElementById(id);
+    grafico.style.position = "relative";
+    const boton = el("button", { type: "button", class: "explorar-compacto", "aria-pressed": "false",
+      title: "Explorar otros bancos al pasar el mouse", "aria-label": "Explorar entidades", text: "Explorar" });
+    grafico.parentElement.style.position = "relative";
+    grafico.parentElement.append(boton);
+    const colocar = () => {
+      const leyenda = grafico.querySelector(".legend");
+      if (!leyenda) { boton.hidden = true; return; }
+      const caja = leyenda.getBoundingClientRect(), contenedor = grafico.parentElement.getBoundingClientRect();
+      const izquierda = caja.right - contenedor.left + 14;
+      const cabeTexto = izquierda + 80 < contenedor.width - 16;
+      boton.classList.toggle("solo-icono", !cabeTexto);
+      boton.style.left = `${Math.min(izquierda, contenedor.width - (cabeTexto ? 90 : 46))}px`;
+      boton.style.top = `${caja.top - contenedor.top + (caja.height - 26) / 2}px`;
+      boton.hidden = false;
+    };
+    function restaurar() {
+      clearTimeout(esperaFantasma);
+      const nodo = document.getElementById(id);
+      if (fantasmaActivo !== null && nodo && nodo.data && nodo.data[fantasmaActivo]) {
+        const anterior = fantasmaActivo; fantasmaActivo = null;
+        Plotly.restyle(nodo, { "line.color": tema().deemph, "line.width": 1 }, [anterior]);
+      }
     }
+    boton.addEventListener("click", () => {
+      restaurar(); activo = !activo;
+      boton.setAttribute("aria-pressed", String(activo));
+      boton.title = activo ? "Desactivar exploración de entidades" : "Explorar otros bancos al pasar el mouse";
+      dibujar(id);
+    });
+    const eventos = GRAFICOS.get(id).eventos;
+    eventos.plotly_hover = ev => {
+      if (!activo) return;
+      const punto = ev.points && ev.points[0];
+      if (!punto) return;
+      const nodo = document.getElementById(id);
+      const indice = punto.curveNumber;
+      const esContexto = punto.data && punto.data.showlegend === false;
+      clearTimeout(esperaFantasma);
+      if (fantasmaActivo === indice && esContexto) return;
+      restaurar();
+      if (!esContexto) return;
+      esperaFantasma = setTimeout(() => {
+        fantasmaActivo = indice;
+        Plotly.restyle(nodo, { "line.color": tema().ink2, "line.width": 2.5 }, [indice]);
+      }, 60);
+    };
+    eventos.plotly_afterplot = colocar;
+    eventos.plotly_unhover = restaurar;
+    grafico.addEventListener("pointerleave", restaurar);
+    return { activo: () => activo, restaurar };
   }
-  const eventosEvolucion = GRAFICOS.get("b-evolucion").eventos;
-  eventosEvolucion.plotly_hover = ev => {
-    if (!explorarOtrosBancos) return;
-    const punto = ev.points && ev.points[0];
-    if (!punto) return;
-    const nodo = document.getElementById("b-evolucion");
-    const indice = punto.curveNumber;
-    const esContexto = punto.data && punto.data.showlegend === false;
-    clearTimeout(esperaFantasma);
-    if (fantasmaActivo === indice && esContexto) return;
-    restaurarFantasma();
-    if (!esContexto) return;
-    esperaFantasma = setTimeout(() => {
-      fantasmaActivo = indice;
-      Plotly.restyle(nodo, { "line.color": tema().ink2, "line.width": 2.5 }, [indice]);
-    }, 60);
-  };
-  eventosEvolucion.plotly_afterplot = colocarExplorar;
-  eventosEvolucion.plotly_unhover = restaurarFantasma;
-  document.getElementById("b-evolucion").addEventListener("pointerleave", restaurarFantasma);
+  const explorarEvolucion = hacerExplorable("b-evolucion");
+  const explorarActivo = hacerExplorable("b-activo");
+  const restaurarFantasma = () => { explorarEvolucion.restaurar(); explorarActivo.restaurar(); };
 
   function indices() {
     const i0 = B.periodos.indexOf(estado.desde), i1 = B.periodos.indexOf(estado.hasta);
@@ -310,16 +327,16 @@ pestana("boletines", "Boletines mensuales", (panel) => {
     registrar("b-evolucion", (t) => {
       const otros = BANCOS.filter((e) => e !== estado.banco).map((e) => ({
         type: "scatter", mode: "lines", name: e, customdata: periodos.map(p => [e, p, estado.variable]), x: xs, y: serieB(estado.variable, e).slice(i0, i1 + 1), connectgaps: false,
-        line: { color: t.deemph, width: 1 }, showlegend: false, hoverinfo: explorarOtrosBancos ? "all" : "skip",
-        hovertemplate: explorarOtrosBancos ? `<b>${e}</b><br>%{x}<br>${v.corta}: <b>%{y:.2f}</b><extra></extra>` : null,
+        line: { color: t.deemph, width: 1 }, showlegend: false, hoverinfo: explorarEvolucion.activo() ? "all" : "skip",
+        hovertemplate: explorarEvolucion.activo() ? `<b>${e}</b><br>%{x}<br>${v.corta}: <b>%{y:.2f}</b><extra></extra>` : null,
       }));
       return {
         data: [...otros,
           { type: "scatter", mode: "lines", name: B.sistema_etiqueta, customdata: periodos.map(p => [B.sistema, p, estado.variable]), x: xs, y: serieB(estado.variable, B.sistema).slice(i0, i1 + 1),
-            line: { color: colorSistemaBoletin(), width: 2.5, dash: "dash" }, hovertemplate: explorarOtrosBancos ? `<b>${B.sistema_etiqueta}</b><br>%{x}<br>${v.corta}: <b>%{y:.2f}</b><extra></extra>` : `${B.sistema_etiqueta}: <b>%{y:.2f}</b><extra></extra>` },
+            line: { color: colorSistemaBoletin(), width: 2.5, dash: "dash" }, hovertemplate: explorarEvolucion.activo() ? `<b>${B.sistema_etiqueta}</b><br>%{x}<br>${v.corta}: <b>%{y:.2f}</b><extra></extra>` : `${B.sistema_etiqueta}: <b>%{y:.2f}</b><extra></extra>` },
           { type: "scatter", mode: "lines", name: estado.banco, customdata: periodos.map(p => [estado.banco, p, estado.variable]), x: xs, y: serieB(estado.variable, estado.banco).slice(i0, i1 + 1),
-            line: { color: colorBancoBoletin(), width: 3, dash: "solid" }, hovertemplate: explorarOtrosBancos ? `<b>${estado.banco}</b><br>%{x}<br>${v.corta}: <b>%{y:.2f}</b><extra></extra>` : `${estado.banco}: <b>%{y:.2f}</b><extra></extra>` }],
-        layout: { hovermode: explorarOtrosBancos ? "closest" : "x unified", hoverdistance: explorarOtrosBancos ? 18 : 100, xaxis: Object.assign({ nticks: 14 }, SPIKE), yaxis: { title: { text: v.corta } } },
+            line: { color: colorBancoBoletin(), width: 3, dash: "solid" }, hovertemplate: explorarEvolucion.activo() ? `<b>${estado.banco}</b><br>%{x}<br>${v.corta}: <b>%{y:.2f}</b><extra></extra>` : `${estado.banco}: <b>%{y:.2f}</b><extra></extra>` }],
+        layout: { hovermode: explorarEvolucion.activo() ? "closest" : "x unified", hoverdistance: explorarEvolucion.activo() ? 18 : 100, xaxis: Object.assign({ nticks: 14 }, SPIKE), yaxis: { title: { text: v.corta } } },
       };
     }, () => ({ columnas: [{ t: "Mes" }, { t: estado.banco, num: true }, { t: B.sistema_etiqueta, num: true }],
       filas: periodos.map((p, k) => [etiquetaPeriodo(p), fmt(serieB(estado.variable, estado.banco)[i0 + k], 2), fmt(serieB(estado.variable, B.sistema)[i0 + k], 2)]) }));
@@ -352,14 +369,48 @@ pestana("boletines", "Boletines mensuales", (panel) => {
 
     const activoBanco = (B.cuentas.activo[estado.banco] || []).slice(i0, i1 + 1);
     const activoSis = (B.cuentas.activo[B.sistema] || []).slice(i0, i1 + 1);
-    registrar("b-activo", (t) => ({
+    // «Crecimiento»: cada serie en base 100 desde su primer mes con dato del rango, para comparar bancos de tamaños muy distintos.
+    const base100 = (serie) => { const b = serie.find((x) => x !== null && x !== undefined && x > 0);
+      return serie.map((x) => (b && x !== null && x !== undefined && x > 0 ? (100 * x) / b : null)); };
+    const enCrecimiento = estado.vistaActivo === "crecimiento";
+    const crecBanco = base100(activoBanco), crecSis = base100(activoSis);
+    // En el tooltip, junto al índice, el crecimiento en % desde el inicio (187 → +87 %).
+    const textoCrec = (serie) => serie.map((y) => (y === null ? "" : `${y >= 100 ? "+" : "−"}${fmt(Math.abs(y - 100), 0)} %`));
+    registrar("b-activo", (t) => (enCrecimiento ? {
+      data: [...BANCOS.filter((e) => e !== estado.banco).map((e) => { const y = base100((B.cuentas.activo[e] || []).slice(i0, i1 + 1));
+        return { type: "scatter", mode: "lines", name: e, x: xs, y, text: textoCrec(y), connectgaps: false, line: { color: t.deemph, width: 1 }, showlegend: false,
+          hoverinfo: explorarActivo.activo() ? "all" : "skip", hovertemplate: explorarActivo.activo() ? `<b>${e}</b><br>%{x}<br>Base 100: <b>%{y:.0f}</b> (%{text})<extra></extra>` : null }; }),
+        { type: "scatter", mode: "lines", name: B.sistema_etiqueta, x: xs, y: crecSis, text: textoCrec(crecSis), line: { color: colorSistemaBoletin(), width: 2.5, dash: "dash" },
+          hovertemplate: `${B.sistema_etiqueta}: <b>%{y:.0f}</b> (%{text})<extra></extra>` },
+        { type: "scatter", mode: "lines", name: estado.banco, x: xs, y: crecBanco, text: textoCrec(crecBanco), customdata: periodos.map(p => [estado.banco, p, "__activo"]),
+          line: { color: colorBancoBoletin(), width: 3 }, hovertemplate: `${estado.banco}: <b>%{y:.0f}</b> (%{text})<extra></extra>` }],
+      layout: { showlegend: true, hovermode: explorarActivo.activo() ? "closest" : "x unified", hoverdistance: explorarActivo.activo() ? 18 : 100,
+        xaxis: Object.assign({ nticks: 10 }, SPIKE),
+        // La escala se ajusta al banco destacado y al sistema: un banco pequeño que se multiplicó por 20 sale por arriba
+        // en vez de aplastar a todos contra el fondo.
+        yaxis: { title: { text: `Base 100 = ${etiquetaPeriodo(B.periodos[i0])}` }, tickformat: ",.0f", range: (() => {
+          const vis = [...crecBanco, ...crecSis].filter((x) => x !== null);
+          const lo = Math.min(100, ...vis), hi = Math.max(100, ...vis);
+          return [Math.max(0, lo - (hi - lo) * 0.25), hi + (hi - lo) * 0.35]; })() },
+        shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 100, y1: 100, line: { color: t.ink2, width: 1, dash: "dot" } }] },
+    } : {
       data: [{ type: "scatter", mode: "lines", fill: "tozeroy", x: xs, y: activoBanco, customdata: periodos.map(p => [estado.banco, p, "__activo"]), line: { color: colorBancoBoletin(), width: 3, dash: "solid" },
         fillcolor: conAlfa(colorBancoBoletin(), 0.10), hovertemplate: "%{x}<br><b>S/ %{y:,.0f}</b> millones<extra></extra>" }],
       layout: { showlegend: false, hovermode: "x unified", xaxis: Object.assign({ nticks: 10 }, SPIKE), yaxis: { title: { text: "S/ millones" }, tickformat: ",.0f" } },
-    }), () => ({ columnas: [{ t: "Mes" }, { t: "Activo (S/ millones)", num: true }], filas: periodos.map((p, k) => [etiquetaPeriodo(p), fmt(activoBanco[k], 0)]) }));
+    }), () => (enCrecimiento
+      ? { columnas: [{ t: "Mes" }, { t: `${estado.banco} (base 100)`, num: true }, { t: `${B.sistema_etiqueta} (base 100)`, num: true }],
+          filas: periodos.map((p, k) => [etiquetaPeriodo(p), fmt(crecBanco[k], 1), fmt(crecSis[k], 1)]) }
+      : { columnas: [{ t: "Mes" }, { t: "Activo (S/ millones)", num: true }], filas: periodos.map((p, k) => [etiquetaPeriodo(p), fmt(activoBanco[k], 0)]) }));
+    notaActivo.textContent = enCrecimiento
+      ? `Base 100 = ${etiquetaPeriodo(B.periodos[i0])}: 180 es crecer 80 %. Gris: otros bancos; amarillo: total de la banca`
+      : "Millones de soles";
     const cuotaT = activoBanco.map((a, k) => (a !== null && activoSis[k] ? (100 * a) / activoSis[k] : null));
+    // El resto de bancos en gris como contexto, igual que en el gráfico 3.1 (sin hover para no tapar al destacado).
+    const cuotaDe = (e) => (B.cuentas.activo[e] || []).slice(i0, i1 + 1).map((a, k) => (a !== null && a !== undefined && activoSis[k] ? (100 * a) / activoSis[k] : null));
     registrar("b-cuota-tiempo", (t) => ({
-      data: [{ type: "scatter", mode: "lines", x: xs, y: cuotaT, customdata: periodos.map(p => [estado.banco, p, "__cuota_activo"]), line: { color: colorBancoBoletin(), width: 3, dash: "solid" }, hovertemplate: "%{x}<br><b>%{y:.2f}%</b><extra></extra>" }],
+      data: [...BANCOS.filter((e) => e !== estado.banco).map((e) => ({ type: "scatter", mode: "lines", name: e, x: xs, y: cuotaDe(e), connectgaps: false,
+        line: { color: t.deemph, width: 1 }, showlegend: false, hoverinfo: "skip" })),
+        { type: "scatter", mode: "lines", x: xs, y: cuotaT, customdata: periodos.map(p => [estado.banco, p, "__cuota_activo"]), line: { color: colorBancoBoletin(), width: 3, dash: "solid" }, hovertemplate: "%{x}<br><b>%{y:.2f}%</b><extra></extra>" }],
       layout: { showlegend: false, hovermode: "x unified", xaxis: Object.assign({ nticks: 10 }, SPIKE), yaxis: { title: { text: "% del activo" }, rangemode: "tozero" } },
     }), () => ({ columnas: [{ t: "Mes" }, { t: "Cuota %", num: true }], filas: periodos.map((p, k) => [etiquetaPeriodo(p), fmt(cuotaT[k], 2)]) }));
 
